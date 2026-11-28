@@ -46,7 +46,9 @@ describe('machineMult', () => {
     expect(machineMult(M[1], 'heat', { heater: { heat: 5 } })).toBe(5)
     expect(machineMult(M[1], 'pressure', { heater: { heat: 5 } })).toBe(1)
     expect(machineMult(M[1], 'pressure', { heater: { pressure: 5 } })).toBe(5)
-    expect(machineMult(M[1], 'heat', { heater: { heat: 0 } })).toBe(1)
+    expect(machineMult(M[1], 'heat', { heater: { heat: 0 } })).toBe(0)
+    expect(machineMult(M[1], 'heat', { heater: { heat: -2 } })).toBe(1)
+    expect(machineMult(M[1], 'heat', {})).toBe(1)
   })
 })
 
@@ -88,6 +90,12 @@ describe('computeTotals', () => {
     expect(r.energy.produced).toBe(20)
     expect(r.rates.oxygen).toBe(2 * 2 * 5 * 10)
     expect(r.rates.plants).toBe(1 * 2)
+  })
+  it('×0 models an empty machine: still draws power, produces nothing', () => {
+    const r = computeTotals(M, { gen: 1, tube: 1 }, { tiRule: TI, boosts: { tube: { oxygen: 0 } } })
+    expect(r.energy.consumed).toBe(3)
+    expect(r.rates.oxygen).toBe(0)
+    expect(r.rates.plants).toBe(1)
   })
   it('a pressure fuse on a heater boosts pressure only', () => {
     const r = computeTotals(M, { gen: 1, heater: 1 }, { tiRule: TI, boosts: { heater: { pressure: 5 } } })

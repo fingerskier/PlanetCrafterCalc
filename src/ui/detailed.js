@@ -78,7 +78,7 @@ function machineTable(state, vm, catalog, ui) {
       <label class="check"><input type="checkbox" data-act="owned-only" ${ui.ownedOnly ? 'checked' : ''}> Owned/planned only</label>
       <button class="link" data-act="copy-plan">Plan = current</button>
     </div>
-    <p class="hint">× is a machine's multiplier for each stat, from the seeds, larvae, eggs or fuses boosting it. The game uses it in place of ×1, so one O₂ fuse is ×5 and two are ×10. A fuse boosts only its own stat; for example, a pressure fuse on a T5 Heater raises pressure, not heat. Machines that need seeds or larvae produce nothing when empty.</p>
+    <p class="hint">× is a machine's multiplier for each stat, from the seeds, larvae, eggs or fuses boosting it. The game uses it in place of ×1, so one O₂ fuse is ×5 and two are ×10. A fuse boosts only its own stat; for example, a pressure fuse on a T5 Heater raises pressure, not heat. Machines that need seeds or larvae produce nothing when empty; enter ×0 for those.</p>
     <div class="table-wrap"><table class="machines" data-testid="machine-table">
       <thead><tr><th>Machine</th><th class="r">Energy</th><th>Output /s (each)</th><th class="r">Now</th><th class="r">×</th><th class="r">Plan</th><th class="r">×</th><th class="r">Δ</th><th title="Data confidence">Data</th></tr></thead>
       <tbody>

@@ -118,7 +118,7 @@ function onChange(t) {
     }
     case 'boost': {
       const v = String(t.value).trim() ? parseNumber(t.value) : 1
-      if (!(v > 0)) return revert(t)
+      if (!(v >= 0)) return revert(t)
       store.update(s => {
         const b = s[which][id] ?? {}
         if (v === 1) delete b[stat]; else b[stat] = v

@@ -44,10 +44,14 @@ export function rocketMultipliers(defs = [], counts = {}) {
   return Object.fromEntries(OUTPUT_STATS.map(s => [s, sum[s] > 0 ? sum[s] : 1]))
 }
 
-/** Per-machine multiplier M for one stat; boosts = {machineId: {stat: M}}. */
+/**
+ * Per-machine multiplier M for one stat; boosts = {machineId: {stat: M}}.
+ * Absent = ×1. An explicit 0 models an empty machine (e.g. a Vegetube with no seed):
+ * it still draws power but produces nothing for that stat.
+ */
 export function machineMult(m, stat, boosts) {
   const b = Number(boosts?.[m.id]?.[stat])
-  return b > 0 ? b : 1
+  return b >= 0 && Number.isFinite(b) && boosts[m.id][stat] != null ? b : 1
 }
 
 /**

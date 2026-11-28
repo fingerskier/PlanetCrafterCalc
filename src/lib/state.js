@@ -48,8 +48,11 @@ export function sanitize(input) {
   d.planned = map(input.planned, Math.floor)
   d.modsCurrent = map(input.modsCurrent, Math.floor)
   d.modsPlanned = map(input.modsPlanned, Math.floor)
+  // Boosts keep an explicit 0 (empty machine); other maps drop non-positive values.
+  const nonNeg = o => Object.fromEntries(Object.entries(isObj(o) ? o : {})
+    .filter(([, v]) => typeof v === 'number' && Number.isFinite(v) && v >= 0))
   const boosts = o => Object.fromEntries(Object.entries(isObj(o) ? o : {})
-    .map(([id, b]) => [id, map(b, v => v)]).filter(([, b]) => Object.keys(b).length))
+    .map(([id, b]) => [id, nonNeg(b)]).filter(([, b]) => Object.keys(b).length))
   d.boostCurrent = boosts(input.boostCurrent)
   d.boostPlanned = boosts(input.boostPlanned)
   d.rocketValues = map(input.rocketValues, v => v)

@@ -13,7 +13,7 @@ describe('state', () => {
   })
   it('keeps fractional boosts and valid overrides only', () => {
     const s = sanitize({ boostCurrent: { a: { heat: 2.5, oxygen: -1 }, b: { heat: 0 }, c: 3 }, rocketValues: { r: 50, q: -1 }, overrides: { h: { energy: -2, out: { heat: 3, bogus: 1 } }, bad: 5, empty: {}, arr: [] } })
-    expect(s.boostCurrent).toEqual({ a: { heat: 2.5 } })
+    expect(s.boostCurrent).toEqual({ a: { heat: 2.5 }, b: { heat: 0 } })
     expect(s.rocketValues).toEqual({ r: 50 })
     expect(s.overrides).toEqual({ h: { energy: -2, out: { heat: 3 } } })
   })
