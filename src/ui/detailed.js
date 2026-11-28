@@ -1,7 +1,8 @@
 // Desktop / detailed layout: world + boosts | machine table | results, plus a Machine data tab.
 import { html } from './dom.js'
 import { CATEGORY_ORDER, CATEGORY_LABEL } from '../lib/catalog.js'
-import { fmtStat, fmtRate, fmtKW, fmtEta, fmtX, outputSummary, signed, statOrder } from './fmt.js'
+import { fmtStat, fmtRate, fmtKW, fmtEta, fmtX, outputSummary, signed, statOrder, inputValue } from './fmt.js'
+import { boostableStats } from '../lib/catalog.js'
 import { worldInputs, planetSelect, powerWarning } from './simple.js'
 import { dataView } from './data.js'
 
@@ -42,7 +43,7 @@ function planner(state, vm, catalog, ui) {
 }
 
 function rocketsCard(state, vm, catalog) {
-  const defs = catalog.modifiers.filter(d => vm.planet.purification || !d.stats.includes('purification'))
+  const defs = vm.rocketDefs.filter(d => vm.planet.purification || !d.stats.includes('purification'))
   if (!defs.length) return ''
   return html`
   <div class="card"><h3>Rockets launched</h3>
@@ -50,7 +51,7 @@ function rocketsCard(state, vm, catalog) {
     <table class="mods"><thead><tr><th>Rocket</th><th>Now</th><th>Plan</th></tr></thead><tbody>
     ${defs.map(d => html`
       <tr data-key="r-${d.id}" title="${d.notes ?? ''}">
-        <td>${d.name}<small>${d.value == null ? 'value unknown' : `${fmtX(d.value)} ${d.stats.map(s => catalog.stats[s].short).join('/')} each`} · <span class="conf ${d.confidence}">${d.confidence}</span></small></td>
+        <td>${d.name}<small>${d.value == null ? 'value unknown (set it in Machine data)' : `${fmtX(d.value)} ${d.stats.map(s => catalog.stats[s].short).join('/')} each`} · <span class="conf ${d.overridden ? 'ovr' : d.confidence}">${d.overridden ? 'edit' : d.confidence}</span></small></td>
         <td><input type="text" inputmode="numeric" class="num" data-act="mod" data-which="modsCurrent" data-id="${d.id}" value="${state.modsCurrent[d.id] ?? 0}" aria-label="${d.name} now"></td>
         <td><input type="text" inputmode="numeric" class="num" data-act="mod" data-which="modsPlanned" data-id="${d.id}" value="${state.modsPlanned[d.id] ?? 0}" aria-label="${d.name} plan"></td>
       </tr>`)}
@@ -60,11 +61,13 @@ function rocketsCard(state, vm, catalog) {
 
 function machineTable(state, vm, catalog, ui) {
   const q = ui.filter.trim().toLowerCase()
+  if (ui.category !== 'all' && !vm.machines.some(m => m.category === ui.category)) ui.category = 'all'
   const rows = vm.machines.filter(m =>
     (ui.category === 'all' || m.category === ui.category) &&
     (!q || m.name.toLowerCase().includes(q)) &&
     (!ui.ownedOnly || state.current[m.id] || state.planned[m.id]))
   const cats = CATEGORY_ORDER.filter(c => vm.machines.some(m => m.category === c))
+  if (ui.category !== 'all' && !cats.includes(ui.category)) ui.category = 'all'
   return html`
   <div class="card">
     <div class="toolbar">
@@ -75,7 +78,7 @@ function machineTable(state, vm, catalog, ui) {
       <label class="check"><input type="checkbox" data-act="owned-only" ${ui.ownedOnly ? 'checked' : ''}> Owned/planned only</label>
       <button class="link" data-act="copy-plan">Plan = current</button>
     </div>
-    <p class="hint">× is the machine's multiplier from seeds, larvae, eggs or fuses inside it, which the game uses in place of ×1. Example: one O₂ fuse is ×5, two are ×10. It applies to the stat marked with *. Machines that need seeds or larvae produce nothing when empty.</p>
+    <p class="hint">× is a machine's multiplier for each stat, from the seeds, larvae, eggs or fuses boosting it. The game uses it in place of ×1, so one O₂ fuse is ×5 and two are ×10. A fuse boosts only its own stat; for example, a pressure fuse on a T5 Heater raises pressure, not heat. Machines that need seeds or larvae produce nothing when empty.</p>
     <div class="table-wrap"><table class="machines" data-testid="machine-table">
       <thead><tr><th>Machine</th><th class="r">Energy</th><th>Output /s (each)</th><th class="r">Now</th><th class="r">×</th><th class="r">Plan</th><th class="r">×</th><th class="r">Δ</th><th title="Data confidence">Data</th></tr></thead>
       <tbody>
@@ -88,7 +91,7 @@ function machineTable(state, vm, catalog, ui) {
           return html`<tr data-key="m-${m.id}">
             <td>${m.name}${vm.locked[m.id] === false ? html` <span class="tag locked" title="Not unlocked at your current world values">locked</span>` : ''}${m.unlock ? html`<small>Unlock: ${m.unlock}</small>` : ''}</td>
             <td class="r ${m.energy > 0 ? 'pos' : m.energy < 0 ? 'neg' : ''}">${fmtKW(m.energy)}</td>
-            <td class="out">${outputSummary(catalog, m, { star: true }) || (m.boostStat === 'energy' ? 'Energy*' : '—')}</td>
+            <td class="out">${outputSummary(catalog, m) || (m.energy > 0 ? 'Energy' : '—')}</td>
             <td class="r">${countCell('current', m, state.current[m.id] ?? 0)}</td>
             <td class="r">${boostCell('boostCurrent', m, state.boostCurrent[m.id])}</td>
             <td class="r">${countCell('planned', m, state.planned[m.id] ?? 0)}</td>
@@ -112,9 +115,10 @@ function countCell(which, m, n) {
   </span>`
 }
 
-function boostCell(which, m, v) {
-  if (!m.boostStat) return ''
-  return html`<input type="text" inputmode="decimal" class="num xs" data-act="boost" data-which="${which}" data-id="${m.id}" value="${v ?? 1}" aria-label="${m.name} multiplier (${which === 'boostCurrent' ? 'now' : 'plan'})">`
+function boostCell(which, m, b = {}) {
+  const stats = boostableStats(m)
+  const label = which === 'boostCurrent' ? 'now' : 'plan'
+  return html`<span class="boosts">${stats.map(s => html`<label class="boost" title="${s} multiplier">${stats.length > 1 ? html`<small>${s.slice(0, 4)}</small>` : ''}<input type="text" inputmode="decimal" class="num xs" data-act="boost" data-which="${which}" data-id="${m.id}" data-stat="${s}" value="${b[s] ?? 1}" aria-label="${m.name} ${s} multiplier (${label})"></label>`)}</span>`
 }
 
 function energyCard(vm) {
@@ -158,7 +162,7 @@ function stagesCard(state, vm, catalog) {
       })}
     </tbody></table>
     <label class="field inline"><span>Custom target</span>
-      <input type="text" inputmode="decimal" data-act="custom-target" value="${state.settings.customTargetTi ? fmtStat(catalog, 'ti', state.settings.customTargetTi).replace(/ |,/g, '') : ''}" placeholder="e.g. 5 GTi" aria-label="Custom Ti target"></label>
+      <input type="text" inputmode="decimal" data-act="custom-target" value="${state.settings.customTargetTi ? inputValue(catalog.stats.ti.ladder, state.settings.customTargetTi) : ''}" placeholder="e.g. 5 GTi" aria-label="Custom Ti target"></label>
   </div>`
 }
 
@@ -170,10 +174,11 @@ function solverCard(state, vm, catalog) {
     <input type="text" inputmode="decimal" class="num" data-act="setting-num" data-key="targetHours" value="${state.settings.targetHours}" aria-label="Target hours"> h</h3>
     <p class="hint">Extra machines of a single type to add on top of the plan, using the × set in its Plan column. Options that keep power positive come first; "Net after" shows power once they're added.</p>
     <label class="check"><input type="checkbox" data-act="setting-bool" data-key="solverUnlockedOnly" ${state.settings.solverUnlockedOnly ? 'checked' : ''}> Only machines unlocked at current world values</label>
-    ${s.rows.length ? '' : html`<p class="hint">No machine can get there alone. Try more time${s.onlyUnlocked ? ', or include locked machines' : ''}.</p>`}
+    ${s.onTrack ? html`<p class="ok" data-testid="solver-ok">The plan already gets there in time (${fmtEta(vm.etasPlan.find(e => e.id === s.target.id)?.seconds)}).</p>`
+      : s.rows.length ? '' : html`<p class="hint">No machine can get there alone. Try more time${s.onlyUnlocked ? ', or include locked machines' : ''}.</p>`}
     <table class="cmp" data-testid="solver"><thead><tr><th>Machine</th><th>Add</th><th>Energy</th><th>Net after</th></tr></thead><tbody>
       ${s.rows.slice(0, 8).map(r => html`<tr data-key="sv-${r.machine.id}"><th>${r.machine.name}</th><td>${r.need.count}</td><td>${fmtKW(r.need.energy)}</td><td class="${r.powered ? 'pos' : 'neg'}">${fmtKW(r.netAfter)}</td></tr>`)}
     </tbody></table>
-    <p class="hint">Needs ${fmtRate(catalog, s.target.stat, s.rows[0]?.need.needRate ?? 0)} of ${catalog.stats[s.target.stat].label}.</p>
+    <p class="hint">Needs ${fmtRate(catalog, s.target.stat, s.needRate)} of ${catalog.stats[s.target.stat].label}; the plan makes ${fmtRate(catalog, s.target.stat, vm.plan.potentialRates[s.target.stat])} when powered.</p>
   </div>`
 }

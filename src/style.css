@@ -131,3 +131,9 @@ td.out { color: var(--muted); font-size: .85em; }
 /* Simple layout: header scrolls away so the summary bar can own the top edge. */
 body[data-layout="simple"] header { position: static; }
 body[data-layout="simple"] .summary { top: 0; }
+
+.boosts { display: inline-flex; flex-direction: column; gap: .15rem; align-items: flex-end; }
+.boost { display: inline-flex; align-items: center; gap: .2rem; }
+.boost small { display: inline; font-size: .68em; }
+.ok { color: var(--good); font-size: .9em; }
+.card.data h4 { margin: .8rem 0 .3rem; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }

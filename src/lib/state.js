@@ -10,8 +10,9 @@ export function defaultState() {
     world: Object.fromEntries(OUTPUT_STATS.map(s => [s, 0])),
     current: {},          // machineId -> count (built today)
     planned: {},          // machineId -> count (target build)
-    boostCurrent: {},     // machineId -> M (seed/larva/fuse multiplier), absent = ×1
+    boostCurrent: {},     // machineId -> {stat: M} (seed/larva/fuse multiplier per stat), absent = ×1
     boostPlanned: {},
+    rocketValues: {},     // rocketId -> × per rocket (local correction of shipped value)
     modsCurrent: {},      // rocketId -> launched count
     modsPlanned: {},
     overrides: {},        // machineId -> {energy?, out?}
@@ -31,7 +32,8 @@ export function looksLikeState(input) {
 
 /** Is there anything worth losing? */
 export function isEmpty(state) {
-  return !Object.keys(state.current).length && !Object.keys(state.planned).length && !OUTPUT_STATS.some(s => state.world[s] > 0)
+  return ['current', 'planned', 'boostCurrent', 'boostPlanned', 'modsCurrent', 'modsPlanned', 'overrides', 'rocketValues']
+    .every(k => !Object.keys(state[k] ?? {}).length) && !OUTPUT_STATS.some(s => state.world[s] > 0)
 }
 
 /** Coerce untrusted JSON into a valid state (drops unknown keys, non-finite numbers). */
@@ -46,8 +48,11 @@ export function sanitize(input) {
   d.planned = map(input.planned, Math.floor)
   d.modsCurrent = map(input.modsCurrent, Math.floor)
   d.modsPlanned = map(input.modsPlanned, Math.floor)
-  d.boostCurrent = map(input.boostCurrent, v => v)
-  d.boostPlanned = map(input.boostPlanned, v => v)
+  const boosts = o => Object.fromEntries(Object.entries(isObj(o) ? o : {})
+    .map(([id, b]) => [id, map(b, v => v)]).filter(([, b]) => Object.keys(b).length))
+  d.boostCurrent = boosts(input.boostCurrent)
+  d.boostPlanned = boosts(input.boostPlanned)
+  d.rocketValues = map(input.rocketValues, v => v)
   for (const k of ['current', 'planned', 'modsCurrent', 'modsPlanned']) for (const [id, v] of Object.entries(d[k])) if (!v) delete d[k][id]
   if (isObj(input.overrides)) {
     for (const [id, o] of Object.entries(input.overrides)) {
@@ -80,9 +85,9 @@ export function save(state, storage = globalThis.localStorage) {
   try { storage?.setItem(KEY, JSON.stringify(state)) } catch { /* quota / private mode */ }
 }
 
-// Share links carry the plan, not device preferences or local data overrides.
+// Share links carry the plan, not device preferences or local data corrections (overrides, rocket values).
 export function encodeShare(state) {
-  const { overrides, settings, ...rest } = state
+  const { overrides, rocketValues, settings, ...rest } = state
   const { mode, ...shared } = settings
   const bytes = new TextEncoder().encode(JSON.stringify({ ...rest, settings: shared }))
   let bin = ''
@@ -102,7 +107,7 @@ export function decodeShare(str) {
 
 /** Apply a shared plan onto local state: keep local overrides and layout mode. */
 export function mergeShared(local, shared) {
-  return { ...shared, overrides: local.overrides, settings: { ...shared.settings, mode: local.settings.mode } }
+  return { ...shared, overrides: local.overrides, rocketValues: local.rocketValues, settings: { ...shared.settings, mode: local.settings.mode } }
 }
 
 /** Minimal observable store. */

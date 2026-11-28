@@ -12,6 +12,7 @@ export function dataView(state, vm, catalog) {
     <p class="hint">${catalog.meta.note ?? ''} Data: <a href="${safeUrl(catalog.meta.source)}" target="_blank" rel="noopener noreferrer">${catalog.meta.gameVersion ?? 'game files'}</a>.
       Edit a value to override it in this browser only; share links don't include overrides. Clear a cell to go back to the shipped value. Units are in-game base units per second.</p>
     <p class="hint">${catalog.fuseNotes}</p>
+    ${rocketTable(state, vm, catalog)}
     <div class="table-wrap"><table class="machines datatable">
       <thead><tr><th>Machine</th><th>kW</th>${stats.map(s => html`<th>${catalog.stats[s].short}<small>${catalog.stats[s].ladder[0].unit}/s</small></th>`)}<th>Confidence</th><th>Sources</th><th></th></tr></thead>
       <tbody>
@@ -40,6 +41,28 @@ export function dataView(state, vm, catalog) {
       </tbody>
     </table></div>
   </div>`
+}
+
+function rocketTable(state, vm, catalog) {
+  const defs = vm.rocketDefs.filter(d => vm.planet.purification || !d.stats.includes('purification'))
+  return html`
+  <h4>Rockets (× per rocket)</h4>
+  <div class="table-wrap"><table class="machines datatable rockets">
+    <thead><tr><th>Rocket</th><th>Stat</th><th>× each</th><th>Confidence</th><th>Notes</th><th></th></tr></thead>
+    <tbody>
+    ${defs.map(d => {
+      const base = catalog.modifiers.find(x => x.id === d.id)
+      return html`<tr data-key="rk-${d.id}">
+        <td>${d.name}</td><td>${d.stats.map(s => catalog.stats[s].label).join(', ')}</td>
+        <td><input type="text" inputmode="decimal" class="num ${d.overridden ? 'changed' : ''}" data-act="rocket-value" data-id="${d.id}" value="${d.value ?? ''}" placeholder="?" title="Shipped: ${base.value ?? 'unknown'}" aria-label="${d.name} multiplier per rocket"></td>
+        <td><span class="conf ${base.confidence}">${base.confidence}</span></td>
+        <td><small>${base.notes}</small>${base.sources?.map((u, i) => html` <a href="${safeUrl(u)}" target="_blank" rel="noopener noreferrer">[${i + 1}]</a>`)}</td>
+        <td>${d.overridden ? html`<button class="link" data-act="reset-rocket" data-id="${d.id}">reset</button>` : ''}</td>
+      </tr>`
+    })}
+    </tbody>
+  </table></div>
+  <h4>Machines</h4>`
 }
 
 export function safeUrl(u) {

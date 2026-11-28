@@ -9,7 +9,7 @@ The calculator is only as good as its numbers. This page says where each number 
   - `high` (114 machines): web sources agree on energy and every output.
   - `medium` (11): only the game files cover it. That is the Toxicity purification machines plus one name with a diacritic that didn't match.
   - No machine had a web value that disagreed with the game files.
-- **Blueprint planet** notes come from [`mikehauck/planet-crafter-planner`](https://github.com/mikehauck/planet-crafter-planner). They say where a blueprint is found, not that the machine only works on that planet.
+- **Blueprint planet** tags come from [`mikehauck/planet-crafter-planner`](https://github.com/mikehauck/planet-crafter-planner). A machine tagged with another planet (e.g. T2 Wind turbine → Aqualis) has its unlock threshold checked only on that planet. Anywhere else it counts as "blueprint" and is unknown, so the unlocked-only solver and power suggestions skip it.
 - **Regenerate** when a new dump is published:
 
 ```bash
@@ -25,14 +25,14 @@ These come from [`perara/planet-crafter-dedicated-server`](https://github.com/pe
 
 | Rule | Detail | Source |
 |---|---|---|
-| Ti | O₂ + Heat + Pressure + Biomass, plus Purification once the planet's purification is above 0 | `units.rs` |
+| Ti | O₂ + Heat + Pressure + Biomass, plus Purification once the planet's purification is above 0. That happens within a tick of any purifier running, so a scenario that produces purification counts it. | `units.rs` |
 | Biomass | Plants + Insects + Animals | `units.rs` |
 | Power | Machines run only if production is **strictly greater** than consumption. Being exactly balanced counts as a shortage. | `energy.rs` |
 | Power cutoff | Oxygen, heat, pressure and purification generation drop to **0 planet-wide**, including zero-energy items like flower pots. Plants, insects and animals keep growing. | `units.rs` |
-| Machine multiplier M | M is the sum of the % of the seeds, larvae, eggs and fuses inside a machine, divided by 100. It **replaces** ×1 rather than adding to it, and applies to that one stat. | `machines.rs`, `production.rs` |
-| Rockets | Planet-wide multiplier per stat equal to the sum of the rockets' multipliers. It **replaces** ×1, so one T1 rocket gives ×10 and two give ×20. | `units.rs`, `rockets/tests.rs` |
+| Machine multiplier M | M is set **per machine and per stat**. It is the sum of the % of the seeds, larvae, eggs and fuses boosting that stat, divided by 100, and it **replaces** ×1 rather than adding to it. A pressure fuse on a T5 Heater raises its pressure, not its heat. | `machines.rs`, `production.rs` |
+| Rockets | Planet-wide multiplier per stat equal to the sum of the rockets' multipliers. It **replaces** ×1, so one T1 rocket gives ×10 and two give ×20. It multiplies only the increase; negative outputs are added afterwards. | `units.rs`, `rockets/tests.rs` |
 | Terraformation pace | Scales all generation except energy | `units.rs` |
-| Unit ladders | Each step is ×1000. O₂ goes ppq→ppm, heat pK→mK, pressure nPa→Pa, biomass g→Tt, Ti up to YTi. | `units.rs` (label counts) |
+| Unit ladders | Each step is ×1000. O₂ ppq→ppm (4 labels), heat pK→mK (4), pressure nPa→Pa (4), biomass g→Tt (7), plants/insects/animals g→Gt (6), purification (8), Ti (11). The names of Ti's top two labels (RTi, QTi) are assumed. | `units.rs` (label counts) |
 
 Not modelled: the multiplayer terraformation factor, Toxicity's energy cap at low purification, machines placed underwater (which get no power), optimizer range and capacity, and growth/production fuses.
 
@@ -45,6 +45,8 @@ Not modelled: the multiplayer terraformation factor, Toxicity's energy cap at lo
 | O₂/Heat/Pressure T2 | 60 | low | pindrop snippet; Fandom says 5000% (×50) |
 | Plants / Insects / Animals T1 | 12.5 / 15 / 17.5 | low | Fandom Rockets page only |
 | Purification | unknown | — | not found |
+
+Any rocket value can be corrected locally in **Machine data → Rockets**.
 
 Fuses: an O₂ fuse T1 is 500% (×5), confirmed in game data. Heat, pressure and plant fuses are reported at 500%. A T1 optimizer reaches 5 machines per fuse (range 120); a T2 reaches 8 (range 250).
 

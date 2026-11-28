@@ -39,6 +39,14 @@
     {
      "unit": "YTi",
      "factor": 1000000000000000000000000
+    },
+    {
+     "unit": "RTi",
+     "factor": 1000000000000000000000000000
+    },
+    {
+     "unit": "QTi",
+     "factor": 1000000000000000000000000000000
     }
    ]
   },
@@ -280,7 +288,7 @@
    "purification": 1
   },
   "purificationWhenPositive": true,
-  "notes": "Ti = O2 + Heat + Pressure + Biomass (+ Purification once the planet's purification is above 0). Biomass = Plants + Insects + Animals. Ladders step by x1000; label counts per unit from WorldUnit label tables.",
+  "notes": "Ti = O2 + Heat + Pressure + Biomass (+ Purification once the planet's purification is above 0). Biomass = Plants + Insects + Animals. Ladders step by x1000; label counts per unit from WorldUnit label tables. Ti has 11 labels in game; the names of the top two (RTi, QTi) follow SI prefixes and are assumed.",
   "sources": [
    "https://raw.githubusercontent.com/perara/planet-crafter-dedicated-server/main/server/src/units.rs"
   ]

@@ -12,7 +12,7 @@ const UNLOCK_LADDER = {
   Oxygen: ['ppq', 'ppt', 'ppb', 'ppm'], Heat: ['pK', 'nK', 'µK', 'mK'], Pressure: ['nPa', 'µPa', 'mPa', 'Pa'],
   Biomass: ['g', 'kg', 't', 'kt', 'Mt', 'Gt', 'Tt'], Plants: ['g', 'kg', 't', 'kt', 'Mt', 'Gt'], Insects: ['g', 'kg', 't', 'kt', 'Mt', 'Gt'],
   Animals: ['g', 'kg', 't', 'kt', 'Mt', 'Gt'], Purification: ['Pu', 'kPu', 'MPu', 'GPu', 'TPu', 'PPu', 'EPu', 'ZPu'],
-  Terraformation: ['Ti', 'kTi', 'MTi', 'GTi', 'TTi', 'PTi', 'ETi', 'ZTi', 'YTi'],
+  Terraformation: ['Ti', 'kTi', 'MTi', 'GTi', 'TTi', 'PTi', 'ETi', 'ZTi', 'YTi', 'RTi', 'QTi'],
 }
 
 export function scaled(type, v) {
@@ -23,10 +23,13 @@ export function scaled(type, v) {
 }
 
 const REQ_STAT = { Terraformation: 'ti', Oxygen: 'oxygen', Heat: 'heat', Pressure: 'pressure', Biomass: 'biomass', Plants: 'plants', Insects: 'insects', Animals: 'animals', Purification: 'purification' }
-/** Machine-readable unlock: {stat, value} for world-unit thresholds, {kind} otherwise. */
-export function unlockReq(type, value) {
-  if (REQ_STAT[type]) return { stat: REQ_STAT[type], value }
-  return { kind: type === 'Null' ? 'blueprint' : type === 'SystemTerraformation' ? 'systemTi' : type, value }
+/**
+ * Machine-readable unlock: {stat, value} for world-unit thresholds, {kind} otherwise.
+ * `planet` (blueprint home) limits the threshold to that planet; elsewhere it's a blueprint.
+ */
+export function unlockReq(type, value, planet) {
+  const req = REQ_STAT[type] ? { stat: REQ_STAT[type], value } : { kind: type === 'Null' ? 'blueprint' : type === 'SystemTerraformation' ? 'systemTi' : type, value }
+  return planet ? { ...req, planet: planet.toLowerCase() } : req
 }
 
 export function unlockText(type, value) {
@@ -35,6 +38,9 @@ export function unlockText(type, value) {
   if (type === 'SystemTerraformation') return `System Ti ${value.toExponential(2)}`
   return `${type === 'Terraformation' ? 'Terraformation' : type} ${scaled(type, value)}`
 }
+
+// Keep a machine family in one category even when one tier's largest output differs.
+const CATEGORY_OVERRIDE = { OreExtractor2: 'heat' }
 
 const norm = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '')
 const F = {
@@ -69,24 +75,28 @@ export function build(dump, research, planner) {
     const s = x.stats ?? {}
     if (!s.energy && !STATS.some(k => s[k])) continue
     const o = Object.fromEntries(STATS.filter(k => s[k]).map(k => [k, s[k]]))
+    const home = planet[x.id] || null
     const terra = STATS.reduce((a, k) => a + (k === 'purification' ? 0 : (s[k] ?? 0)), 0)
-    let category, boostStat
-    if (s.energy > 0) { category = 'energy'; boostStat = 'energy' }
-    else if (s.purification) { category = 'purification'; boostStat = 'purification' }
-    else if (!terra) { category = 'base'; boostStat = null }
+    let category
+    if (CATEGORY_OVERRIDE[x.id]) category = CATEGORY_OVERRIDE[x.id]
+    else if (s.energy > 0) category = 'energy'
+    else if (s.purification) category = 'purification'
+    else if (!terra) category = 'base'
     else {
-      boostStat = ['oxygen', 'heat', 'pressure', 'plants', 'insects', 'animals'].sort((a, b) => (s[b] ?? 0) - (s[a] ?? 0))[0]
-      category = ['plants', 'insects', 'animals'].includes(boostStat) ? 'biomass' : boostStat
+      const top = ['oxygen', 'heat', 'pressure', 'plants', 'insects', 'animals'].sort((a, b) => (s[b] ?? 0) - (s[a] ?? 0))[0]
+      category = ['plants', 'insects', 'animals'].includes(top) ? 'biomass' : top
     }
     const cands = idx.get(norm(x.displayName)) ?? []
     const r = cands.find(e => agrees(e, s)) ?? cands[0]
     const corroborated = !!r && agrees(r, s)
     const name = x.displayName.replace(/^t(\d)/, 'T$1')
     out.push({
-      id: x.id, name, category, energy: s.energy ?? 0, out: o, boostStat,
-      unlock: unlockText(x.unlockType, x.unlockValue),
-      unlockReq: unlockReq(x.unlockType, x.unlockValue),
-      notes: [planet[x.id] ? `Blueprint from ${planet[x.id]}.` : '', r && !corroborated ? 'Web sources disagree with the game files; game files used.' : ''].filter(Boolean).join(' '),
+      id: x.id, name, category, energy: s.energy ?? 0, out: o,
+      unlock: !home ? unlockText(x.unlockType, x.unlockValue)
+        : x.unlockType === 'Null' ? `blueprint (found on ${home})`
+          : `${home}: ${unlockText(x.unlockType, x.unlockValue)}; blueprint elsewhere`,
+      unlockReq: unlockReq(x.unlockType, x.unlockValue, home),
+      notes: [home ? `Blueprint from ${home}.` : '', r && !corroborated ? 'Web sources disagree with the game files; game files used.' : ''].filter(Boolean).join(' '),
       sources: [DUMP_URL, ...(corroborated ? (r.sources ?? []).filter(u => /^https?:\/\//.test(u)).slice(0, 2) : [])],
       confidence: corroborated ? 'high' : 'medium',
     })

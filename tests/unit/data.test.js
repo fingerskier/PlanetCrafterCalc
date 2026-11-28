@@ -3,7 +3,7 @@ import stats from '../../src/data/stats.json'
 import machines from '../../src/data/machines.json'
 import modifiers from '../../src/data/modifiers.json'
 import planets from '../../src/data/planets.json'
-import { buildCatalog } from '../../src/lib/catalog.js'
+import { buildCatalog, isUnlocked, boostableStats } from '../../src/lib/catalog.js'
 import { OUTPUT_STATS, computeTotals } from '../../src/lib/model.js'
 import { unlockText } from '../../scripts/import-game-data.mjs'
 
@@ -32,6 +32,9 @@ describe('shipped data', () => {
       expect(s.ladder[0].factor, k).toBe(1)
       s.ladder.forEach((l, i) => expect(l.factor).toBe(1000 ** i))
     }
+    // label counts from the game's WorldUnit tables
+    const n = Object.fromEntries(Object.entries(cat.stats).map(([k, s]) => [k, s.ladder.length]))
+    expect(n).toEqual({ ti: 11, oxygen: 4, heat: 4, pressure: 4, biomass: 7, plants: 6, insects: 6, animals: 6, purification: 8 })
   })
   it('planet stages are Ti thresholds in ascending order with unique ids', () => {
     for (const p of cat.planets) {
@@ -47,6 +50,21 @@ describe('shipped data', () => {
     const r = computeTotals(cat.machines, { EnergyGenerator1: 3, Heater1: 1, Vegetube1: 1, Drill0: 1 }, { tiRule: cat.tiRule, energyRule: cat.energyRule })
     expect(r.energy.powered).toBe(true)
     expect(r.rates.ti).toBeCloseTo(0.3 + 0.15 + 0.2)
+  })
+})
+
+describe('unlocks', () => {
+  it('blueprints from another planet are unknown elsewhere, threshold-checked at home', () => {
+    const b = cat.byId
+    expect(isUnlocked(b.Heater1, {}, 'prime')).toBe(true)
+    expect(isUnlocked(b.Heater2, { oxygen: 0 }, 'prime')).toBe(false)
+    expect(isUnlocked(b.WindTurbine1, {}, 'prime')).toBe(null)
+    expect(isUnlocked(b.WindTurbine1, {}, 'aqualis')).toBe(true)
+    expect(isUnlocked(b.Fireplace, {}, 'prime')).toBe(null)
+  })
+  it('boostable stats follow outputs', () => {
+    expect(boostableStats(cat.byId.Heater5)).toEqual(['heat', 'pressure'])
+    expect(boostableStats(cat.byId.EnergyGenerator1)).toEqual(['energy'])
   })
 })
 

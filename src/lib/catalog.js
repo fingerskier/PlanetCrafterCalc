@@ -7,12 +7,22 @@ export const CATEGORY_LABEL = {
   purification: 'Purification (Toxicity)', base: 'Base & industry',
 }
 
-/** true / false for world-unit unlocks; null when it depends on blueprints or the system Ti. */
-export function isUnlocked(m, world) {
+/**
+ * true / false for world-unit unlocks; null when it depends on a blueprint, the system Ti,
+ * or a threshold that only applies on another planet (blueprint home).
+ */
+export function isUnlocked(m, world, planetId) {
   const r = m.unlockReq
   if (!r) return null
+  if (r.planet && r.planet !== planetId) return null
   if (r.stat) return (world[r.stat] ?? 0) >= r.value
   return null
+}
+
+/** Stats a machine's × multipliers can apply to (its outputs, or energy for generators). */
+export function boostableStats(m) {
+  if (m.energy > 0) return ['energy']
+  return OUTPUT_STATS.filter(s => m.out[s])
 }
 
 export function buildCatalog({ stats, machines, modifiers, planets }) {
@@ -22,7 +32,6 @@ export function buildCatalog({ stats, machines, modifiers, planets }) {
     category: CATEGORY_ORDER.includes(m.category) ? m.category : 'base',
     energy: m.energy ?? 0,
     out: Object.fromEntries(OUTPUT_STATS.map(s => [s, m.out?.[s] ?? 0])),
-    boostStat: m.boostStat ?? null,
     unlock: m.unlock ?? null,
     unlockReq: m.unlockReq ?? null,
     notes: m.notes ?? '',

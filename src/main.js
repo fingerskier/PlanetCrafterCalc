@@ -81,10 +81,11 @@ root.addEventListener('click', e => {
     case 'simple-tab': ui.simpleTab = tab; render(); break
     case 'detailed-tab': ui.detailedTab = tab; render(); break
     case 'simple-edit': ui.simpleEditing = which; render(); break
-    case 'copy-plan': store.update(s => { s.planned = { ...s.current }; s.modsPlanned = { ...s.modsCurrent }; s.boostPlanned = { ...s.boostCurrent } }); break
+    case 'copy-plan': store.update(s => { s.planned = { ...s.current }; s.modsPlanned = { ...s.modsCurrent }; s.boostPlanned = structuredClone(s.boostCurrent) }); break
     case 'category': ui.category = t.dataset.cat; render(); break
     case 'target': store.update(s => { s.settings.targetStage = s.settings.targetStage === id ? null : id }); break
     case 'reset-override': store.update(s => { delete s.overrides[id] }); break
+    case 'reset-rocket': store.update(s => { delete s.rocketValues[id] }); break
   }
 })
 
@@ -99,6 +100,13 @@ root.addEventListener('input', e => {
 
 root.addEventListener('change', e => {
   const t = e.target
+  onChange(t)
+  // A committed text input keeps focus (Enter), and mount() never rewrites a focused input,
+  // so show the normalized stored value explicitly now that the change is applied.
+  if (t.matches('input[type=text]') && t.isConnected) t.value = t.getAttribute('value') ?? ''
+})
+
+function onChange(t) {
   const { act, id, which, stat, key } = t.dataset
   switch (act) {
     case 'count':
@@ -111,7 +119,18 @@ root.addEventListener('change', e => {
     case 'boost': {
       const v = String(t.value).trim() ? parseNumber(t.value) : 1
       if (!(v > 0)) return revert(t)
-      store.update(s => { if (v === 1) delete s[which][id]; else s[which][id] = v })
+      store.update(s => {
+        const b = s[which][id] ?? {}
+        if (v === 1) delete b[stat]; else b[stat] = v
+        if (Object.keys(b).length) s[which][id] = b; else delete s[which][id]
+      })
+      break
+    }
+    case 'rocket-value': {
+      const blank = !String(t.value).trim()
+      const v = blank ? null : parseNumber(t.value)
+      if (!blank && !(v > 0)) return revert(t)
+      store.update(s => { const base = catalog.modifiers.find(d => d.id === id)?.value; if (blank || v === base) delete s.rocketValues[id]; else s.rocketValues[id] = v })
       break
     }
     case 'world': {
@@ -154,7 +173,7 @@ root.addEventListener('change', e => {
       break
     }
   }
-})
+}
 
 // ---- header actions -----------------------------------------------------------------
 header.addEventListener('click', async e => {

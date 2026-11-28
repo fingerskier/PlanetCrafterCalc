@@ -42,10 +42,11 @@ describe('rocketMultipliers', () => {
 })
 
 describe('machineMult', () => {
-  it('applies only to the boost stat and only when > 0', () => {
-    expect(machineMult(M[1], 'heat', { heater: 5 })).toBe(5)
-    expect(machineMult(M[1], 'pressure', { heater: 5 })).toBe(1)
-    expect(machineMult(M[1], 'heat', { heater: 0 })).toBe(1)
+  it('is per stat and only when > 0', () => {
+    expect(machineMult(M[1], 'heat', { heater: { heat: 5 } })).toBe(5)
+    expect(machineMult(M[1], 'pressure', { heater: { heat: 5 } })).toBe(1)
+    expect(machineMult(M[1], 'pressure', { heater: { pressure: 5 } })).toBe(5)
+    expect(machineMult(M[1], 'heat', { heater: { heat: 0 } })).toBe(1)
   })
 })
 
@@ -82,11 +83,26 @@ describe('computeTotals', () => {
   })
   it('applies M, pace and rockets; M boosts only its stat; pace never scales energy', () => {
     const r = computeTotals(M, { gen: 1, tube: 1 }, {
-      tiRule: TI, boosts: { tube: 5, gen: 2 }, pace: 2, rocketDefs: ROCKETS, rocketCounts: { o1: 1 },
+      tiRule: TI, boosts: { tube: { oxygen: 5 }, gen: { energy: 2 } }, pace: 2, rocketDefs: ROCKETS, rocketCounts: { o1: 1 },
     })
     expect(r.energy.produced).toBe(20)
     expect(r.rates.oxygen).toBe(2 * 2 * 5 * 10)
     expect(r.rates.plants).toBe(1 * 2)
+  })
+  it('a pressure fuse on a heater boosts pressure only', () => {
+    const r = computeTotals(M, { gen: 1, heater: 1 }, { tiRule: TI, boosts: { heater: { pressure: 5 } } })
+    expect(r.rates.heat).toBe(5)
+    expect(r.rates.pressure).toBe(5)
+  })
+  it('rockets multiply only the increase, not negative outputs', () => {
+    const ms = [{ id: 'g', energy: 10, out: {} }, { id: 'a', energy: -1, out: { oxygen: 10 } }, { id: 'b', energy: -1, out: { oxygen: -5 } }]
+    const r = computeTotals(ms, { g: 1, a: 1, b: 1 }, { tiRule: TI, rocketDefs: ROCKETS, rocketCounts: { o1: 1 } })
+    expect(r.rates.oxygen).toBe(95)
+  })
+  it('purification joins Ti as soon as it is being produced', () => {
+    const r = computeTotals(M, { gen: 1, purifier: 1 }, { tiRule: TI })
+    expect(r.rates.purification).toBe(4)
+    expect(r.rates.ti).toBe(4)
   })
   it('power factor scales consumption only', () => {
     const r = computeTotals(M, { gen: 1, heater: 1 }, { powerFactor: 2 })
@@ -119,7 +135,7 @@ describe('time & stages', () => {
 
 describe('solvers', () => {
   it('machineContribution includes pace, M and rockets', () => {
-    expect(machineContribution(M[2], 'ti', { tiRule: TI, pace: 2, boosts: { tube: 3 }, mult: { oxygen: 10 } })).toBe(2 * 2 * 3 * 10 + 1 * 2)
+    expect(machineContribution(M[2], 'ti', { tiRule: TI, pace: 2, boosts: { tube: { oxygen: 3 } }, mult: { oxygen: 10 } })).toBe(2 * 2 * 3 * 10 + 1 * 2)
   })
   it('machinesNeeded rounds up and reports energy', () => {
     const r = machinesNeeded({ machine: M[1], stat: 'ti', target: 1200, seconds: 10, current: 0, rate: 0, tiRule: TI })
@@ -139,6 +155,12 @@ describe('solvers', () => {
     expect(generatorsNeeded(0, M[0])).toBe(1)
     expect(generatorsNeeded(5, M[0])).toBe(0)
     expect(generatorsNeeded(-20, M[0], 2)).toBe(2)
+    // 6 × 0.35 + 0.3 sums to 2.3999999999999995; 2 turbines (2.4) would land exactly on balance
+    const ms = [{ id: 'v', energy: -0.35, out: {} }, { id: 'l', energy: -0.3, out: {} }]
+    const net = computeTotals(ms, { v: 6, l: 1 }).energy.net
+    const k = generatorsNeeded(net, { energy: 1.2 })
+    expect(k).toBe(3)
+    expect(computeTotals([...ms, { id: 'w', energy: 1.2, out: {} }], { v: 6, l: 1, w: k }).energy.powered).toBe(true)
     expect(generatorsNeeded(-5, M[1])).toBeNull()
   })
 })

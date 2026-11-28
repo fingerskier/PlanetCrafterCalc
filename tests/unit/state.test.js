@@ -12,8 +12,9 @@ describe('state', () => {
     expect(s.settings.globalFactor).toBe(1)
   })
   it('keeps fractional boosts and valid overrides only', () => {
-    const s = sanitize({ boostCurrent: { a: 2.5, b: -1 }, overrides: { h: { energy: -2, out: { heat: 3, bogus: 1 } }, bad: 5, empty: {}, arr: [] } })
-    expect(s.boostCurrent).toEqual({ a: 2.5 })
+    const s = sanitize({ boostCurrent: { a: { heat: 2.5, oxygen: -1 }, b: { heat: 0 }, c: 3 }, rocketValues: { r: 50, q: -1 }, overrides: { h: { energy: -2, out: { heat: 3, bogus: 1 } }, bad: 5, empty: {}, arr: [] } })
+    expect(s.boostCurrent).toEqual({ a: { heat: 2.5 } })
+    expect(s.rocketValues).toEqual({ r: 50 })
     expect(s.overrides).toEqual({ h: { energy: -2, out: { heat: 3 } } })
   })
   it('looksLikeState rejects unrelated JSON', () => {
@@ -22,23 +23,31 @@ describe('state', () => {
     expect(looksLikeState(defaultState())).toBe(true)
     expect(looksLikeState({ v: 1, current: {} })).toBe(true)
   })
-  it('isEmpty', () => {
+  it('isEmpty counts local corrections too', () => {
     const s = defaultState()
     expect(isEmpty(s)).toBe(true)
     s.world.heat = 1
     expect(isEmpty(s)).toBe(false)
+    const t = defaultState(); t.overrides = { a: { energy: 1 } }
+    expect(isEmpty(t)).toBe(false)
+    const u = defaultState(); u.rocketValues = { r: 2 }
+    expect(isEmpty(u)).toBe(false)
   })
   it('share round-trips plan but not overrides or layout mode', () => {
     const s = defaultState()
     s.current = { heaterT1: 3 }
     s.world.heat = 1e6
     s.overrides = { x: { energy: 1 } }
+    s.rocketValues = { r: 50 }
+    s.boostPlanned = { h: { pressure: 5 } }
     s.settings.mode = 'detailed'
     s.settings.planet = 'toxicity'
     const back = decodeShare(encodeShare(s))
     expect(back.current).toEqual({ heaterT1: 3 })
     expect(back.world.heat).toBe(1e6)
     expect(back.overrides).toEqual({})
+    expect(back.rocketValues).toEqual({})
+    expect(back.boostPlanned).toEqual({ h: { pressure: 5 } })
     expect(back.settings.mode).toBe('auto')
     expect(back.settings.planet).toBe('toxicity')
   })

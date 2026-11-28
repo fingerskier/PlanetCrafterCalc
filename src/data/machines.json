@@ -11,7 +11,6 @@
    "category": "energy",
    "energy": 1.2,
    "out": {},
-   "boostStat": "energy",
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -31,7 +30,6 @@
    "category": "energy",
    "energy": 6.5,
    "out": {},
-   "boostStat": "energy",
    "unlock": "Terraformation 1 kTi",
    "unlockReq": {
     "stat": "ti",
@@ -51,7 +49,6 @@
    "category": "energy",
    "energy": 19.5,
    "out": {},
-   "boostStat": "energy",
    "unlock": "Terraformation 17.5 kTi",
    "unlockReq": {
     "stat": "ti",
@@ -71,7 +68,6 @@
    "category": "energy",
    "energy": 86.5,
    "out": {},
-   "boostStat": "energy",
    "unlock": "Pressure 60 µPa",
    "unlockReq": {
     "stat": "pressure",
@@ -91,11 +87,11 @@
    "category": "energy",
    "energy": 290,
    "out": {},
-   "boostStat": "energy",
-   "unlock": "start",
+   "unlock": "Aqualis: start; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 0
+    "value": 0,
+    "planet": "aqualis"
    },
    "notes": "Blueprint from Aqualis.",
    "sources": [
@@ -111,7 +107,6 @@
    "category": "energy",
    "energy": 331.5,
    "out": {},
-   "boostStat": "energy",
    "unlock": "Pressure 1.5 mPa",
    "unlockReq": {
     "stat": "pressure",
@@ -131,7 +126,6 @@
    "category": "energy",
    "energy": 1485,
    "out": {},
-   "boostStat": "energy",
    "unlock": "Heat 750 µK",
    "unlockReq": {
     "stat": "heat",
@@ -153,7 +147,6 @@
    "out": {
     "heat": 0.3
    },
-   "boostStat": "heat",
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -175,7 +168,6 @@
    "out": {
     "heat": 4.5
    },
-   "boostStat": "heat",
    "unlock": "Oxygen 1.85 ppt",
    "unlockReq": {
     "stat": "oxygen",
@@ -197,7 +189,6 @@
    "out": {
     "heat": 13
    },
-   "boostStat": "heat",
    "unlock": "Pressure 100 mPa",
    "unlockReq": {
     "stat": "pressure",
@@ -219,7 +210,6 @@
    "out": {
     "heat": 15
    },
-   "boostStat": "heat",
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -242,7 +232,6 @@
     "heat": 28.5,
     "pressure": 0.6
    },
-   "boostStat": "heat",
    "unlock": "Oxygen 80 ppt",
    "unlockReq": {
     "stat": "oxygen",
@@ -265,7 +254,6 @@
     "heat": 17.5,
     "pressure": 15
    },
-   "boostStat": "heat",
    "unlock": "Pressure 155 µPa",
    "unlockReq": {
     "stat": "pressure",
@@ -288,7 +276,6 @@
     "heat": 45,
     "pressure": 32
    },
-   "boostStat": "heat",
    "unlock": "Plants 15.5 kt",
    "unlockReq": {
     "stat": "plants",
@@ -303,6 +290,28 @@
    "confidence": "high"
   },
   {
+   "id": "OreExtractor2",
+   "name": "T2 Ore Extractor",
+   "category": "heat",
+   "energy": -164,
+   "out": {
+    "heat": 79.5,
+    "pressure": 85
+   },
+   "unlock": "Pressure 364.5 mPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 364500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Pressure",
+    "https://pindrop.gg/planet-crafter/guides/ore-extractor"
+   ],
+   "confidence": "high"
+  },
+  {
    "id": "RecyclingMachine2",
    "name": "T2 Recycling machine",
    "category": "heat",
@@ -311,11 +320,11 @@
     "heat": 125,
     "pressure": 47
    },
-   "boostStat": "heat",
-   "unlock": "blueprint / microchip",
+   "unlock": "Selenea: blueprint / microchip; blueprint elsewhere",
    "unlockReq": {
     "kind": "blueprint",
-    "value": 0
+    "value": 0,
+    "planet": "selenea"
    },
    "notes": "Blueprint from Selenea.",
    "sources": [
@@ -334,7 +343,6 @@
     "heat": 202,
     "pressure": 135
    },
-   "boostStat": "heat",
    "unlock": "Pressure 11.11 Pa",
    "unlockReq": {
     "stat": "pressure",
@@ -357,7 +365,6 @@
     "heat": 538,
     "pressure": 35.5
    },
-   "boostStat": "heat",
    "unlock": "Oxygen 63 ppb",
    "unlockReq": {
     "stat": "oxygen",
@@ -380,7 +387,6 @@
     "heat": 4530,
     "pressure": 280
    },
-   "boostStat": "heat",
    "unlock": "Biomass 8.3 kt",
    "unlockReq": {
     "stat": "biomass",
@@ -402,7 +408,6 @@
    "out": {
     "oxygen": 0.15
    },
-   "boostStat": "oxygen",
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -424,7 +429,6 @@
    "out": {
     "oxygen": 1.2
    },
-   "boostStat": "oxygen",
    "unlock": "Heat 500 pK",
    "unlockReq": {
     "stat": "heat",
@@ -446,7 +450,6 @@
    "out": {
     "oxygen": 5
    },
-   "boostStat": "oxygen",
    "unlock": "Oxygen 420 ppt",
    "unlockReq": {
     "stat": "oxygen",
@@ -468,7 +471,6 @@
    "out": {
     "oxygen": 13
    },
-   "boostStat": "oxygen",
    "unlock": "Oxygen 30 ppt",
    "unlockReq": {
     "stat": "oxygen",
@@ -491,7 +493,6 @@
     "oxygen": 15,
     "plants": 15
    },
-   "boostStat": "oxygen",
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -512,7 +513,6 @@
    "out": {
     "oxygen": 50
    },
-   "boostStat": "oxygen",
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -534,7 +534,6 @@
     "oxygen": 50,
     "plants": 50
    },
-   "boostStat": "oxygen",
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -556,7 +555,6 @@
     "oxygen": 108,
     "plants": 0.19
    },
-   "boostStat": "oxygen",
    "unlock": "Oxygen 150 ppt",
    "unlockReq": {
     "stat": "oxygen",
@@ -579,7 +577,6 @@
     "oxygen": 127,
     "plants": 0.8
    },
-   "boostStat": "oxygen",
    "unlock": "Heat 2 µK",
    "unlockReq": {
     "stat": "heat",
@@ -601,7 +598,6 @@
    "out": {
     "oxygen": 135
    },
-   "boostStat": "oxygen",
    "unlock": "Heat 100 nK",
    "unlockReq": {
     "stat": "heat",
@@ -624,7 +620,6 @@
     "oxygen": 75,
     "plants": 75
    },
-   "boostStat": "oxygen",
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -645,7 +640,6 @@
     "oxygen": 161,
     "plants": 9.2
    },
-   "boostStat": "oxygen",
    "unlock": "Pressure 2.5 mPa",
    "unlockReq": {
     "stat": "pressure",
@@ -668,7 +662,6 @@
     "oxygen": 150,
     "plants": 150
    },
-   "boostStat": "oxygen",
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -691,7 +684,6 @@
     "oxygen": 325,
     "plants": 43.5
    },
-   "boostStat": "oxygen",
    "unlock": "Biomass 500 kg",
    "unlockReq": {
     "stat": "biomass",
@@ -714,7 +706,6 @@
     "oxygen": 350,
     "plants": 23
    },
-   "boostStat": "oxygen",
    "unlock": "Biomass 25 kg",
    "unlockReq": {
     "stat": "biomass",
@@ -737,7 +728,6 @@
     "oxygen": 200,
     "plants": 200
    },
-   "boostStat": "oxygen",
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -759,7 +749,6 @@
     "oxygen": 920,
     "plants": 97
    },
-   "boostStat": "oxygen",
    "unlock": "Biomass 40 t",
    "unlockReq": {
     "stat": "biomass",
@@ -782,7 +771,6 @@
     "oxygen": 1450,
     "plants": 11
    },
-   "boostStat": "oxygen",
    "unlock": "Heat 12 µK",
    "unlockReq": {
     "stat": "heat",
@@ -806,11 +794,11 @@
     "plants": 500,
     "insects": 250
    },
-   "boostStat": "oxygen",
-   "unlock": "blueprint / microchip",
+   "unlock": "Skeo: blueprint / microchip; blueprint elsewhere",
    "unlockReq": {
     "kind": "blueprint",
-    "value": 0
+    "value": 0,
+    "planet": "skeo"
    },
    "notes": "Blueprint from Skeo.",
    "sources": [
@@ -828,7 +816,6 @@
     "oxygen": 2650,
     "plants": 375
    },
-   "boostStat": "oxygen",
    "unlock": "Oxygen 600 ppb",
    "unlockReq": {
     "stat": "oxygen",
@@ -851,7 +838,6 @@
     "oxygen": 7750,
     "plants": 1450
    },
-   "boostStat": "oxygen",
    "unlock": "Terraformation 41.5 GTi",
    "unlockReq": {
     "stat": "ti",
@@ -873,11 +859,11 @@
    "out": {
     "pressure": 0.1
    },
-   "boostStat": "pressure",
-   "unlock": "start",
+   "unlock": "Humble: start; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 0
+    "value": 0,
+    "planet": "humble"
    },
    "notes": "Blueprint from Humble.",
    "sources": [
@@ -895,7 +881,6 @@
    "out": {
     "pressure": 0.2
    },
-   "boostStat": "pressure",
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -917,11 +902,11 @@
    "out": {
     "pressure": 1.2
    },
-   "boostStat": "pressure",
-   "unlock": "Terraformation 25 kTi",
+   "unlock": "Humble: Terraformation 25 kTi; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 25000
+    "value": 25000,
+    "planet": "humble"
    },
    "notes": "Blueprint from Humble.",
    "sources": [
@@ -940,7 +925,6 @@
     "heat": 0.1,
     "pressure": 1.5
    },
-   "boostStat": "pressure",
    "unlock": "Pressure 1.2 µPa",
    "unlockReq": {
     "stat": "pressure",
@@ -962,11 +946,11 @@
    "out": {
     "pressure": 13
    },
-   "boostStat": "pressure",
-   "unlock": "Terraformation 1 MTi",
+   "unlock": "Humble: Terraformation 1 MTi; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 1000000
+    "value": 1000000,
+    "planet": "humble"
    },
    "notes": "Blueprint from Humble.",
    "sources": [
@@ -985,7 +969,6 @@
     "heat": 0.25,
     "pressure": 17
    },
-   "boostStat": "pressure",
    "unlock": "Heat 21 nK",
    "unlockReq": {
     "stat": "heat",
@@ -1000,29 +983,6 @@
    "confidence": "high"
   },
   {
-   "id": "OreExtractor2",
-   "name": "T2 Ore Extractor",
-   "category": "pressure",
-   "energy": -164,
-   "out": {
-    "heat": 79.5,
-    "pressure": 85
-   },
-   "boostStat": "pressure",
-   "unlock": "Pressure 364.5 mPa",
-   "unlockReq": {
-    "stat": "pressure",
-    "value": 364500000
-   },
-   "notes": "",
-   "sources": [
-    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
-    "https://planet-crafter.fandom.com/wiki/Pressure",
-    "https://pindrop.gg/planet-crafter/guides/ore-extractor"
-   ],
-   "confidence": "high"
-  },
-  {
    "id": "Drill3",
    "name": "T4 Drill",
    "category": "pressure",
@@ -1031,7 +991,6 @@
     "heat": 25,
     "pressure": 459
    },
-   "boostStat": "pressure",
    "unlock": "Heat 41 µK",
    "unlockReq": {
     "stat": "heat",
@@ -1054,7 +1013,6 @@
     "heat": 295,
     "pressure": 3650
    },
-   "boostStat": "pressure",
    "unlock": "Biomass 23 kt",
    "unlockReq": {
     "stat": "biomass",
@@ -1076,7 +1034,6 @@
    "out": {
     "insects": 50
    },
-   "boostStat": "insects",
    "unlock": "Insects 800 kg",
    "unlockReq": {
     "stat": "insects",
@@ -1099,7 +1056,6 @@
     "plants": 95,
     "insects": 8
    },
-   "boostStat": "plants",
    "unlock": "Insects 1.5 t",
    "unlockReq": {
     "stat": "insects",
@@ -1121,7 +1077,6 @@
    "out": {
     "insects": 200
    },
-   "boostStat": "insects",
    "unlock": "Plants 140 t",
    "unlockReq": {
     "stat": "plants",
@@ -1144,7 +1099,6 @@
     "plants": 350,
     "insects": 15
    },
-   "boostStat": "plants",
    "unlock": "Plants 80 t",
    "unlockReq": {
     "stat": "plants",
@@ -1166,7 +1120,6 @@
    "out": {
     "animals": 400
    },
-   "boostStat": "animals",
    "unlock": "Animals 150 kg",
    "unlockReq": {
     "stat": "animals",
@@ -1190,11 +1143,11 @@
     "plants": 275,
     "insects": 135
    },
-   "boostStat": "plants",
-   "unlock": "blueprint / microchip",
+   "unlock": "Aqualis: blueprint / microchip; blueprint elsewhere",
    "unlockReq": {
     "kind": "blueprint",
-    "value": 0
+    "value": 0,
+    "planet": "aqualis"
    },
    "notes": "Blueprint from Aqualis.",
    "sources": [
@@ -1211,7 +1164,6 @@
    "out": {
     "insects": 850
    },
-   "boostStat": "insects",
    "unlock": "Plants 2.7 kt",
    "unlockReq": {
     "stat": "plants",
@@ -1234,7 +1186,6 @@
     "insects": 25,
     "animals": 850
    },
-   "boostStat": "animals",
    "unlock": "Biomass 42 kt",
    "unlockReq": {
     "stat": "biomass",
@@ -1257,7 +1208,6 @@
     "plants": 758,
     "insects": 890
    },
-   "boostStat": "insects",
    "unlock": "Insects 145 t",
    "unlockReq": {
     "stat": "insects",
@@ -1280,7 +1230,6 @@
     "plants": 2980,
     "insects": 187
    },
-   "boostStat": "plants",
    "unlock": "Insects 64.25 t",
    "unlockReq": {
     "stat": "insects",
@@ -1302,7 +1251,6 @@
    "out": {
     "insects": 8750
    },
-   "boostStat": "insects",
    "unlock": "Insects 925 t",
    "unlockReq": {
     "stat": "insects",
@@ -1324,11 +1272,11 @@
    "out": {
     "insects": 9160
    },
-   "boostStat": "insects",
-   "unlock": "start",
+   "unlock": "Aqualis: start; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 0
+    "value": 0,
+    "planet": "aqualis"
    },
    "notes": "Blueprint from Aqualis.",
    "sources": [
@@ -1347,7 +1295,6 @@
     "plants": 50,
     "animals": 9750
    },
-   "boostStat": "animals",
    "unlock": "Animals 6.5 t",
    "unlockReq": {
     "stat": "animals",
@@ -1370,7 +1317,6 @@
     "plants": 75,
     "animals": 10750
    },
-   "boostStat": "animals",
    "unlock": "Plants 80 t",
    "unlockReq": {
     "stat": "plants",
@@ -1395,11 +1341,11 @@
     "insects": 120,
     "animals": 11350
    },
-   "boostStat": "animals",
-   "unlock": "Terraformation 72.5 GTi",
+   "unlock": "Aqualis: Terraformation 72.5 GTi; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 72500000000
+    "value": 72500000000,
+    "planet": "aqualis"
    },
    "notes": "Blueprint from Aqualis.",
    "sources": [
@@ -1417,7 +1363,6 @@
    "out": {
     "animals": 13750
    },
-   "boostStat": "animals",
    "unlock": "Biomass 500 kg",
    "unlockReq": {
     "stat": "biomass",
@@ -1439,11 +1384,11 @@
    "out": {
     "purification": 0.8
    },
-   "boostStat": "purification",
-   "unlock": "start",
+   "unlock": "Toxicity: start; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 0
+    "value": 0,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1459,11 +1404,11 @@
    "out": {
     "purification": 1
    },
-   "boostStat": "purification",
-   "unlock": "start",
+   "unlock": "Toxicity: start; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 0
+    "value": 0,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1479,11 +1424,11 @@
    "out": {
     "purification": 7
    },
-   "boostStat": "purification",
-   "unlock": "start",
+   "unlock": "Toxicity: start; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 0
+    "value": 0,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1499,11 +1444,11 @@
    "out": {
     "purification": 15
    },
-   "boostStat": "purification",
-   "unlock": "Purification 480 kPu",
+   "unlock": "Toxicity: Purification 480 kPu; blueprint elsewhere",
    "unlockReq": {
     "stat": "purification",
-    "value": 480000
+    "value": 480000,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1519,11 +1464,11 @@
    "out": {
     "purification": 38
    },
-   "boostStat": "purification",
-   "unlock": "Purification 175 kPu",
+   "unlock": "Toxicity: Purification 175 kPu; blueprint elsewhere",
    "unlockReq": {
     "stat": "purification",
-    "value": 175000
+    "value": 175000,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1539,11 +1484,11 @@
    "out": {
     "purification": 89
    },
-   "boostStat": "purification",
-   "unlock": "Purification 250 kPu",
+   "unlock": "Toxicity: Purification 250 kPu; blueprint elsewhere",
    "unlockReq": {
     "stat": "purification",
-    "value": 250000
+    "value": 250000,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1559,11 +1504,11 @@
    "out": {
     "purification": 100
    },
-   "boostStat": "purification",
-   "unlock": "Purification 58 MPu",
+   "unlock": "Toxicity: Purification 58 MPu; blueprint elsewhere",
    "unlockReq": {
     "stat": "purification",
-    "value": 58000000
+    "value": 58000000,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1579,11 +1524,11 @@
    "out": {
     "purification": 197
    },
-   "boostStat": "purification",
-   "unlock": "Purification 50 MPu",
+   "unlock": "Toxicity: Purification 50 MPu; blueprint elsewhere",
    "unlockReq": {
     "stat": "purification",
-    "value": 50000000
+    "value": 50000000,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1599,11 +1544,11 @@
    "out": {
     "purification": 1950
    },
-   "boostStat": "purification",
-   "unlock": "Purification 500 MPu",
+   "unlock": "Toxicity: Purification 500 MPu; blueprint elsewhere",
    "unlockReq": {
     "stat": "purification",
-    "value": 500000000
+    "value": 500000000,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1619,11 +1564,11 @@
    "out": {
     "purification": 11680
    },
-   "boostStat": "purification",
-   "unlock": "Purification 50 GPu",
+   "unlock": "Toxicity: Purification 50 GPu; blueprint elsewhere",
    "unlockReq": {
     "stat": "purification",
-    "value": 50000000000
+    "value": 50000000000,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1637,7 +1582,6 @@
    "category": "base",
    "energy": -0.2,
    "out": {},
-   "boostStat": null,
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -1657,7 +1601,6 @@
    "category": "base",
    "energy": -0.25,
    "out": {},
-   "boostStat": null,
    "unlock": "Heat 5 nK",
    "unlockReq": {
     "stat": "heat",
@@ -1677,7 +1620,6 @@
    "category": "base",
    "energy": -0.3,
    "out": {},
-   "boostStat": null,
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -1697,7 +1639,6 @@
    "category": "base",
    "energy": -0.4,
    "out": {},
-   "boostStat": null,
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -1717,7 +1658,6 @@
    "category": "base",
    "energy": -0.4,
    "out": {},
-   "boostStat": null,
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -1737,7 +1677,6 @@
    "category": "base",
    "energy": -0.4,
    "out": {},
-   "boostStat": null,
    "unlock": "Pressure 4 µPa",
    "unlockReq": {
     "stat": "pressure",
@@ -1757,7 +1696,6 @@
    "category": "base",
    "energy": -0.5,
    "out": {},
-   "boostStat": null,
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -1777,11 +1715,11 @@
    "category": "base",
    "energy": -0.6,
    "out": {},
-   "boostStat": null,
-   "unlock": "start",
+   "unlock": "Toxicity: start; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 0
+    "value": 0,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1796,7 +1734,6 @@
    "category": "base",
    "energy": -1.2,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -1816,7 +1753,6 @@
    "category": "base",
    "energy": -1.3,
    "out": {},
-   "boostStat": null,
    "unlock": "Heat 2 nK",
    "unlockReq": {
     "stat": "heat",
@@ -1836,11 +1772,11 @@
    "category": "base",
    "energy": -2,
    "out": {},
-   "boostStat": null,
-   "unlock": "start",
+   "unlock": "Toxicity: start; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 0
+    "value": 0,
+    "planet": "toxicity"
    },
    "notes": "Blueprint from Toxicity.",
    "sources": [
@@ -1855,7 +1791,6 @@
    "category": "base",
    "energy": -3.4,
    "out": {},
-   "boostStat": null,
    "unlock": "start",
    "unlockReq": {
     "stat": "ti",
@@ -1875,7 +1810,6 @@
    "category": "base",
    "energy": -11,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 30 kTi",
    "unlockReq": {
     "stat": "ti",
@@ -1895,7 +1829,6 @@
    "category": "base",
    "energy": -12.5,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 175 kTi",
    "unlockReq": {
     "stat": "ti",
@@ -1915,7 +1848,6 @@
    "category": "base",
    "energy": -12.5,
    "out": {},
-   "boostStat": null,
    "unlock": "System Ti 1.00e+20",
    "unlockReq": {
     "kind": "systemTi",
@@ -1934,7 +1866,6 @@
    "category": "base",
    "energy": -12.5,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -1954,7 +1885,6 @@
    "category": "base",
    "energy": -14.7,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -1974,7 +1904,6 @@
    "category": "base",
    "energy": -15,
    "out": {},
-   "boostStat": null,
    "unlock": "Pressure 4 µPa",
    "unlockReq": {
     "stat": "pressure",
@@ -1994,7 +1923,6 @@
    "category": "base",
    "energy": -15,
    "out": {},
-   "boostStat": null,
    "unlock": "Oxygen 10 ppt",
    "unlockReq": {
     "stat": "oxygen",
@@ -2014,7 +1942,6 @@
    "category": "base",
    "energy": -18,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -2034,7 +1961,6 @@
    "category": "base",
    "energy": -19,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 30 kTi",
    "unlockReq": {
     "stat": "ti",
@@ -2054,7 +1980,6 @@
    "category": "base",
    "energy": -25,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -2073,11 +1998,11 @@
    "category": "base",
    "energy": -25,
    "out": {},
-   "boostStat": null,
-   "unlock": "Terraformation 35 MTi",
+   "unlock": "Skeo: Terraformation 35 MTi; blueprint elsewhere",
    "unlockReq": {
     "stat": "ti",
-    "value": 35000000
+    "value": 35000000,
+    "planet": "skeo"
    },
    "notes": "Blueprint from Skeo.",
    "sources": [
@@ -2093,7 +2018,6 @@
    "category": "base",
    "energy": -29.5,
    "out": {},
-   "boostStat": null,
    "unlock": "Biomass 35 t",
    "unlockReq": {
     "stat": "biomass",
@@ -2113,7 +2037,6 @@
    "category": "base",
    "energy": -30,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -2133,7 +2056,6 @@
    "category": "base",
    "energy": -34.7,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 4.15 TTi",
    "unlockReq": {
     "stat": "ti",
@@ -2152,7 +2074,6 @@
    "category": "base",
    "energy": -35.2,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 550 MTi",
    "unlockReq": {
     "stat": "ti",
@@ -2172,7 +2093,6 @@
    "category": "base",
    "energy": -40,
    "out": {},
-   "boostStat": null,
    "unlock": "Biomass 865 g",
    "unlockReq": {
     "stat": "biomass",
@@ -2192,7 +2112,6 @@
    "category": "base",
    "energy": -50,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 70 MTi",
    "unlockReq": {
     "stat": "ti",
@@ -2212,7 +2131,6 @@
    "category": "base",
    "energy": -55,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 345 kTi",
    "unlockReq": {
     "stat": "ti",
@@ -2232,7 +2150,6 @@
    "category": "base",
    "energy": -63,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 6.5 MTi",
    "unlockReq": {
     "stat": "ti",
@@ -2252,7 +2169,6 @@
    "category": "base",
    "energy": -75,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -2271,7 +2187,6 @@
    "category": "base",
    "energy": -75,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -2291,7 +2206,6 @@
    "category": "base",
    "energy": -95,
    "out": {},
-   "boostStat": null,
    "unlock": "Biomass 500 kg",
    "unlockReq": {
     "stat": "biomass",
@@ -2311,7 +2225,6 @@
    "category": "base",
    "energy": -105.5,
    "out": {},
-   "boostStat": null,
    "unlock": "Oxygen 87 ppm",
    "unlockReq": {
     "stat": "oxygen",
@@ -2330,7 +2243,6 @@
    "category": "base",
    "energy": -117.5,
    "out": {},
-   "boostStat": null,
    "unlock": "Biomass 80 kg",
    "unlockReq": {
     "stat": "biomass",
@@ -2350,7 +2262,6 @@
    "category": "base",
    "energy": -120,
    "out": {},
-   "boostStat": null,
    "unlock": "Biomass 75 kt",
    "unlockReq": {
     "stat": "biomass",
@@ -2369,7 +2280,6 @@
    "category": "base",
    "energy": -150,
    "out": {},
-   "boostStat": null,
    "unlock": "Heat 1.85 mK",
    "unlockReq": {
     "stat": "heat",
@@ -2389,7 +2299,6 @@
    "category": "base",
    "energy": -155,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 2.5 GTi",
    "unlockReq": {
     "stat": "ti",
@@ -2409,7 +2318,6 @@
    "category": "base",
    "energy": -215,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 5 GTi",
    "unlockReq": {
     "stat": "ti",
@@ -2429,11 +2337,11 @@
    "category": "base",
    "energy": -250,
    "out": {},
-   "boostStat": null,
-   "unlock": "blueprint / microchip",
+   "unlock": "Selenea: blueprint / microchip; blueprint elsewhere",
    "unlockReq": {
     "kind": "blueprint",
-    "value": 0
+    "value": 0,
+    "planet": "selenea"
    },
    "notes": "Blueprint from Selenea.",
    "sources": [
@@ -2449,7 +2357,6 @@
    "category": "base",
    "energy": -265,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -2468,7 +2375,6 @@
    "category": "base",
    "energy": -276,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 25 GTi",
    "unlockReq": {
     "stat": "ti",
@@ -2488,7 +2394,6 @@
    "category": "base",
    "energy": -292,
    "out": {},
-   "boostStat": null,
    "unlock": "Biomass 60 kt",
    "unlockReq": {
     "stat": "biomass",
@@ -2507,7 +2412,6 @@
    "category": "base",
    "energy": -317.5,
    "out": {},
-   "boostStat": null,
    "unlock": "Insects 400 t",
    "unlockReq": {
     "stat": "insects",
@@ -2526,7 +2430,6 @@
    "category": "base",
    "energy": -375,
    "out": {},
-   "boostStat": null,
    "unlock": "System Ti 1.00e+18",
    "unlockReq": {
     "kind": "systemTi",
@@ -2545,7 +2448,6 @@
    "category": "base",
    "energy": -425,
    "out": {},
-   "boostStat": null,
    "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
@@ -2564,7 +2466,6 @@
    "category": "base",
    "energy": -450,
    "out": {},
-   "boostStat": null,
    "unlock": "System Ti 1.00e+25",
    "unlockReq": {
     "kind": "systemTi",
@@ -2583,11 +2484,11 @@
    "category": "base",
    "energy": -715,
    "out": {},
-   "boostStat": null,
-   "unlock": "blueprint / microchip",
+   "unlock": "Skeo: blueprint / microchip; blueprint elsewhere",
    "unlockReq": {
     "kind": "blueprint",
-    "value": 0
+    "value": 0,
+    "planet": "skeo"
    },
    "notes": "Blueprint from Skeo.",
    "sources": [
@@ -2602,7 +2503,6 @@
    "category": "base",
    "energy": -850,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 40 GTi",
    "unlockReq": {
     "stat": "ti",
@@ -2622,7 +2522,6 @@
    "category": "base",
    "energy": -1890,
    "out": {},
-   "boostStat": null,
    "unlock": "Terraformation 250 GTi",
    "unlockReq": {
     "stat": "ti",
