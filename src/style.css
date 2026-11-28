@@ -39,6 +39,8 @@ th, td { padding: .3rem .4rem; text-align: left; vertical-align: middle; }
 td.r, th.r { text-align: right; }
 .cmp th { font-weight: 500; color: var(--muted); }
 .cmp td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.col.right .cmp { font-size: .84rem; }
+.col.right .cmp th, .col.right .cmp td { padding: .28rem .3rem; }
 table.machines td.r { white-space: nowrap; }
 .mods .num { width: 3.2em; }
 .cmp thead th { font-size: .8em; text-transform: uppercase; letter-spacing: .04em; }
@@ -92,7 +94,7 @@ details.cat summary { padding: .7rem .9rem; cursor: pointer; font-weight: 600; d
 /* ---------- detailed (desktop) ---------- */
 .detailed { padding: .8rem 1rem; }
 .detailed .tabs.top { display: flex; gap: .4rem; margin-bottom: .8rem; }
-.cols { display: grid; grid-template-columns: 290px minmax(0, 1fr) 370px; gap: .9rem; align-items: start; }
+.cols { display: grid; grid-template-columns: 270px minmax(0, 1fr) 400px; gap: .9rem; align-items: start; }
 .col.left, .col.right { position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow: auto; }
 .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .5rem; }
 .toolbar input[type=search] { flex: 1 1 180px; }
