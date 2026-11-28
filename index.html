@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1720">
+  <meta name="description" content="Plan energy and terraforming output (oxygen, heat, pressure, biomass) for The Planet Crafter.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Planet Crafter Calculator</title>
+</head>
+<body>
+  <header>
+    <h1>Planet Crafter Calc</h1>
+    <div class="mode" role="group" aria-label="Layout">
+      <button data-mode="auto">Auto</button>
+      <button data-mode="simple">Simple</button>
+      <button data-mode="detailed">Detailed</button>
+    </div>
+    <div class="actions">
+      <button data-act="share" title="Copy a link with this plan">Share</button>
+      <button data-act="export" title="Download plan JSON">Export</button>
+      <button data-act="import" title="Load plan JSON">Import</button>
+      <button data-act="reset" title="Clear everything">Reset</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <div id="app"></div>
+  <footer>Unofficial fan tool. Machine values are community-sourced; check the Machine data tab for sources and override anything that differs in your game.</footer>
+  <div id="toast" role="status" hidden></div>
+  <div id="update" role="alert" hidden>New version available. <button>Reload</button></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

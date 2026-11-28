@@ -1,0 +1,5 @@
+{ "meta": { "note": "PROVISIONAL" }, "machines": [
+  { "id": "windTurbine", "name": "Wind Turbine", "category": "energy", "energy": 1.2, "out": {}, "confidence": "low", "sources": [] },
+  { "id": "heaterT1", "name": "Heater T1", "category": "heat", "tier": 1, "energy": -1, "out": { "heat": 0.3 }, "confidence": "high", "sources": [] },
+  { "id": "heaterT3", "name": "Heater T3", "category": "heat", "tier": 3, "energy": -17.5, "out": { "heat": 28.5, "pressure": 0.6 }, "confidence": "high", "sources": [] }
+] }
