@@ -1,0 +1,491 @@
+{
+ "planets": [
+  {
+   "id": "prime",
+   "name": "Prime",
+   "purification": false,
+   "stagesNote": "Thresholds from the game files (build 2.103) via pindrop.gg.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/planets"
+   ],
+   "stages": [
+    {
+     "id": "blue-sky",
+     "name": "Blue Sky",
+     "stat": "ti",
+     "threshold": 175000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "clouds",
+     "name": "Clouds",
+     "stat": "ti",
+     "threshold": 350000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "rain",
+     "name": "Rain",
+     "stat": "ti",
+     "threshold": 875000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "liquid-water",
+     "name": "Liquid Water",
+     "stat": "ti",
+     "threshold": 3000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "lakes",
+     "name": "Lakes",
+     "stat": "ti",
+     "threshold": 50000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "moss",
+     "name": "Moss",
+     "stat": "ti",
+     "threshold": 200000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "flora",
+     "name": "Flora",
+     "stat": "ti",
+     "threshold": 700000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "trees",
+     "name": "Trees",
+     "stat": "ti",
+     "threshold": 2000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "insects",
+     "name": "Insects",
+     "stat": "ti",
+     "threshold": 8000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "breathable-atmosphere",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 32000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "fish",
+     "name": "Fish",
+     "stat": "ti",
+     "threshold": 120000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "amphibians",
+     "name": "Amphibians",
+     "stat": "ti",
+     "threshold": 425000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "mammals",
+     "name": "Mammals",
+     "stat": "ti",
+     "threshold": 1250000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "complete-terraformation",
+     "name": "Complete terraformation",
+     "stat": "ti",
+     "threshold": 4000000000000.0,
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "humble",
+   "name": "Humble",
+   "purification": false,
+   "stagesNote": "Thresholds from the game files (build 2.103) via pindrop.gg.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/planets"
+   ],
+   "stages": [
+    {
+     "id": "blue-sky",
+     "name": "Blue Sky",
+     "stat": "ti",
+     "threshold": 175000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "clouds",
+     "name": "Clouds",
+     "stat": "ti",
+     "threshold": 350000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "rain",
+     "name": "Rain",
+     "stat": "ti",
+     "threshold": 875000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "liquid-water",
+     "name": "Liquid Water",
+     "stat": "ti",
+     "threshold": 3000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "lakes",
+     "name": "Lakes",
+     "stat": "ti",
+     "threshold": 50000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "moss",
+     "name": "Moss",
+     "stat": "ti",
+     "threshold": 200000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "flora",
+     "name": "Flora",
+     "stat": "ti",
+     "threshold": 700000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "trees",
+     "name": "Trees",
+     "stat": "ti",
+     "threshold": 2000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "insects",
+     "name": "Insects",
+     "stat": "ti",
+     "threshold": 8000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "breathable-atmosphere",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 32000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "fish",
+     "name": "Fish",
+     "stat": "ti",
+     "threshold": 120000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "amphibians",
+     "name": "Amphibians",
+     "stat": "ti",
+     "threshold": 425000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "mammals",
+     "name": "Mammals",
+     "stat": "ti",
+     "threshold": 1250000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "complete-terraformation",
+     "name": "Complete terraformation",
+     "stat": "ti",
+     "threshold": 4000000000000.0,
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "selenea",
+   "name": "Selenea",
+   "purification": false,
+   "stagesNote": "Thresholds from the game files (build 2.103) via pindrop.gg.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/planets"
+   ],
+   "stages": [
+    {
+     "id": "water-cycle",
+     "name": "Water cycle",
+     "stat": "ti",
+     "threshold": 150000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "vegetation",
+     "name": "Vegetation",
+     "stat": "ti",
+     "threshold": 1500000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "clear-sky",
+     "name": "Clear sky",
+     "stat": "ti",
+     "threshold": 20000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "breathable-atmosphere",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 250000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "natural-life",
+     "name": "Natural life",
+     "stat": "ti",
+     "threshold": 1000000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "complete-terraformation",
+     "name": "Complete terraformation",
+     "stat": "ti",
+     "threshold": 5000000000000.0,
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "aqualis",
+   "name": "Aqualis",
+   "purification": false,
+   "stagesNote": "Thresholds from the game files (build 2.103) via pindrop.gg.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/planets"
+   ],
+   "stages": [
+    {
+     "id": "seismic-activity",
+     "name": "Seismic activity",
+     "stat": "ti",
+     "threshold": 10000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "corals",
+     "name": "Corals",
+     "stat": "ti",
+     "threshold": 200000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "seismic-shocks",
+     "name": "Seismic shocks",
+     "stat": "ti",
+     "threshold": 1000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "water-plants",
+     "name": "Water plants",
+     "stat": "ti",
+     "threshold": 9000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "breathable-atmosphere",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 100000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "natural-life",
+     "name": "Natural life",
+     "stat": "ti",
+     "threshold": 1100000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "complete-terraformation",
+     "name": "Complete terraformation",
+     "stat": "ti",
+     "threshold": 7000000000000.0,
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "toxicity",
+   "name": "Toxicity",
+   "purification": true,
+   "stagesNote": "Thresholds from the game files (build 2.103) via pindrop.gg.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/planets"
+   ],
+   "stages": [
+    {
+     "id": "toxic-dust",
+     "name": "Toxic dust",
+     "stat": "ti",
+     "threshold": 200000,
+     "confidence": "medium",
+     "note": "The stage asset has no name key; pindrop infers 'Toxic dust'."
+    },
+    {
+     "id": "acid-rains",
+     "name": "Acid rains",
+     "stat": "ti",
+     "threshold": 500000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "toxic-eruptions",
+     "name": "Toxic eruptions",
+     "stat": "ti",
+     "threshold": 2000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "clear-sky",
+     "name": "Clear sky",
+     "stat": "ti",
+     "threshold": 5000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "vegetation-renewal",
+     "name": "Vegetation renewal",
+     "stat": "ti",
+     "threshold": 10000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "purified-atmosphere",
+     "name": "Purified atmosphere",
+     "stat": "ti",
+     "threshold": 50000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "purified-water-cycle",
+     "name": "Purified water cycle",
+     "stat": "ti",
+     "threshold": 150000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "vegetation",
+     "name": "Vegetation",
+     "stat": "ti",
+     "threshold": 1000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "purified-oceans",
+     "name": "Purified oceans",
+     "stat": "ti",
+     "threshold": 7000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "insects",
+     "name": "Insects",
+     "stat": "ti",
+     "threshold": 45000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "breathable-atmosphere",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 350000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "natural-life",
+     "name": "Natural life",
+     "stat": "ti",
+     "threshold": 1500000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "complete-terraformation",
+     "name": "Complete terraformation",
+     "stat": "ti",
+     "threshold": 6500000000000.0,
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "skeo",
+   "name": "Skeo",
+   "purification": false,
+   "stagesNote": "Thresholds from the game files (build 2.103) via pindrop.gg.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/planets"
+   ],
+   "stages": [
+    {
+     "id": "ice-melting",
+     "name": "Ice melting",
+     "stat": "ti",
+     "threshold": 350000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "monsoon",
+     "name": "Monsoon",
+     "stat": "ti",
+     "threshold": 2000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "savannah",
+     "name": "Savannah",
+     "stat": "ti",
+     "threshold": 35000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "breathable-atmosphere",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 750000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "herds",
+     "name": "Herds",
+     "stat": "ti",
+     "threshold": 2500000000000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "complete-terraformation",
+     "name": "Complete terraformation",
+     "stat": "ti",
+     "threshold": 8000000000000.0,
+     "confidence": "high"
+    }
+   ]
+  }
+ ]
+}

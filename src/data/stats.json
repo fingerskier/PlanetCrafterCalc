@@ -1,0 +1,310 @@
+{
+ "stats": {
+  "ti": {
+   "label": "Terraformation",
+   "short": "Ti",
+   "ladder": [
+    {
+     "unit": "Ti",
+     "factor": 1
+    },
+    {
+     "unit": "kTi",
+     "factor": 1000
+    },
+    {
+     "unit": "MTi",
+     "factor": 1000000
+    },
+    {
+     "unit": "GTi",
+     "factor": 1000000000
+    },
+    {
+     "unit": "TTi",
+     "factor": 1000000000000
+    },
+    {
+     "unit": "PTi",
+     "factor": 1000000000000000
+    },
+    {
+     "unit": "ETi",
+     "factor": 1000000000000000000
+    },
+    {
+     "unit": "ZTi",
+     "factor": 1000000000000000000000
+    },
+    {
+     "unit": "YTi",
+     "factor": 1000000000000000000000000
+    },
+    {
+     "unit": "RTi",
+     "factor": 1000000000000000000000000000
+    },
+    {
+     "unit": "QTi",
+     "factor": 1000000000000000000000000000000
+    }
+   ]
+  },
+  "oxygen": {
+   "label": "Oxygen",
+   "short": "O₂",
+   "ladder": [
+    {
+     "unit": "ppq",
+     "factor": 1
+    },
+    {
+     "unit": "ppt",
+     "factor": 1000
+    },
+    {
+     "unit": "ppb",
+     "factor": 1000000
+    },
+    {
+     "unit": "ppm",
+     "factor": 1000000000
+    }
+   ]
+  },
+  "heat": {
+   "label": "Heat",
+   "short": "Heat",
+   "ladder": [
+    {
+     "unit": "pK",
+     "factor": 1
+    },
+    {
+     "unit": "nK",
+     "factor": 1000
+    },
+    {
+     "unit": "µK",
+     "factor": 1000000
+    },
+    {
+     "unit": "mK",
+     "factor": 1000000000
+    }
+   ]
+  },
+  "pressure": {
+   "label": "Pressure",
+   "short": "Pres",
+   "ladder": [
+    {
+     "unit": "nPa",
+     "factor": 1
+    },
+    {
+     "unit": "µPa",
+     "factor": 1000
+    },
+    {
+     "unit": "mPa",
+     "factor": 1000000
+    },
+    {
+     "unit": "Pa",
+     "factor": 1000000000
+    }
+   ]
+  },
+  "biomass": {
+   "label": "Biomass",
+   "short": "Bio",
+   "ladder": [
+    {
+     "unit": "g",
+     "factor": 1
+    },
+    {
+     "unit": "kg",
+     "factor": 1000
+    },
+    {
+     "unit": "t",
+     "factor": 1000000
+    },
+    {
+     "unit": "kt",
+     "factor": 1000000000
+    },
+    {
+     "unit": "Mt",
+     "factor": 1000000000000
+    },
+    {
+     "unit": "Gt",
+     "factor": 1000000000000000
+    },
+    {
+     "unit": "Tt",
+     "factor": 1000000000000000000
+    }
+   ]
+  },
+  "plants": {
+   "label": "Plants",
+   "short": "Plants",
+   "ladder": [
+    {
+     "unit": "g",
+     "factor": 1
+    },
+    {
+     "unit": "kg",
+     "factor": 1000
+    },
+    {
+     "unit": "t",
+     "factor": 1000000
+    },
+    {
+     "unit": "kt",
+     "factor": 1000000000
+    },
+    {
+     "unit": "Mt",
+     "factor": 1000000000000
+    },
+    {
+     "unit": "Gt",
+     "factor": 1000000000000000
+    }
+   ]
+  },
+  "insects": {
+   "label": "Insects",
+   "short": "Ins",
+   "ladder": [
+    {
+     "unit": "g",
+     "factor": 1
+    },
+    {
+     "unit": "kg",
+     "factor": 1000
+    },
+    {
+     "unit": "t",
+     "factor": 1000000
+    },
+    {
+     "unit": "kt",
+     "factor": 1000000000
+    },
+    {
+     "unit": "Mt",
+     "factor": 1000000000000
+    },
+    {
+     "unit": "Gt",
+     "factor": 1000000000000000
+    }
+   ]
+  },
+  "animals": {
+   "label": "Animals",
+   "short": "Anim",
+   "ladder": [
+    {
+     "unit": "g",
+     "factor": 1
+    },
+    {
+     "unit": "kg",
+     "factor": 1000
+    },
+    {
+     "unit": "t",
+     "factor": 1000000
+    },
+    {
+     "unit": "kt",
+     "factor": 1000000000
+    },
+    {
+     "unit": "Mt",
+     "factor": 1000000000000
+    },
+    {
+     "unit": "Gt",
+     "factor": 1000000000000000
+    }
+   ]
+  },
+  "purification": {
+   "label": "Purification",
+   "short": "Pur",
+   "ladder": [
+    {
+     "unit": "Pu",
+     "factor": 1
+    },
+    {
+     "unit": "kPu",
+     "factor": 1000
+    },
+    {
+     "unit": "MPu",
+     "factor": 1000000
+    },
+    {
+     "unit": "GPu",
+     "factor": 1000000000
+    },
+    {
+     "unit": "TPu",
+     "factor": 1000000000000
+    },
+    {
+     "unit": "PPu",
+     "factor": 1000000000000000
+    },
+    {
+     "unit": "EPu",
+     "factor": 1000000000000000000
+    },
+    {
+     "unit": "ZPu",
+     "factor": 1000000000000000000000
+    }
+   ]
+  }
+ },
+ "tiRule": {
+  "weights": {
+   "oxygen": 1,
+   "heat": 1,
+   "pressure": 1,
+   "biomass": 1,
+   "purification": 1
+  },
+  "purificationWhenPositive": true,
+  "notes": "Ti = O2 + Heat + Pressure + Biomass (+ Purification once the planet's purification is above 0). Biomass = Plants + Insects + Animals. Ladders step by x1000; label counts per unit from WorldUnit label tables. Ti has 11 labels in game; the names of the top two (RTi, QTi) follow SI prefixes and are assumed.",
+  "sources": [
+   "https://raw.githubusercontent.com/perara/planet-crafter-dedicated-server/main/server/src/units.rs"
+  ]
+ },
+ "energyRule": {
+  "strict": true,
+  "haltsStats": [
+   "oxygen",
+   "heat",
+   "pressure",
+   "purification"
+  ],
+  "notes": "Machines run only while energy production is strictly greater than consumption. Otherwise oxygen, heat, pressure and purification generation drop to 0 planet-wide; plants, insects and animals continue. Terraformation pace does not scale energy.",
+  "sources": [
+   "https://raw.githubusercontent.com/perara/planet-crafter-dedicated-server/main/server/src/energy.rs",
+   "https://raw.githubusercontent.com/perara/planet-crafter-dedicated-server/main/server/src/units.rs"
+  ]
+ }
+}
