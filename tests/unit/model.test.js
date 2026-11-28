@@ -1,68 +1,100 @@
 import { describe, it, expect } from 'vitest'
 import {
-  computeTotals, derive, statMultipliers, timeTo, stageEtas, nextStage,
-  machinesNeeded, generatorsNeeded, planDelta, applyOverrides, project,
+  computeTotals, derive, rocketMultipliers, machineMult, timeTo, stageEtas, nextStage,
+  machinesNeeded, generatorsNeeded, planDelta, applyOverrides, project, machineContribution,
 } from '../../src/lib/model.js'
 
 // Fixture data — deliberately not the shipped catalog.
 const M = [
-  { id: 'gen', name: 'Gen', energy: 10, out: {} },
-  { id: 'heater', name: 'Heater', energy: -4, out: { heat: 5 } },
-  { id: 'tube', name: 'Tube', energy: -3, out: { oxygen: 2, plants: 1 } },
-  { id: 'free', name: 'Free spreader', energy: 0, out: { plants: 7 } },
+  { id: 'gen', name: 'Gen', energy: 10, out: {}, boostStat: 'energy' },
+  { id: 'heater', name: 'Heater', energy: -4, out: { heat: 5, pressure: 1 }, boostStat: 'heat' },
+  { id: 'tube', name: 'Tube', energy: -3, out: { oxygen: 2, plants: 1 }, boostStat: 'oxygen' },
+  { id: 'pot', name: 'Pot', energy: 0, out: { oxygen: 7, plants: 7 }, boostStat: 'oxygen' },
+  { id: 'farm', name: 'Farm', energy: -1, out: { insects: 3 }, boostStat: 'insects' },
+  { id: 'purifier', name: 'Purifier', energy: -1, out: { purification: 4 }, boostStat: 'purification' },
 ]
-const TI = { weights: { oxygen: 1, heat: 1, pressure: 1, biomass: 1 } }
+const TI = { weights: { oxygen: 1, heat: 1, pressure: 1, biomass: 1, purification: 1 } }
+const ROCKETS = [
+  { id: 'o1', stats: ['oxygen'], value: 10 },
+  { id: 'o2', stats: ['oxygen'], value: 60 },
+  { id: 'x', stats: ['heat'], value: null },
+]
 
 describe('derive', () => {
-  it('sums biomass and Ti', () => {
-    const d = derive({ oxygen: 1, heat: 2, pressure: 3, plants: 4, insects: 5, animals: 6 }, TI)
-    expect(d.biomass).toBe(15)
-    expect(d.ti).toBe(21)
+  it('sums biomass and Ti; purification only when included', () => {
+    const s = { oxygen: 1, heat: 2, pressure: 3, plants: 4, insects: 5, animals: 6, purification: 100 }
+    expect(derive(s, TI).biomass).toBe(15)
+    expect(derive(s, TI).ti).toBe(21)
+    expect(derive(s, TI, { includePurification: true }).ti).toBe(121)
   })
-  it('respects weights', () => {
-    expect(derive({ oxygen: 10, heat: 10 }, { weights: { oxygen: 2, heat: 0 } }).ti).toBe(20)
+})
+
+describe('rocketMultipliers', () => {
+  it('sums rockets of a stat and replaces ×1 (not 1+…)', () => {
+    const m = rocketMultipliers(ROCKETS, { o1: 2, o2: 1 })
+    expect(m.oxygen).toBe(80)
+    expect(m.heat).toBe(1)
+  })
+  it('ignores unknown values and zero counts', () => {
+    expect(rocketMultipliers(ROCKETS, { x: 3, o1: 0 }).heat).toBe(1)
+    expect(rocketMultipliers(ROCKETS, { x: 3, o1: 0 }).oxygen).toBe(1)
+  })
+})
+
+describe('machineMult', () => {
+  it('applies only to the boost stat and only when > 0', () => {
+    expect(machineMult(M[1], 'heat', { heater: 5 })).toBe(5)
+    expect(machineMult(M[1], 'pressure', { heater: 5 })).toBe(1)
+    expect(machineMult(M[1], 'heat', { heater: 0 })).toBe(1)
   })
 })
 
 describe('computeTotals', () => {
-  it('balances energy and rates when powered', () => {
+  it('needs a strict surplus: exactly balanced is unpowered', () => {
     const r = computeTotals(M, { gen: 1, heater: 1, tube: 2 }, { tiRule: TI })
-    expect(r.energy).toEqual({ produced: 10, consumed: 10, net: 0, powered: true })
-    expect(r.rates.heat).toBe(5)
-    expect(r.rates.oxygen).toBe(4)
-    expect(r.rates.ti).toBe(5 + 4 + 2)
-  })
-  it('halts consumers on deficit but keeps zero-energy machines', () => {
-    const r = computeTotals(M, { gen: 1, heater: 2, tube: 1, free: 1 }, { tiRule: TI })
-    expect(r.energy.net).toBe(-1)
+    expect(r.energy.net).toBe(0)
     expect(r.energy.powered).toBe(false)
     expect(r.rates.heat).toBe(0)
-    expect(r.rates.plants).toBe(7)
-    expect(r.rawRates.heat).toBe(10)
+    expect(r.potentialRates.heat).toBe(5)
   })
-  it('can ignore deficit', () => {
-    const r = computeTotals(M, { heater: 1 }, { tiRule: TI, haltWhenUnpowered: false })
+  it('float noise around zero counts as balanced', () => {
+    const ms = [{ id: 'w', energy: 1.2, out: {} }, { id: 'a', energy: -1, out: {} }, { id: 'b', energy: -0.3, out: {} }]
+    const r = computeTotals(ms, { w: 3, a: 3, b: 2 }, {})
+    expect(r.energy.net).toBe(0)
+  })
+  it('powered: rates flow, Ti sums', () => {
+    const r = computeTotals(M, { gen: 2, heater: 1, tube: 2 }, { tiRule: TI })
+    expect(r.energy).toEqual({ produced: 20, consumed: 10, net: 10, powered: true })
     expect(r.rates.heat).toBe(5)
+    expect(r.rates.oxygen).toBe(4)
+    expect(r.rates.ti).toBe(5 + 1 + 4 + 2)
   })
-  it('applies multipliers', () => {
-    const r = computeTotals(M, { gen: 1, heater: 1 }, {
-      tiRule: TI, modDefs: [{ id: 'f', stats: ['heat'], mode: 'additivePercent', value: 10 }], modCounts: { f: 3 }, globalFactor: 2,
+  it('cutoff zeroes O2/heat/pressure everywhere (even zero-energy pots) but not biomass', () => {
+    const r = computeTotals(M, { heater: 1, pot: 1, farm: 1 }, { tiRule: TI })
+    expect(r.energy.powered).toBe(false)
+    expect(r.rates.oxygen).toBe(0)
+    expect(r.rates.heat).toBe(0)
+    expect(r.rates.plants).toBe(7)
+    expect(r.rates.insects).toBe(3)
+  })
+  it('halt=false ignores the cutoff', () => {
+    expect(computeTotals(M, { heater: 1 }, { tiRule: TI, halt: false }).rates.heat).toBe(5)
+  })
+  it('applies M, pace and rockets; M boosts only its stat; pace never scales energy', () => {
+    const r = computeTotals(M, { gen: 1, tube: 1 }, {
+      tiRule: TI, boosts: { tube: 5, gen: 2 }, pace: 2, rocketDefs: ROCKETS, rocketCounts: { o1: 1 },
     })
-    expect(r.rates.heat).toBeCloseTo(5 * 1.3 * 2)
+    expect(r.energy.produced).toBe(20)
+    expect(r.rates.oxygen).toBe(2 * 2 * 5 * 10)
+    expect(r.rates.plants).toBe(1 * 2)
   })
-  it('ignores zero and missing counts', () => {
-    expect(computeTotals(M, { heater: 0 }, { tiRule: TI }).rows).toHaveLength(0)
+  it('power factor scales consumption only', () => {
+    const r = computeTotals(M, { gen: 1, heater: 1 }, { powerFactor: 2 })
+    expect(r.energy.consumed).toBe(8)
+    expect(r.energy.produced).toBe(10)
   })
-})
-
-describe('statMultipliers', () => {
-  it('compounds multiplicative mods', () => {
-    const m = statMultipliers([{ id: 'r', stats: ['oxygen'], mode: 'multiplicative', value: 100 }], { r: 2 })
-    expect(m.oxygen).toBe(4)
-    expect(m.heat).toBe(1)
-  })
-  it('skips mods with null value', () => {
-    expect(statMultipliers([{ id: 'x', stats: ['heat'], value: null }], { x: 5 }).heat).toBe(1)
+  it('ignores zero/negative/missing counts', () => {
+    expect(computeTotals(M, { heater: 0, tube: -2 }, { tiRule: TI }).rows).toHaveLength(0)
   })
 })
 
@@ -79,21 +111,34 @@ describe('time & stages', () => {
     expect(nextStage(e).id).toBe('a')
     expect(nextStage(e).seconds).toBe(5)
   })
+  it('nextStage with zero rate still returns the lowest unreached stage', () => {
+    const e = stageEtas([{ id: 'b', stat: 'ti', threshold: 1000 }, { id: 'a', stat: 'ti', threshold: 100 }], { ti: 0 }, { ti: 0 })
+    expect(nextStage(e).id).toBe('a')
+  })
 })
 
 describe('solvers', () => {
+  it('machineContribution includes pace, M and rockets', () => {
+    expect(machineContribution(M[2], 'ti', { tiRule: TI, pace: 2, boosts: { tube: 3 }, mult: { oxygen: 10 } })).toBe(2 * 2 * 3 * 10 + 1 * 2)
+  })
   it('machinesNeeded rounds up and reports energy', () => {
-    const r = machinesNeeded({ machine: M[1], stat: 'ti', target: 1000, seconds: 10, current: 0, rate: 0, tiRule: TI })
+    const r = machinesNeeded({ machine: M[1], stat: 'ti', target: 1200, seconds: 10, current: 0, rate: 0, tiRule: TI })
     expect(r.count).toBe(20)
     expect(r.energy).toBe(-80)
   })
-  it('machinesNeeded returns 0 when already fast enough, null when machine cannot help', () => {
+  it('machinesNeeded: exact division does not over-round', () => {
+    expect(machinesNeeded({ machine: M[1], stat: 'heat', target: 100, seconds: 10, current: 0, rate: 0 }).count).toBe(2)
+  })
+  it('machinesNeeded returns 0 when fast enough, null when machine cannot help', () => {
     expect(machinesNeeded({ machine: M[1], stat: 'heat', target: 10, seconds: 10, current: 0, rate: 5 }).count).toBe(0)
     expect(machinesNeeded({ machine: M[0], stat: 'heat', target: 10, seconds: 10, current: 0, rate: 0 })).toBeNull()
   })
-  it('generatorsNeeded', () => {
+  it('generatorsNeeded restores a strict surplus', () => {
     expect(generatorsNeeded(-25, M[0])).toBe(3)
+    expect(generatorsNeeded(-20, M[0])).toBe(3)
+    expect(generatorsNeeded(0, M[0])).toBe(1)
     expect(generatorsNeeded(5, M[0])).toBe(0)
+    expect(generatorsNeeded(-20, M[0], 2)).toBe(2)
     expect(generatorsNeeded(-5, M[1])).toBeNull()
   })
 })
@@ -105,7 +150,7 @@ describe('plan & overrides', () => {
   it('applyOverrides merges energy and outputs', () => {
     const [h] = applyOverrides([M[1]], { heater: { energy: -9, out: { heat: 1 } } })
     expect(h.energy).toBe(-9)
-    expect(h.out.heat).toBe(1)
+    expect(h.out).toEqual({ heat: 1, pressure: 1 })
     expect(h.overridden).toBe(true)
   })
   it('project advances world linearly', () => {

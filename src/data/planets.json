@@ -1,0 +1,289 @@
+{
+ "planets": [
+  {
+   "id": "prime",
+   "name": "Prime",
+   "purification": false,
+   "stagesNote": "Thresholds from pindrop.gg game-file tables seen through search snippets; Blue Sky also confirmed by the in-game welcome message.",
+   "stages": [
+    {
+     "id": "bluesky",
+     "name": "Blue Sky",
+     "stat": "ti",
+     "threshold": 175000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "clouds",
+     "name": "Clouds",
+     "stat": "ti",
+     "threshold": 350000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "rain",
+     "name": "Rain",
+     "stat": "ti",
+     "threshold": 875000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "water",
+     "name": "Liquid Water",
+     "stat": "ti",
+     "threshold": 3000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "lakes",
+     "name": "Lakes",
+     "stat": "ti",
+     "threshold": 50000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "moss",
+     "name": "Moss",
+     "stat": "ti",
+     "threshold": 200000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "herbs",
+     "name": "Flora",
+     "stat": "ti",
+     "threshold": 700000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "trees",
+     "name": "Trees",
+     "stat": "ti",
+     "threshold": 2000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "insects",
+     "name": "Insects",
+     "stat": "ti",
+     "threshold": 8000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "breathable",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 32000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "fish",
+     "name": "Fish",
+     "stat": "ti",
+     "threshold": 120000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "amphibians",
+     "name": "Amphibians",
+     "stat": "ti",
+     "threshold": 425000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "mammals",
+     "name": "Mammals",
+     "stat": "ti",
+     "threshold": 1250000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "complete",
+     "name": "Complete terraformation",
+     "stat": "ti",
+     "threshold": 4000000000000.0,
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "humble",
+   "name": "Humble",
+   "purification": false,
+   "stagesNote": "Only the stages below were found; intermediate Humble stages are missing.",
+   "stages": [
+    {
+     "id": "bluesky",
+     "name": "Blue Sky",
+     "stat": "ti",
+     "threshold": 175000.0,
+     "confidence": "high"
+    },
+    {
+     "id": "clouds",
+     "name": "Clouds",
+     "stat": "ti",
+     "threshold": 350000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "rain",
+     "name": "Rain",
+     "stat": "ti",
+     "threshold": 875000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "water",
+     "name": "Liquid Water",
+     "stat": "ti",
+     "threshold": 3000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "mammals",
+     "name": "Mammals",
+     "stat": "ti",
+     "threshold": 1250000000000.0,
+     "confidence": "low"
+    },
+    {
+     "id": "complete",
+     "name": "Complete",
+     "stat": "ti",
+     "threshold": 4000000000000.0,
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "selenea",
+   "name": "Selenea",
+   "purification": false,
+   "stagesNote": "From search snippets of game-file tables.",
+   "stages": [
+    {
+     "id": "watercycle",
+     "name": "Water cycle",
+     "stat": "ti",
+     "threshold": 150000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "vegetation",
+     "name": "Vegetation",
+     "stat": "ti",
+     "threshold": 1500000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "clearsky",
+     "name": "Clear sky",
+     "stat": "ti",
+     "threshold": 20000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "breathable",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 250000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "life",
+     "name": "Natural life",
+     "stat": "ti",
+     "threshold": 1000000000000.0,
+     "confidence": "medium"
+    },
+    {
+     "id": "complete",
+     "name": "Complete",
+     "stat": "ti",
+     "threshold": 5000000000000.0,
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "aqualis",
+   "name": "Aqualis",
+   "purification": false,
+   "stagesNote": "Only the final threshold was found.",
+   "stages": [
+    {
+     "id": "complete",
+     "name": "Complete",
+     "stat": "ti",
+     "threshold": 7000000000000.0,
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "toxicity",
+   "name": "Toxicity",
+   "purification": true,
+   "stagesNote": "Partial and low confidence; some Toxicity stages may be keyed to Purification instead of Ti.",
+   "stages": [
+    {
+     "id": "dust",
+     "name": "Toxic dust",
+     "stat": "ti",
+     "threshold": 200000.0,
+     "confidence": "low"
+    },
+    {
+     "id": "acid",
+     "name": "Acid rains",
+     "stat": "ti",
+     "threshold": 500000.0,
+     "confidence": "low"
+    },
+    {
+     "id": "eruptions",
+     "name": "Toxic eruptions",
+     "stat": "ti",
+     "threshold": 2000000.0,
+     "confidence": "low"
+    },
+    {
+     "id": "insects",
+     "name": "Insects",
+     "stat": "ti",
+     "threshold": 45000000000.0,
+     "confidence": "low"
+    },
+    {
+     "id": "breathable",
+     "name": "Breathable atmosphere",
+     "stat": "ti",
+     "threshold": 350000000000.0,
+     "confidence": "low"
+    },
+    {
+     "id": "life",
+     "name": "Natural life",
+     "stat": "ti",
+     "threshold": 1500000000000.0,
+     "confidence": "low"
+    },
+    {
+     "id": "complete",
+     "name": "Complete",
+     "stat": "ti",
+     "threshold": 6500000000000.0,
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "skeo",
+   "name": "Skeo",
+   "purification": false,
+   "stagesNote": "No thresholds found; use a custom target.",
+   "stages": []
+  }
+ ]
+}

@@ -1,1 +1,127 @@
-{ "modifiers": [] }
+{
+ "modifiers": [
+  {
+   "id": "RocketOxygen1",
+   "name": "Seed spreader rocket (O₂ T1)",
+   "stats": [
+    "oxygen"
+   ],
+   "mode": "rocket",
+   "value": 10,
+   "confidence": "high",
+   "notes": "×10 per rocket; rockets of one kind add (10, 20, 30…).",
+   "sources": [
+    "https://raw.githubusercontent.com/perara/planet-crafter-dedicated-server/main/server/src/rockets/tests.rs"
+   ]
+  },
+  {
+   "id": "RocketHeat1",
+   "name": "Asteroid attraction rocket (Heat T1)",
+   "stats": [
+    "heat"
+   ],
+   "mode": "rocket",
+   "value": 10,
+   "confidence": "medium",
+   "notes": "×10 per rocket (guides, pindrop snippet; same mechanism as the O₂ rocket).",
+   "sources": []
+  },
+  {
+   "id": "RocketPressure1",
+   "name": "Magnetic field protection rocket (Pres T1)",
+   "stats": [
+    "pressure"
+   ],
+   "mode": "rocket",
+   "value": 10,
+   "confidence": "medium",
+   "notes": "×10 per rocket (guides, pindrop snippet).",
+   "sources": []
+  },
+  {
+   "id": "RocketOxygen2",
+   "name": "T2 Oxygen rocket",
+   "stats": [
+    "oxygen"
+   ],
+   "mode": "rocket",
+   "value": 60,
+   "confidence": "low",
+   "notes": "pindrop snippet says +60×; Fandom lists a T2 rocket at 5000% (×50). Unverified.",
+   "sources": []
+  },
+  {
+   "id": "RocketHeat2",
+   "name": "T2 Asteroid attraction rocket",
+   "stats": [
+    "heat"
+   ],
+   "mode": "rocket",
+   "value": 60,
+   "confidence": "low",
+   "notes": "pindrop snippet +60×; one guide +6000%. Unverified.",
+   "sources": []
+  },
+  {
+   "id": "RocketPressure2",
+   "name": "T2 Magnetic field protection rocket",
+   "stats": [
+    "pressure"
+   ],
+   "mode": "rocket",
+   "value": 60,
+   "confidence": "low",
+   "notes": "pindrop snippet +60×; Fandom 5000%. Unverified.",
+   "sources": []
+  },
+  {
+   "id": "RocketBiomass1",
+   "name": "Plant rocket",
+   "stats": [
+    "plants"
+   ],
+   "mode": "rocket",
+   "value": 12.5,
+   "confidence": "low",
+   "notes": "Fandom Rockets page: 1250%. Single source.",
+   "sources": []
+  },
+  {
+   "id": "RocketInsects1",
+   "name": "Insect spreader rocket",
+   "stats": [
+    "insects"
+   ],
+   "mode": "rocket",
+   "value": 15,
+   "confidence": "low",
+   "notes": "Fandom Rockets page: 1500%. Single source.",
+   "sources": []
+  },
+  {
+   "id": "RocketAnimals1",
+   "name": "Animals spreader rocket",
+   "stats": [
+    "animals"
+   ],
+   "mode": "rocket",
+   "value": 17.5,
+   "confidence": "low",
+   "notes": "Fandom Rockets page: 1750%. Single source.",
+   "sources": []
+  },
+  {
+   "id": "RocketPurification1",
+   "name": "Purification rocket",
+   "stats": [
+    "purification"
+   ],
+   "mode": "rocket",
+   "value": null,
+   "confidence": "low",
+   "notes": "Value unknown — set it in Machine data once known.",
+   "sources": []
+  }
+ ],
+ "fuseNotes": "Machine fuses and seeds/larvae/eggs set a per-machine multiplier M = sum of their % / 100, which replaces ×1 (not added to it). Oxygen fuse T1 = 500% (×5, confirmed in game data); Heat/Pressure/Plant fuses are reported at 500%. A T1 optimizer reaches 5 machines per fuse (range 120), T2 reaches 8 (range 250). Enter M per machine type in the planner."
+}

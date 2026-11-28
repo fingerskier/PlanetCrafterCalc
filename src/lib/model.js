@@ -1,90 +1,93 @@
-// Pure calculation engine. No DOM, no storage. All stat values in base units.
+// Pure calculation engine. No DOM, no storage. All stat values in base units (per second for rates).
+// Game rules (see docs/DATA.md for sources):
+//  - machine output   = base × pace × M (M = machine's seed/larva/fuse multiplier, replaces ×1; applies to its boostStat)
+//  - planet increase  = Σ machine output × R (R = Σ rocket multipliers for that stat, or 1 if none)
+//  - energy           = Σ generator output × M; machines run only if production > consumption
+//  - on power cutoff  = oxygen, heat, pressure, purification generation drop to 0 planet-wide
+//  - Ti               = O2 + Heat + Pressure + Biomass (+ Purification once world purification > 0)
 
-export const OUTPUT_STATS = ['oxygen', 'heat', 'pressure', 'plants', 'insects', 'animals']
+export const OUTPUT_STATS = ['oxygen', 'heat', 'pressure', 'plants', 'insects', 'animals', 'purification']
 export const DERIVED_STATS = ['biomass', 'ti']
 export const ALL_STATS = [...OUTPUT_STATS, ...DERIVED_STATS]
+const EPS = 1e-6 // kW; game sums floats, so treat |net| below this as exactly balanced
 
 /** Merge user overrides ({[machineId]: {energy?, out?:{stat:n}}}) onto catalog machines. */
 export function applyOverrides(machines, overrides = {}) {
   return machines.map(m => {
     const o = overrides[m.id]
     if (!o) return m
-    return {
-      ...m,
-      energy: o.energy ?? m.energy,
-      out: { ...m.out, ...(o.out ?? {}) },
-      overridden: true,
-    }
+    return { ...m, energy: o.energy ?? m.energy, out: { ...m.out, ...(o.out ?? {}) }, overridden: true }
   })
 }
 
-/** Biomass and Ti from the six output stats, using catalog.ti weights. */
-export function derive(stats, tiRule) {
-  const plants = stats.plants ?? 0, insects = stats.insects ?? 0, animals = stats.animals ?? 0
-  const biomass = plants + insects + animals
-  const w = tiRule?.weights ?? { oxygen: 1, heat: 1, pressure: 1, biomass: 1 }
-  const ti = (w.oxygen ?? 0) * (stats.oxygen ?? 0) + (w.heat ?? 0) * (stats.heat ?? 0) +
+/**
+ * Biomass and Ti from output stats.
+ * opts.includePurification: add purification to Ti (game does this once world purification > 0).
+ */
+export function derive(stats, tiRule, { includePurification = false } = {}) {
+  const biomass = (stats.plants ?? 0) + (stats.insects ?? 0) + (stats.animals ?? 0)
+  const w = tiRule?.weights ?? { oxygen: 1, heat: 1, pressure: 1, biomass: 1, purification: 1 }
+  let ti = (w.oxygen ?? 0) * (stats.oxygen ?? 0) + (w.heat ?? 0) * (stats.heat ?? 0) +
     (w.pressure ?? 0) * (stats.pressure ?? 0) + (w.biomass ?? 0) * biomass
+  if (includePurification) ti += (w.purification ?? 0) * (stats.purification ?? 0)
   return { ...stats, biomass, ti }
 }
 
-/**
- * Per-stat multiplier from user-owned modifiers.
- * modifier def: {id, stats:[...], mode:'additivePercent'|'multiplicative'|'flatPercent', value}
- *  additivePercent: each unit adds value% (summed);  multiplicative: (1+value/100)^count.
- * Plus a global terraformation speed factor (custom games).
- */
-export function statMultipliers(modDefs = [], modCounts = {}, globalFactor = 1) {
-  const add = Object.fromEntries(OUTPUT_STATS.map(s => [s, 0]))
-  const mul = Object.fromEntries(OUTPUT_STATS.map(s => [s, 1]))
-  for (const d of modDefs) {
-    const n = Number(modCounts[d.id] ?? 0)
+/** Planet-wide multiplier per stat from launched rockets: Σ(count × value), or 1 when none. */
+export function rocketMultipliers(defs = [], counts = {}) {
+  const sum = Object.fromEntries(OUTPUT_STATS.map(s => [s, 0]))
+  for (const d of defs) {
+    const n = Number(counts[d.id] ?? 0)
     if (!n || d.value == null) continue
-    for (const s of d.stats) {
-      if (!(s in add)) continue
-      if (d.mode === 'multiplicative') mul[s] *= Math.pow(1 + d.value / 100, n)
-      else add[s] += (d.value / 100) * n
-    }
+    for (const s of d.stats) if (s in sum) sum[s] += d.value * n
   }
-  return Object.fromEntries(OUTPUT_STATS.map(s => [s, (1 + add[s]) * mul[s] * globalFactor]))
+  return Object.fromEntries(OUTPUT_STATS.map(s => [s, sum[s] > 0 ? sum[s] : 1]))
+}
+
+/** Per-machine multiplier M for one stat. */
+export function machineMult(m, stat, boosts) {
+  const b = Number(boosts?.[m.id])
+  return m.boostStat === stat && b > 0 ? b : 1
 }
 
 /**
  * Totals for a set of machine counts.
- * opts.haltWhenUnpowered: if net energy < 0, energy-consuming machines produce nothing.
+ * opts: tiRule, energyRule, boosts {id:M}, rocketDefs, rocketCounts, pace, powerFactor, halt, includePurification
  */
-export function computeTotals(machines, counts, { tiRule, modDefs, modCounts, globalFactor = 1, haltWhenUnpowered = true } = {}) {
+export function computeTotals(machines, counts, opts = {}) {
+  const { tiRule, energyRule, boosts = {}, rocketDefs, rocketCounts, pace = 1, powerFactor = 1, halt = true, includePurification = false } = opts
   let produced = 0, consumed = 0
   const raw = Object.fromEntries(OUTPUT_STATS.map(s => [s, 0]))
-  const consumerRaw = Object.fromEntries(OUTPUT_STATS.map(s => [s, 0]))
   const rows = []
   for (const m of machines) {
     const n = Number(counts[m.id] ?? 0)
-    if (!n) continue
-    const e = (m.energy ?? 0) * n
-    if (e >= 0) produced += e; else consumed -= e
+    if (!(n > 0)) continue
+    const base = m.energy ?? 0
+    const e = base > 0 ? base * n * machineMult(m, 'energy', boosts) : base * n * powerFactor
+    if (e > 0) produced += e; else consumed -= e
     const out = {}
     for (const s of OUTPUT_STATS) {
-      const v = (m.out?.[s] ?? 0) * n
+      const v = (m.out?.[s] ?? 0) * n * pace * machineMult(m, s, boosts)
       out[s] = v
       raw[s] += v
-      if ((m.energy ?? 0) < 0) consumerRaw[s] += v
     }
     rows.push({ id: m.id, name: m.name, count: n, energy: e, out })
   }
-  const net = produced - consumed
-  const powered = net >= 0
-  const mult = statMultipliers(modDefs, modCounts, globalFactor)
-  const effective = {}
+  const net = Math.abs(produced - consumed) < EPS ? 0 : produced - consumed
+  const powered = net > 0
+  const mult = rocketMultipliers(rocketDefs, rocketCounts)
+  const halted = new Set(energyRule?.haltsStats ?? ['oxygen', 'heat', 'pressure', 'purification'])
+  const potential = {}, effective = {}
   for (const s of OUTPUT_STATS) {
-    const base = !powered && haltWhenUnpowered ? raw[s] - consumerRaw[s] : raw[s]
-    effective[s] = base * mult[s]
+    potential[s] = raw[s] * mult[s]
+    effective[s] = !powered && halt && halted.has(s) ? 0 : potential[s]
   }
+  const d = { includePurification }
   return {
     energy: { produced, consumed, net, powered },
     multipliers: mult,
-    rawRates: derive(raw, tiRule),
-    rates: derive(effective, tiRule),
+    potentialRates: derive(potential, tiRule, d), // as if powered
+    rates: derive(effective, tiRule, d),
     rows,
   }
 }
@@ -105,36 +108,37 @@ export function stageEtas(stages, world, rates) {
   })
 }
 
-/** First unreached stage (by Ti or other stat). */
+/** Soonest unreached stage. */
 export function nextStage(etas) {
-  return etas.filter(e => !e.reached).sort((a, b) => a.seconds - b.seconds)[0] ?? null
+  return etas.filter(e => !e.reached).sort((a, b) => a.seconds - b.seconds || a.threshold - b.threshold)[0] ?? null
 }
 
-/** Machine's effective per-second contribution to a stat, including multipliers. */
-export function machineContribution(machine, stat, tiRule, mult) {
-  const o = Object.fromEntries(OUTPUT_STATS.map(s => [s, (machine.out?.[s] ?? 0) * (mult?.[s] ?? 1)]))
-  return derive(o, tiRule)[stat] ?? 0
+/** One machine's planet-wide contribution to `stat` per second (incl. pace, M and rockets). */
+export function machineContribution(machine, stat, { tiRule, mult, boosts, pace = 1, includePurification = false } = {}) {
+  const o = Object.fromEntries(OUTPUT_STATS.map(s => [s, (machine.out?.[s] ?? 0) * pace * machineMult(machine, s, boosts) * (mult?.[s] ?? 1)]))
+  return derive(o, tiRule, { includePurification })[stat] ?? 0
 }
 
 /**
  * How many more of `machine` are needed so `stat` reaches `target` within `seconds`,
- * given current world value and current rate. Returns {count, energy} or null if impossible.
+ * on top of `rate` (use the powered/potential rate). Returns {count, energy, needRate} or null.
  */
-export function machinesNeeded({ machine, stat, target, seconds, current, rate, tiRule, mult }) {
+export function machinesNeeded({ machine, stat, target, seconds, current, rate, ...ctx }) {
   const needRate = Math.max(0, (target - current) / seconds)
   const gap = needRate - rate
   if (gap <= 0) return { count: 0, energy: 0, needRate }
-  const per = machineContribution(machine, stat, tiRule, mult)
+  const per = machineContribution(machine, stat, ctx)
   if (!(per > 0)) return null
-  const count = Math.ceil(gap / per)
-  return { count, energy: count * (machine.energy ?? 0), needRate }
+  const count = Math.ceil(gap / per - 1e-9)
+  return { count, energy: count * (machine.energy ?? 0) * (machine.energy < 0 ? (ctx.powerFactor ?? 1) : 1), needRate }
 }
 
-/** Generators of a type needed to cover an energy deficit. */
-export function generatorsNeeded(netKW, generator) {
-  if (netKW >= 0) return 0
-  if (!(generator?.energy > 0)) return null
-  return Math.ceil(-netKW / generator.energy)
+/** Generators of a type needed to restore a surplus (game needs production strictly > consumption). */
+export function generatorsNeeded(netKW, generator, boost = 1) {
+  if (netKW > 0) return 0
+  const per = (generator?.energy ?? 0) * (boost > 0 ? boost : 1)
+  if (!(per > 0)) return null
+  return Math.floor(-netKW / per) + 1
 }
 
 /** Count deltas planned - current (non-zero only). */
@@ -148,11 +152,9 @@ export function planDelta(current, planned) {
   return out
 }
 
-/**
- * Project world values forward `seconds` at constant rates.
- */
-export function project(world, rates, seconds, tiRule) {
+/** Project world values forward `seconds` at constant rates. */
+export function project(world, rates, seconds, tiRule, opts) {
   const next = {}
   for (const s of OUTPUT_STATS) next[s] = (world[s] ?? 0) + (rates[s] ?? 0) * seconds
-  return derive(next, tiRule)
+  return derive(next, tiRule, opts)
 }

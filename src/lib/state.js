@@ -1,7 +1,7 @@
 // App state: plain JSON, persisted to localStorage, shareable via URL hash.
 import { OUTPUT_STATS } from './model.js'
 
-export const STATE_VERSION = 1
+export const STATE_VERSION = 2
 const KEY = 'pccalc.state.v1'
 
 export function defaultState() {
@@ -10,44 +10,65 @@ export function defaultState() {
     world: Object.fromEntries(OUTPUT_STATS.map(s => [s, 0])),
     current: {},          // machineId -> count (built today)
     planned: {},          // machineId -> count (target build)
-    modsCurrent: {},      // modifierId -> count
+    boostCurrent: {},     // machineId -> M (seed/larva/fuse multiplier), absent = ×1
+    boostPlanned: {},
+    modsCurrent: {},      // rocketId -> launched count
     modsPlanned: {},
     overrides: {},        // machineId -> {energy?, out?}
-    settings: { mode: 'auto', globalFactor: 1, haltWhenUnpowered: true, targetStage: null, targetHours: 2, solverMachine: null },
+    settings: {
+      mode: 'auto', planet: 'prime', globalFactor: 1, powerFactor: 1, haltWhenUnpowered: true,
+      targetStage: null, targetHours: 2, customTargetTi: null, solverUnlockedOnly: true,
+    },
   }
+}
+
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o)
+
+/** True when parsed JSON plausibly is a saved plan (not some other JSON file). */
+export function looksLikeState(input) {
+  return isObj(input) && (input.v === 1 || input.v === STATE_VERSION) && ['world', 'current', 'planned'].some(k => isObj(input[k]))
+}
+
+/** Is there anything worth losing? */
+export function isEmpty(state) {
+  return !Object.keys(state.current).length && !Object.keys(state.planned).length && !OUTPUT_STATS.some(s => state.world[s] > 0)
 }
 
 /** Coerce untrusted JSON into a valid state (drops unknown keys, non-finite numbers). */
 export function sanitize(input) {
   const d = defaultState()
-  if (!input || typeof input !== 'object') return d
+  if (!isObj(input)) return d
   const num = (x, f = 0) => (typeof x === 'number' && Number.isFinite(x) ? x : f)
-  const counts = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {})
-    .filter(([k, v]) => typeof k === 'string' && Number.isFinite(v) && v > 0).map(([k, v]) => [k, Math.floor(v)]))
+  const map = (o, fn) => Object.fromEntries(Object.entries(isObj(o) ? o : {})
+    .filter(([, v]) => typeof v === 'number' && Number.isFinite(v) && v > 0).map(([k, v]) => [k, fn(v)]))
   for (const s of OUTPUT_STATS) d.world[s] = Math.max(0, num(input.world?.[s]))
-  d.current = counts(input.current)
-  d.planned = counts(input.planned)
-  d.modsCurrent = counts(input.modsCurrent)
-  d.modsPlanned = counts(input.modsPlanned)
-  if (input.overrides && typeof input.overrides === 'object') {
+  d.current = map(input.current, Math.floor)
+  d.planned = map(input.planned, Math.floor)
+  d.modsCurrent = map(input.modsCurrent, Math.floor)
+  d.modsPlanned = map(input.modsPlanned, Math.floor)
+  d.boostCurrent = map(input.boostCurrent, v => v)
+  d.boostPlanned = map(input.boostPlanned, v => v)
+  for (const k of ['current', 'planned', 'modsCurrent', 'modsPlanned']) for (const [id, v] of Object.entries(d[k])) if (!v) delete d[k][id]
+  if (isObj(input.overrides)) {
     for (const [id, o] of Object.entries(input.overrides)) {
-      if (!o || typeof o !== 'object') continue
+      if (!isObj(o)) continue
       const e = {}
       if (Number.isFinite(o.energy)) e.energy = o.energy
-      if (o.out && typeof o.out === 'object') {
-        e.out = {}
-        for (const s of OUTPUT_STATS) if (Number.isFinite(o.out[s])) e.out[s] = o.out[s]
+      if (isObj(o.out)) {
+        const out = {}
+        for (const s of OUTPUT_STATS) if (Number.isFinite(o.out[s])) out[s] = o.out[s]
+        if (Object.keys(out).length) e.out = out
       }
       if (Object.keys(e).length) d.overrides[id] = e
     }
   }
-  const st = input.settings ?? {}
+  const st = isObj(input.settings) ? input.settings : {}
   if (['auto', 'simple', 'detailed'].includes(st.mode)) d.settings.mode = st.mode
-  d.settings.globalFactor = num(st.globalFactor, 1) > 0 ? num(st.globalFactor, 1) : 1
-  if (typeof st.haltWhenUnpowered === 'boolean') d.settings.haltWhenUnpowered = st.haltWhenUnpowered
+  if (typeof st.planet === 'string') d.settings.planet = st.planet
+  for (const k of ['globalFactor', 'powerFactor', 'targetHours']) if (num(st[k]) > 0) d.settings[k] = st[k]
+  if (num(st.customTargetTi) > 0) d.settings.customTargetTi = st.customTargetTi
+  for (const k of ['haltWhenUnpowered', 'solverUnlockedOnly']) if (typeof st[k] === 'boolean') d.settings[k] = st[k]
   if (typeof st.targetStage === 'string') d.settings.targetStage = st.targetStage
-  if (num(st.targetHours) > 0) d.settings.targetHours = st.targetHours
-  if (typeof st.solverMachine === 'string') d.settings.solverMachine = st.solverMachine
   return d
 }
 
@@ -59,10 +80,11 @@ export function save(state, storage = globalThis.localStorage) {
   try { storage?.setItem(KEY, JSON.stringify(state)) } catch { /* quota / private mode */ }
 }
 
-// base64url of UTF-8 JSON
+// Share links carry the plan, not device preferences or local data overrides.
 export function encodeShare(state) {
-  const { overrides, ...rest } = state
-  const bytes = new TextEncoder().encode(JSON.stringify(rest))
+  const { overrides, settings, ...rest } = state
+  const { mode, ...shared } = settings
+  const bytes = new TextEncoder().encode(JSON.stringify({ ...rest, settings: shared }))
   let bin = ''
   for (const b of bytes) bin += String.fromCharCode(b)
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
@@ -73,24 +95,25 @@ export function decodeShare(str) {
     const b64 = str.replace(/-/g, '+').replace(/_/g, '/')
     const bin = atob(b64 + '==='.slice((b64.length + 3) % 4))
     const bytes = Uint8Array.from(bin, c => c.charCodeAt(0))
-    return sanitize(JSON.parse(new TextDecoder().decode(bytes)))
+    const obj = JSON.parse(new TextDecoder().decode(bytes))
+    return looksLikeState(obj) ? sanitize(obj) : null
   } catch { return null }
+}
+
+/** Apply a shared plan onto local state: keep local overrides and layout mode. */
+export function mergeShared(local, shared) {
+  return { ...shared, overrides: local.overrides, settings: { ...shared.settings, mode: local.settings.mode } }
 }
 
 /** Minimal observable store. */
 export function createStore(initial, onChange = () => {}) {
   let state = initial
   const subs = new Set()
+  const emit = () => { onChange(state); for (const s of subs) s(state) }
   return {
     get: () => state,
-    update(fn) {
-      const next = structuredClone(state)
-      fn(next)
-      state = next
-      onChange(state)
-      for (const s of subs) s(state)
-    },
-    replace(next) { state = next; onChange(state); for (const s of subs) s(state) },
+    update(fn) { const next = structuredClone(state); fn(next); state = next; emit() },
+    replace(next) { state = next; emit() },
     subscribe(fn) { subs.add(fn); return () => subs.delete(fn) },
   }
 }

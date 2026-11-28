@@ -1,47 +1,54 @@
 // View-model: everything both layouts render, computed once per state change.
+import { isUnlocked } from '../lib/catalog.js'
 import { applyOverrides, computeTotals, derive, stageEtas, nextStage, planDelta, machinesNeeded, generatorsNeeded } from '../lib/model.js'
 
 export function viewModel(state, catalog) {
+  const st = state.settings
+  const planet = catalog.planet(st.planet)
   const machines = applyOverrides(catalog.machines, state.overrides)
-  const byId = Object.fromEntries(machines.map(m => [m.id, m]))
-  const opts = mods => ({
-    tiRule: catalog.tiRule,
-    modDefs: catalog.modifiers,
-    modCounts: mods,
-    globalFactor: state.settings.globalFactor,
-    haltWhenUnpowered: state.settings.haltWhenUnpowered,
+    .filter(m => planet.purification || m.category !== 'purification')
+  const includePurification = planet.purification && state.world.purification > 0
+  const opts = (mods, boosts) => ({
+    tiRule: catalog.tiRule, energyRule: catalog.energyRule, boosts,
+    rocketDefs: catalog.modifiers, rocketCounts: mods,
+    pace: st.globalFactor, powerFactor: st.powerFactor, halt: st.haltWhenUnpowered, includePurification,
   })
-  const now = computeTotals(machines, state.current, opts(state.modsCurrent))
-  const plan = computeTotals(machines, state.planned, opts(state.modsPlanned))
-  const world = derive(state.world, catalog.tiRule)
-  const etasNow = stageEtas(catalog.stages, world, now.rates)
-  const etasPlan = stageEtas(catalog.stages, world, plan.rates)
+  const now = computeTotals(machines, state.current, opts(state.modsCurrent, state.boostCurrent))
+  const plan = computeTotals(machines, state.planned, opts(state.modsPlanned, state.boostPlanned))
+  const world = derive(state.world, catalog.tiRule, { includePurification })
+
+  const stages = [...planet.stages]
+  if (st.customTargetTi > 0) stages.push({ id: 'custom', name: 'Custom target', stat: 'ti', threshold: st.customTargetTi, confidence: 'high' })
+  stages.sort((a, b) => a.threshold - b.threshold)
+  const etasNow = stageEtas(stages, world, now.rates)
+  const etasPlan = stageEtas(stages, world, plan.rates)
   const delta = planDelta(state.current, state.planned)
 
-  const target = catalog.stages.find(s => s.id === state.settings.targetStage) ?? nextStage(etasPlan) ?? null
-  const generators = machines.filter(m => m.category === 'energy' && m.energy > 0)
-  const energyFix = generators.map(g => ({ machine: g, count: generatorsNeeded(plan.energy.net, g) }))
+  const chosen = stages.find(s => s.id === st.targetStage)
+  const target = (chosen && world[chosen.stat] < chosen.threshold ? chosen : null) ?? nextStage(etasPlan)
+  const generators = machines.filter(m => m.energy > 0)
+  const energyFix = generators
+    .map(g => ({ machine: g, count: generatorsNeeded(plan.energy.net, g, state.boostPlanned[g.id]), unlocked: isUnlocked(g, world) }))
+    .filter(f => f.count && f.unlocked !== false)
+    .sort((a, b) => a.count - b.count)
 
   let solver = null
   if (target) {
-    const seconds = Math.max(1, state.settings.targetHours * 3600)
-    const candidates = machines.filter(m => {
-      const c = derive(m.out, catalog.tiRule)[target.stat]
-      return c > 0
-    })
+    const seconds = Math.max(1, st.targetHours * 3600)
+    const ctx = { tiRule: catalog.tiRule, mult: plan.multipliers, boosts: state.boostPlanned, pace: st.globalFactor, powerFactor: st.powerFactor, includePurification }
+    const base = plan.potentialRates[target.stat] ?? 0 // assume the plan is powered; energy is reported separately
     solver = {
-      target,
-      seconds,
-      rows: candidates.map(m => ({
-        machine: m,
-        need: machinesNeeded({
-          machine: m, stat: target.stat, target: target.threshold, seconds,
-          current: world[target.stat] ?? 0, rate: plan.rates[target.stat] ?? 0,
-          tiRule: catalog.tiRule, mult: plan.multipliers,
-        }),
-      })).filter(r => r.need).sort((a, b) => a.need.count - b.need.count || a.need.energy - b.need.energy),
+      target, seconds,
+      onlyUnlocked: st.solverUnlockedOnly,
+      rows: machines.filter(m => !st.solverUnlockedOnly || isUnlocked(m, world) === true).map(m => {
+        const need = machinesNeeded({ machine: m, stat: target.stat, target: target.threshold, seconds, current: world[target.stat] ?? 0, rate: base, ...ctx })
+        if (!need) return null
+        const netAfter = plan.energy.net + need.energy
+        return { machine: m, need, netAfter, powered: netAfter > 0, unlocked: isUnlocked(m, world) }
+      }).filter(Boolean).sort((a, b) => b.powered - a.powered || a.need.count - b.need.count || b.need.energy - a.need.energy),
     }
   }
 
-  return { machines, byId, now, plan, world, etasNow, etasPlan, nextNow: nextStage(etasNow), nextPlan: nextStage(etasPlan), delta, target, energyFix, solver }
+  const locked = Object.fromEntries(machines.map(m => [m.id, isUnlocked(m, world)]))
+  return { planet, machines, locked, now, plan, world, includePurification, etasNow, etasPlan, nextNow: nextStage(etasNow), nextPlan: nextStage(etasPlan), delta, target, chosenTarget: chosen?.id ?? null, energyFix, solver }
 }

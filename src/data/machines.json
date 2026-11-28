@@ -1,5 +1,2639 @@
-{ "meta": { "note": "PROVISIONAL" }, "machines": [
-  { "id": "windTurbine", "name": "Wind Turbine", "category": "energy", "energy": 1.2, "out": {}, "confidence": "low", "sources": [] },
-  { "id": "heaterT1", "name": "Heater T1", "category": "heat", "tier": 1, "energy": -1, "out": { "heat": 0.3 }, "confidence": "high", "sources": [] },
-  { "id": "heaterT3", "name": "Heater T3", "category": "heat", "tier": 3, "energy": -17.5, "out": { "heat": 28.5, "pressure": 0.6 }, "confidence": "high", "sources": [] }
-] }
+{
+ "meta": {
+  "gameVersion": "The Planet Crafter v2.103",
+  "source": "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+  "note": "Base rates come from game files (community dump of v2.103). \"high\" means independent web sources agree; \"medium\" means only the game files were checked."
+ },
+ "machines": [
+  {
+   "id": "EnergyGenerator1",
+   "name": "Wind turbine",
+   "category": "energy",
+   "energy": 1.2,
+   "out": {},
+   "boostStat": "energy",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Power"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "EnergyGenerator2",
+   "name": "T1 Solar Panel",
+   "category": "energy",
+   "energy": 6.5,
+   "out": {},
+   "boostStat": "energy",
+   "unlock": "Terraformation 1 kTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 1000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Power"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "EnergyGenerator3",
+   "name": "T2 Solar Panel",
+   "category": "energy",
+   "energy": 19.5,
+   "out": {},
+   "boostStat": "energy",
+   "unlock": "Terraformation 17.5 kTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 17500
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Power"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "EnergyGenerator4",
+   "name": "T1 Nuclear Reactor",
+   "category": "energy",
+   "energy": 86.5,
+   "out": {},
+   "boostStat": "energy",
+   "unlock": "Pressure 60 µPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 60000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Power"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "WindTurbine1",
+   "name": "T2 Wind turbine",
+   "category": "energy",
+   "energy": 290,
+   "out": {},
+   "boostStat": "energy",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "Blueprint from Aqualis.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Power"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "EnergyGenerator5",
+   "name": "T2 Nuclear Reactor",
+   "category": "energy",
+   "energy": 331.5,
+   "out": {},
+   "boostStat": "energy",
+   "unlock": "Pressure 1.5 mPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 1500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Power"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "EnergyGenerator6",
+   "name": "Nuclear Fusion generator",
+   "category": "energy",
+   "energy": 1485,
+   "out": {},
+   "boostStat": "energy",
+   "unlock": "Heat 750 µK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 750000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Power"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Heater1",
+   "name": "T1 Heater",
+   "category": "heat",
+   "energy": -1,
+   "out": {
+    "heat": 0.3
+   },
+   "boostStat": "heat",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter-terraformation.fandom.com/wiki/Heater_T1",
+    "https://planet-crafter.fandom.com/wiki/Heaters"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Heater2",
+   "name": "T2 Heater",
+   "category": "heat",
+   "energy": -3.5,
+   "out": {
+    "heat": 4.5
+   },
+   "boostStat": "heat",
+   "unlock": "Oxygen 1.85 ppt",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 1850
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter-terraformation.fandom.com/wiki/Heater_T2",
+    "https://planet-crafter.fandom.com/wiki/Heaters"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "GasExtractor1",
+   "name": "Gas Extractor",
+   "category": "heat",
+   "energy": -58,
+   "out": {
+    "heat": 13
+   },
+   "boostStat": "heat",
+   "unlock": "Pressure 100 mPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 100000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter-terraformation.fandom.com/wiki/Gas_Extractor",
+    "https://planetcrafter.th.gl/db/buildings/build_GasExtractor1"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Fireplace",
+   "name": "Fireplace",
+   "category": "heat",
+   "energy": 0,
+   "out": {
+    "heat": 15
+   },
+   "boostStat": "heat",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure",
+    "https://planetcrafter.th.gl/db/buildings/build_Fireplace"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Heater3",
+   "name": "T3 Heater",
+   "category": "heat",
+   "energy": -17.5,
+   "out": {
+    "heat": 28.5,
+    "pressure": 0.6
+   },
+   "boostStat": "heat",
+   "unlock": "Oxygen 80 ppt",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 80000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter-terraformation.fandom.com/wiki/Heater_T3",
+    "https://planet-crafter.fandom.com/wiki/Heaters"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "OreExtractor1",
+   "name": "Ore Extractor",
+   "category": "heat",
+   "energy": -34,
+   "out": {
+    "heat": 17.5,
+    "pressure": 15
+   },
+   "boostStat": "heat",
+   "unlock": "Pressure 155 µPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 155000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Pressure",
+    "https://pindrop.gg/planet-crafter/guides/ore-extractor"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "GasExtractor2",
+   "name": "T2 Gas Extractor",
+   "category": "heat",
+   "energy": -218,
+   "out": {
+    "heat": 45,
+    "pressure": 32
+   },
+   "boostStat": "heat",
+   "unlock": "Plants 15.5 kt",
+   "unlockReq": {
+    "stat": "plants",
+    "value": 15500000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/db/buildings/build_GasExtractor2",
+    "https://planet-crafter.fandom.com/wiki/Category:Produce/Pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "RecyclingMachine2",
+   "name": "T2 Recycling machine",
+   "category": "heat",
+   "energy": -283,
+   "out": {
+    "heat": 125,
+    "pressure": 47
+   },
+   "boostStat": "heat",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "Blueprint from Selenea.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "OreExtractor3",
+   "name": "T3 Ore Extractor",
+   "category": "heat",
+   "energy": -289,
+   "out": {
+    "heat": 202,
+    "pressure": 135
+   },
+   "boostStat": "heat",
+   "unlock": "Pressure 11.11 Pa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 11110000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Pressure",
+    "https://pindrop.gg/planet-crafter/guides/ore-extractor"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Heater4",
+   "name": "T4 Heater",
+   "category": "heat",
+   "energy": -51.5,
+   "out": {
+    "heat": 538,
+    "pressure": 35.5
+   },
+   "boostStat": "heat",
+   "unlock": "Oxygen 63 ppb",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 63000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter-terraformation.fandom.com/wiki/Heater_T4",
+    "https://planet-crafter.fandom.com/wiki/Heaters"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Heater5",
+   "name": "T5 Heater",
+   "category": "heat",
+   "energy": -360.5,
+   "out": {
+    "heat": 4530,
+    "pressure": 280
+   },
+   "boostStat": "heat",
+   "unlock": "Biomass 8.3 kt",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 8300000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Heaters",
+    "https://planetcrafter.th.gl/db/buildings/build_Heater5"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Vegetube1",
+   "name": "T1 Vegetube",
+   "category": "oxygen",
+   "energy": -0.35,
+   "out": {
+    "oxygen": 0.15
+   },
+   "boostStat": "oxygen",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/eseidel/pcs/main/packages/pcs/items.csv"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Vegetube2",
+   "name": "T2 Vegetube",
+   "category": "oxygen",
+   "energy": -1.25,
+   "out": {
+    "oxygen": 1.2
+   },
+   "boostStat": "oxygen",
+   "unlock": "Heat 500 pK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 500
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "FlowerPot1",
+   "name": "Flower Pot",
+   "category": "oxygen",
+   "energy": 0,
+   "out": {
+    "oxygen": 5
+   },
+   "boostStat": "oxygen",
+   "unlock": "Oxygen 420 ppt",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 420000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/eseidel/pcs/main/packages/pcs/items.csv"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "VegetubeOutside1",
+   "name": "T3 Vegetube",
+   "category": "oxygen",
+   "energy": -7.25,
+   "out": {
+    "oxygen": 13
+   },
+   "boostStat": "oxygen",
+   "unlock": "Oxygen 30 ppt",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 30000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "FlowerPot2",
+   "name": "Hanging flower Pot",
+   "category": "oxygen",
+   "energy": 0,
+   "out": {
+    "oxygen": 15,
+    "plants": 15
+   },
+   "boostStat": "oxygen",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "AquariumTube1",
+   "name": "Aquarium tube",
+   "category": "oxygen",
+   "energy": 0,
+   "out": {
+    "oxygen": 50
+   },
+   "boostStat": "oxygen",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "FlowerPot3",
+   "name": "Big flower pot",
+   "category": "oxygen",
+   "energy": 0,
+   "out": {
+    "oxygen": 50,
+    "plants": 50
+   },
+   "boostStat": "oxygen",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "GrassSpreader1",
+   "name": "Grass Spreader",
+   "category": "oxygen",
+   "energy": -13.8,
+   "out": {
+    "oxygen": 108,
+    "plants": 0.19
+   },
+   "boostStat": "oxygen",
+   "unlock": "Oxygen 150 ppt",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 150000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/db/buildings/build_GrassSpreader1"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "AlgaeGenerator1",
+   "name": "T1 Algae Generator",
+   "category": "oxygen",
+   "energy": -13,
+   "out": {
+    "oxygen": 127,
+    "plants": 0.8
+   },
+   "boostStat": "oxygen",
+   "unlock": "Heat 2 µK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 2000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "biodome",
+   "name": "Biodome",
+   "category": "oxygen",
+   "energy": -37,
+   "out": {
+    "oxygen": 135
+   },
+   "boostStat": "oxygen",
+   "unlock": "Heat 100 nK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 100000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://galaedriangalaxy.blogspot.com/2024/09/planet-crafter-breathable-atmosphere.html"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "TreePlanter2",
+   "name": "Bonzaï pot",
+   "category": "oxygen",
+   "energy": 0,
+   "out": {
+    "oxygen": 75,
+    "plants": 75
+   },
+   "boostStat": "oxygen",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "SeedSpreader1",
+   "name": "Flower Spreader",
+   "category": "oxygen",
+   "energy": -28.8,
+   "out": {
+    "oxygen": 161,
+    "plants": 9.2
+   },
+   "boostStat": "oxygen",
+   "unlock": "Pressure 2.5 mPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 2500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "TreePlanter",
+   "name": "Tree pot",
+   "category": "oxygen",
+   "energy": -40,
+   "out": {
+    "oxygen": 150,
+    "plants": 150
+   },
+   "boostStat": "oxygen",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://steamcommunity.com/app/1284190/discussions/0/4345481341067161955"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "SeedSpreader2",
+   "name": "T2 Flower Spreader",
+   "category": "oxygen",
+   "energy": -38.8,
+   "out": {
+    "oxygen": 325,
+    "plants": 43.5
+   },
+   "boostStat": "oxygen",
+   "unlock": "Biomass 500 kg",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "AlgaeGenerator2",
+   "name": "T2 Algae Generator",
+   "category": "oxygen",
+   "energy": -27,
+   "out": {
+    "oxygen": 350,
+    "plants": 23
+   },
+   "boostStat": "oxygen",
+   "unlock": "Biomass 25 kg",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 25000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Ivy1",
+   "name": "Ivy",
+   "category": "oxygen",
+   "energy": 0,
+   "out": {
+    "oxygen": 200,
+    "plants": 200
+   },
+   "boostStat": "oxygen",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "TreeSpreader0",
+   "name": "Tree Spreader",
+   "category": "oxygen",
+   "energy": -31,
+   "out": {
+    "oxygen": 920,
+    "plants": 97
+   },
+   "boostStat": "oxygen",
+   "unlock": "Biomass 40 t",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 40000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/tree-spreader"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Biodome2",
+   "name": "T2 Biodome",
+   "category": "oxygen",
+   "energy": -75,
+   "out": {
+    "oxygen": 1450,
+    "plants": 11
+   },
+   "boostStat": "oxygen",
+   "unlock": "Heat 12 µK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 12000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/t2-biodome"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "TreePlanter3",
+   "name": "Giant trees pot",
+   "category": "oxygen",
+   "energy": -85,
+   "out": {
+    "oxygen": 750,
+    "plants": 500,
+    "insects": 250
+   },
+   "boostStat": "oxygen",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "Blueprint from Skeo.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "TreeSpreader1",
+   "name": "T2 Tree Spreader",
+   "category": "oxygen",
+   "energy": -71,
+   "out": {
+    "oxygen": 2650,
+    "plants": 375
+   },
+   "boostStat": "oxygen",
+   "unlock": "Oxygen 600 ppb",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 600000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/t2-tree-spreader"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "TreeSpreader2",
+   "name": "T3 Tree Spreader",
+   "category": "oxygen",
+   "energy": -153,
+   "out": {
+    "oxygen": 7750,
+    "plants": 1450
+   },
+   "boostStat": "oxygen",
+   "unlock": "Terraformation 41.5 GTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 41500000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "OreBreaker1",
+   "name": "T1 Ore Crusher",
+   "category": "pressure",
+   "energy": -0.6,
+   "out": {
+    "pressure": 0.1
+   },
+   "boostStat": "pressure",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "Blueprint from Humble.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Drill0",
+   "name": "T1 Drill",
+   "category": "pressure",
+   "energy": -0.5,
+   "out": {
+    "pressure": 0.2
+   },
+   "boostStat": "pressure",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Drill",
+    "https://kosgames.com/the-planet-crafter-all-crafts-guide-august-2022-30177/"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "OreBreaker2",
+   "name": "T2 Ore Crusher",
+   "category": "pressure",
+   "energy": -21,
+   "out": {
+    "pressure": 1.2
+   },
+   "boostStat": "pressure",
+   "unlock": "Terraformation 25 kTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 25000
+   },
+   "notes": "Blueprint from Humble.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Drill1",
+   "name": "T2 Drill",
+   "category": "pressure",
+   "energy": -5,
+   "out": {
+    "heat": 0.1,
+    "pressure": 1.5
+   },
+   "boostStat": "pressure",
+   "unlock": "Pressure 1.2 µPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 1200
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Drill",
+    "https://planet-crafter-terraformation.fandom.com/wiki/Drill_T2"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "OreBreaker3",
+   "name": "T3 Ore Crusher",
+   "category": "pressure",
+   "energy": -125,
+   "out": {
+    "pressure": 13
+   },
+   "boostStat": "pressure",
+   "unlock": "Terraformation 1 MTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 1000000
+   },
+   "notes": "Blueprint from Humble.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Drill2",
+   "name": "T3 Drill",
+   "category": "pressure",
+   "energy": -8.5,
+   "out": {
+    "heat": 0.25,
+    "pressure": 17
+   },
+   "boostStat": "pressure",
+   "unlock": "Heat 21 nK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 21000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Drill",
+    "https://kosgames.com/the-planet-crafter-all-crafts-guide-august-2022-30177/"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "OreExtractor2",
+   "name": "T2 Ore Extractor",
+   "category": "pressure",
+   "energy": -164,
+   "out": {
+    "heat": 79.5,
+    "pressure": 85
+   },
+   "boostStat": "pressure",
+   "unlock": "Pressure 364.5 mPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 364500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Pressure",
+    "https://pindrop.gg/planet-crafter/guides/ore-extractor"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Drill3",
+   "name": "T4 Drill",
+   "category": "pressure",
+   "energy": -45.5,
+   "out": {
+    "heat": 25,
+    "pressure": 459
+   },
+   "boostStat": "pressure",
+   "unlock": "Heat 41 µK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 41000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Drill",
+    "https://planet-crafter-terraformation.fandom.com/wiki/Drill_T4"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Drill4",
+   "name": "T5 Drill",
+   "category": "pressure",
+   "energy": -375.5,
+   "out": {
+    "heat": 295,
+    "pressure": 3650
+   },
+   "boostStat": "pressure",
+   "unlock": "Biomass 23 kt",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 23000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures",
+    "https://planetcrafter.th.gl/guides/how-to-increase-oxygen-heat-and-pressure"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "SilkGenerator",
+   "name": "Silk generator",
+   "category": "biomass",
+   "energy": -38,
+   "out": {
+    "insects": 50
+   },
+   "boostStat": "insects",
+   "unlock": "Insects 800 kg",
+   "unlockReq": {
+    "stat": "insects",
+    "value": 800000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/silk-generator",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Farm1",
+   "name": "Outdoor farm",
+   "category": "biomass",
+   "energy": -45.5,
+   "out": {
+    "plants": 95,
+    "insects": 8
+   },
+   "boostStat": "plants",
+   "unlock": "Insects 1.5 t",
+   "unlockReq": {
+    "stat": "insects",
+    "value": 1500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/outdoor-farm",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ButterflyDome1",
+   "name": "Butterfly dome",
+   "category": "biomass",
+   "energy": -139,
+   "out": {
+    "insects": 200
+   },
+   "boostStat": "insects",
+   "unlock": "Plants 140 t",
+   "unlockReq": {
+    "stat": "plants",
+    "value": 140000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Biodomes",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Beehive1",
+   "name": "Beehive",
+   "category": "biomass",
+   "energy": -25,
+   "out": {
+    "plants": 350,
+    "insects": 15
+   },
+   "boostStat": "plants",
+   "unlock": "Plants 80 t",
+   "unlockReq": {
+    "stat": "plants",
+    "value": 80000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Beehives",
+    "https://planetcrafter.th.gl/db/buildings/build_Beehive1"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Aquarium1",
+   "name": "T1 Aquarium",
+   "category": "biomass",
+   "energy": -75,
+   "out": {
+    "animals": 400
+   },
+   "boostStat": "animals",
+   "unlock": "Animals 150 kg",
+   "unlockReq": {
+    "stat": "animals",
+    "value": 150000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/db/buildings/build_Aquarium1",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Farm2",
+   "name": "T2 Outdoor farm",
+   "category": "biomass",
+   "energy": -165,
+   "out": {
+    "oxygen": 135,
+    "plants": 275,
+    "insects": 135
+   },
+   "boostStat": "plants",
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "Blueprint from Aqualis.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ButterflyFarm1",
+   "name": "Butterfly farm",
+   "category": "biomass",
+   "energy": -30,
+   "out": {
+    "insects": 850
+   },
+   "boostStat": "insects",
+   "unlock": "Plants 2.7 kt",
+   "unlockReq": {
+    "stat": "plants",
+    "value": 2700000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/db/buildings/build_ButterflyFarm1",
+    "https://planet-crafter.fandom.com/wiki/Butterfly_Farms"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Aquarium2",
+   "name": "T2 Aquarium",
+   "category": "biomass",
+   "energy": -225,
+   "out": {
+    "insects": 25,
+    "animals": 850
+   },
+   "boostStat": "animals",
+   "unlock": "Biomass 42 kt",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 42000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/t2-aquarium"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Beehive2",
+   "name": "T2 Beehive",
+   "category": "biomass",
+   "energy": -95,
+   "out": {
+    "plants": 758,
+    "insects": 890
+   },
+   "boostStat": "insects",
+   "unlock": "Insects 145 t",
+   "unlockReq": {
+    "stat": "insects",
+    "value": 145000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/t2-beehive",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Ecosystem1",
+   "name": "Ecosystem",
+   "category": "biomass",
+   "energy": -325,
+   "out": {
+    "plants": 2980,
+    "insects": 187
+   },
+   "boostStat": "plants",
+   "unlock": "Insects 64.25 t",
+   "unlockReq": {
+    "stat": "insects",
+    "value": 64250000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Ecosystem",
+    "https://planet-crafter.fandom.com/wiki/Biomass"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ButterflyFarm2",
+   "name": "T2 Butterfly Farm",
+   "category": "biomass",
+   "energy": -45,
+   "out": {
+    "insects": 8750
+   },
+   "boostStat": "insects",
+   "unlock": "Insects 925 t",
+   "unlockReq": {
+    "stat": "insects",
+    "value": 925000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Butterfly_Farms"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ButterflyFarm3",
+   "name": "T3 Butterfly Farm",
+   "category": "biomass",
+   "energy": -196,
+   "out": {
+    "insects": 9160
+   },
+   "boostStat": "insects",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "Blueprint from Aqualis.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/t3-butterfly-farm",
+    "https://planet-crafter.fandom.com/wiki/Butterfly_Farms"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "FishFarm1",
+   "name": "Fish farm",
+   "category": "biomass",
+   "energy": -155.5,
+   "out": {
+    "plants": 50,
+    "animals": 9750
+   },
+   "boostStat": "animals",
+   "unlock": "Animals 6.5 t",
+   "unlockReq": {
+    "stat": "animals",
+    "value": 6500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Fish_Farms_and_Aquariums"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "AmphibiansFarm1",
+   "name": "Amphibian farm",
+   "category": "biomass",
+   "energy": -155,
+   "out": {
+    "plants": 75,
+    "animals": 10750
+   },
+   "boostStat": "animals",
+   "unlock": "Plants 80 t",
+   "unlockReq": {
+    "stat": "plants",
+    "value": 80000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "FishFarm2",
+   "name": "T2 Fish farm",
+   "category": "biomass",
+   "energy": -185,
+   "out": {
+    "oxygen": 180,
+    "plants": 70,
+    "insects": 120,
+    "animals": 11350
+   },
+   "boostStat": "animals",
+   "unlock": "Terraformation 72.5 GTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 72500000000
+   },
+   "notes": "Blueprint from Aqualis.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/perara/planet-crafter-dedicated-server/blob/main/server/tests/parity/SWEEP.matrix.md"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "AnimalShelter1",
+   "name": "Animal shelter",
+   "category": "biomass",
+   "energy": -270,
+   "out": {
+    "animals": 13750
+   },
+   "boostStat": "animals",
+   "unlock": "Biomass 500 kg",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planetcrafter.th.gl/db/buildings/build_AnimalShelter1",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "DetoxificationMachine1",
+   "name": "T1 Detoxification machine",
+   "category": "purification",
+   "energy": -0.9,
+   "out": {
+    "purification": 0.8
+   },
+   "boostStat": "purification",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ToxicWaterCollector1",
+   "name": "T1 Toxic Water Collector",
+   "category": "purification",
+   "energy": -0.8,
+   "out": {
+    "purification": 1
+   },
+   "boostStat": "purification",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "AirPurificationMachine1",
+   "name": "T1 Atmosphere purifier",
+   "category": "purification",
+   "energy": -1.1,
+   "out": {
+    "purification": 7
+   },
+   "boostStat": "purification",
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ToxicWaterCollector2",
+   "name": "T2 Toxic Water Collector",
+   "category": "purification",
+   "energy": -60,
+   "out": {
+    "purification": 15
+   },
+   "boostStat": "purification",
+   "unlock": "Purification 480 kPu",
+   "unlockReq": {
+    "stat": "purification",
+    "value": 480000
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "DetoxificationMachine2",
+   "name": "T2 Detoxification machine",
+   "category": "purification",
+   "energy": -42,
+   "out": {
+    "purification": 38
+   },
+   "boostStat": "purification",
+   "unlock": "Purification 175 kPu",
+   "unlockReq": {
+    "stat": "purification",
+    "value": 175000
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "AirPurificationMachine2",
+   "name": "T2 Atmosphere purifier",
+   "category": "purification",
+   "energy": -12,
+   "out": {
+    "purification": 89
+   },
+   "boostStat": "purification",
+   "unlock": "Purification 250 kPu",
+   "unlockReq": {
+    "stat": "purification",
+    "value": 250000
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ToxicWaterCollector3",
+   "name": "T3 Toxic Water Collector",
+   "category": "purification",
+   "energy": -120,
+   "out": {
+    "purification": 100
+   },
+   "boostStat": "purification",
+   "unlock": "Purification 58 MPu",
+   "unlockReq": {
+    "stat": "purification",
+    "value": 58000000
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "DetoxificationMachine3",
+   "name": "T3 Detoxification machine",
+   "category": "purification",
+   "energy": -253,
+   "out": {
+    "purification": 197
+   },
+   "boostStat": "purification",
+   "unlock": "Purification 50 MPu",
+   "unlockReq": {
+    "stat": "purification",
+    "value": 50000000
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "AirPurificationMachine3",
+   "name": "T3 Atmosphere purifier",
+   "category": "purification",
+   "energy": -35,
+   "out": {
+    "purification": 1950
+   },
+   "boostStat": "purification",
+   "unlock": "Purification 500 MPu",
+   "unlockReq": {
+    "stat": "purification",
+    "value": 500000000
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "AirPurificationMachine4",
+   "name": "T4 Atmosphere purifier",
+   "category": "purification",
+   "energy": -75,
+   "out": {
+    "purification": 11680
+   },
+   "boostStat": "purification",
+   "unlock": "Purification 50 GPu",
+   "unlockReq": {
+    "stat": "purification",
+    "value": 50000000000
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ScreenUnlockables",
+   "name": "Screen - Blueprints",
+   "category": "base",
+   "energy": -0.2,
+   "out": {},
+   "boostStat": null,
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Beacon",
+   "name": "Beacon",
+   "category": "base",
+   "energy": -0.25,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Heat 5 nK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 5000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "OutsideLamp1",
+   "name": "Outdoor lamp",
+   "category": "base",
+   "energy": -0.3,
+   "out": {},
+   "boostStat": null,
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenEnergy",
+   "name": "Screen - Energy levels",
+   "category": "base",
+   "energy": -0.4,
+   "out": {},
+   "boostStat": null,
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenTerraformation",
+   "name": "Screen - Terraformation",
+   "category": "base",
+   "energy": -0.4,
+   "out": {},
+   "boostStat": null,
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenMessage",
+   "name": "Screen - Transmissions",
+   "category": "base",
+   "energy": -0.4,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Pressure 4 µPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 4000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "CraftStation1",
+   "name": "T2 Craft Station",
+   "category": "base",
+   "energy": -0.5,
+   "out": {},
+   "boostStat": null,
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ToxicRefinementCraftStation1",
+   "name": "Craft Station - refinement",
+   "category": "base",
+   "energy": -0.6,
+   "out": {},
+   "boostStat": null,
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "InsideLamp1",
+   "name": "Area Lamp",
+   "category": "base",
+   "energy": -1.2,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://kosgames.com/the-planet-crafter-all-crafts-guide-august-2022-30177/"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenTerraStage",
+   "name": "Screen - Progress",
+   "category": "base",
+   "energy": -1.3,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Heat 2 nK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 2000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenToxic1",
+   "name": "Screen – Toxicity",
+   "category": "base",
+   "energy": -2,
+   "out": {},
+   "boostStat": null,
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "Blueprint from Toxicity.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenBiomass",
+   "name": "Biomass screen",
+   "category": "base",
+   "energy": -3.4,
+   "out": {},
+   "boostStat": null,
+   "unlock": "start",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "WaterCollector1",
+   "name": "Atmospheric Water Collector",
+   "category": "base",
+   "energy": -11,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 30 kTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 30000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "CraftStation2",
+   "name": "Advanced Craft Station",
+   "category": "base",
+   "energy": -12.5,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 175 kTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 175000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "QuartzCraftStation1",
+   "name": "Quartz craft station",
+   "category": "base",
+   "energy": -12.5,
+   "out": {},
+   "boostStat": null,
+   "unlock": "System Ti 1.00e+20",
+   "unlockReq": {
+    "kind": "systemTi",
+    "value": 100000000000000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "RecyclingMachine",
+   "name": "Recycling machine",
+   "category": "base",
+   "energy": -12.5,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenMap1",
+   "name": "Screen - Mapping",
+   "category": "base",
+   "energy": -14.7,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ComAntenna",
+   "name": "Communication Antenna",
+   "category": "base",
+   "energy": -15,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Pressure 4 µPa",
+   "unlockReq": {
+    "stat": "pressure",
+    "value": 4000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "VegetableGrower1",
+   "name": "Food Grower",
+   "category": "base",
+   "energy": -15,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Oxygen 10 ppt",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 10000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Destructor1",
+   "name": "Shredder machine",
+   "category": "base",
+   "energy": -18,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "WaterCollector2",
+   "name": "Lake Water Collector",
+   "category": "base",
+   "energy": -19,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 30 kTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 30000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "FountainBig",
+   "name": "Fountain",
+   "category": "base",
+   "energy": -25,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "InsideLamp2",
+   "name": "Intense area lamp",
+   "category": "base",
+   "energy": -25,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 35 MTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 35000000
+   },
+   "notes": "Blueprint from Skeo.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "VegetableGrower2",
+   "name": "T2 Food Grower",
+   "category": "base",
+   "energy": -29.5,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Biomass 35 t",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 35000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "LightBoxMedium",
+   "name": "Light Box",
+   "category": "base",
+   "energy": -30,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenSystem1",
+   "name": "Solar system screen",
+   "category": "base",
+   "energy": -34.7,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 4.15 TTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 4150000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ScreenRockets",
+   "name": "Screen – Orbital information",
+   "category": "base",
+   "energy": -35.2,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 550 MTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 550000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Biolab",
+   "name": "Biolab",
+   "category": "base",
+   "energy": -40,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Biomass 865 g",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 865
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Optimizer1",
+   "name": "Machine optimizer",
+   "category": "base",
+   "energy": -50,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 70 MTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 70000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "LaunchPlatform",
+   "name": "Launch Platform",
+   "category": "base",
+   "energy": -55,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 345 kTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 345000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "VehicleCrafter1",
+   "name": "Vehicle station",
+   "category": "base",
+   "energy": -63,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 6.5 MTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 6500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "HologramGenerator",
+   "name": "Hologram projector",
+   "category": "base",
+   "energy": -75,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "PlanetViewer1",
+   "name": "Planet viewer",
+   "category": "base",
+   "energy": -75,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "AnimalFeeder1",
+   "name": "Animal feeder",
+   "category": "base",
+   "energy": -95,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Biomass 500 kg",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 500000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://planet-crafter.fandom.com/wiki/Animal_Feeder",
+    "https://gamerant.com/planet-crafter-how-to-set-up-animal-shelter-feeder/"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "WaterLifeCollector1",
+   "name": "Water life collector",
+   "category": "base",
+   "energy": -105.5,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Oxygen 87 ppm",
+   "unlockReq": {
+    "stat": "oxygen",
+    "value": 87000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "GeneticManipulator1",
+   "name": "Tree seed sequencer",
+   "category": "base",
+   "energy": -117.5,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Biomass 80 kg",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 80000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://github.com/eseidel/pcs"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "HarvestingRobot1",
+   "name": "Harvesting robot",
+   "category": "base",
+   "energy": -120,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Biomass 75 kt",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 75000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Optimizer2",
+   "name": "T2 Machine Optimizer",
+   "category": "base",
+   "energy": -150,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Heat 1.85 mK",
+   "unlockReq": {
+    "stat": "heat",
+    "value": 1850000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "AutoCrafter1",
+   "name": "Auto-Crafter",
+   "category": "base",
+   "energy": -155,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 2.5 GTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 2500000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Incubator1",
+   "name": "Incubator",
+   "category": "base",
+   "energy": -215,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 5 GTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 5000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://mrmidnight.com/wiki/planet-crafter/biomass/incubator",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Megadome1",
+   "name": "Megadome",
+   "category": "base",
+   "energy": -250,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "Blueprint from Selenea.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/crafting"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "DeparturePlatform",
+   "name": "Extraction platform",
+   "category": "base",
+   "energy": -265,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Teleporter1",
+   "name": "Teleporter",
+   "category": "base",
+   "energy": -276,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 25 GTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 25000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/structures"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "GeneticSynthetizer1",
+   "name": "Genetic synthesizer",
+   "category": "base",
+   "energy": -292,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Biomass 60 kt",
+   "unlockReq": {
+    "stat": "biomass",
+    "value": 60000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "GeneticExtractor1",
+   "name": "Genetic extractor",
+   "category": "base",
+   "energy": -317.5,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Insects 400 t",
+   "unlockReq": {
+    "stat": "insects",
+    "value": 400000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "InterplanetaryExchangePlatform1",
+   "name": "Interplanetary exchange shuttle",
+   "category": "base",
+   "energy": -375,
+   "out": {},
+   "boostStat": null,
+   "unlock": "System Ti 1.00e+18",
+   "unlockReq": {
+    "kind": "systemTi",
+    "value": 1000000000000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "TradePlatform1",
+   "name": "Trade space rocket",
+   "category": "base",
+   "energy": -425,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "PlanetaryDeliveryDepot1",
+   "name": "Planetary Delivery Depot",
+   "category": "base",
+   "energy": -450,
+   "out": {},
+   "boostStat": null,
+   "unlock": "System Ti 1.00e+25",
+   "unlockReq": {
+    "kind": "systemTi",
+    "value": 1e+25
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "Incubator2",
+   "name": "T2 Incubator",
+   "category": "base",
+   "energy": -715,
+   "out": {},
+   "boostStat": null,
+   "unlock": "blueprint / microchip",
+   "unlockReq": {
+    "kind": "blueprint",
+    "value": 0
+   },
+   "notes": "Blueprint from Skeo.",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "DroneStation1",
+   "name": "Drone station",
+   "category": "base",
+   "energy": -850,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 40 GTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 40000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://pindrop.gg/planet-crafter/guides/drones"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "PortalGenerator1",
+   "name": "Portal generator",
+   "category": "base",
+   "energy": -1890,
+   "out": {},
+   "boostStat": null,
+   "unlock": "Terraformation 250 GTi",
+   "unlockReq": {
+    "stat": "ti",
+    "value": 250000000000
+   },
+   "notes": "",
+   "sources": [
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
+    "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
+   ],
+   "confidence": "high"
+  }
+ ]
+}

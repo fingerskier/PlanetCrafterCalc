@@ -17,5 +17,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          BASE_PATH: /PlanetCrafterCalc/
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --trace off

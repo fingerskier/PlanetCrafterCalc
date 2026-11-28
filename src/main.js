@@ -2,44 +2,36 @@ import './style.css'
 import stats from './data/stats.json'
 import machines from './data/machines.json'
 import modifiers from './data/modifiers.json'
-import stages from './data/stages.json'
+import planets from './data/planets.json'
 import { buildCatalog } from './lib/catalog.js'
-import { load, save, createStore, encodeShare, decodeShare, sanitize, defaultState } from './lib/state.js'
-import { parse } from './lib/units.js'
-import { mount, html } from './ui/dom.js'
+import { load, save, createStore, encodeShare, decodeShare, sanitize, defaultState, looksLikeState, isEmpty, mergeShared } from './lib/state.js'
+import { parse, parseNumber } from './lib/units.js'
+import { mount } from './ui/dom.js'
 import { viewModel } from './ui/vm.js'
 import { simpleView } from './ui/simple.js'
 import { detailedView } from './ui/detailed.js'
 
-const catalog = buildCatalog({ stats, machines, modifiers, stages })
-
-// Shared link (#s=...) wins over local storage once, then is cleared from the URL.
-let initial = load()
-const m = location.hash.match(/^#s=(.+)$/)
-if (m) {
-  const shared = decodeShare(m[1])
-  if (shared) initial = { ...shared, overrides: initial.overrides }
-  history.replaceState(null, '', location.pathname + location.search)
-}
-const store = createStore(initial, save)
+const catalog = buildCatalog({ stats, machines, modifiers, planets })
+const store = createStore(load(), save)
 
 const ui = {
   simpleTab: 'build', simpleEditing: 'current', detailedTab: 'planner',
   filter: '', category: 'all', ownedOnly: false,
-  units: Object.fromEntries(Object.entries(catalog.stats).map(([k, s]) => [k, s.ladder[0].unit])),
+  units: {},
   openCats: new Set(['energy']),
 }
-// Default unit per stat: the scale of the current value.
-for (const [k, v] of Object.entries(initial.world)) {
-  const lad = catalog.stats[k].ladder
-  ui.units[k] = [...lad].reverse().find(l => v >= l.factor)?.unit ?? lad[0].unit
+// Default display unit per stat: the scale of the current value.
+for (const [k, s] of Object.entries(catalog.stats)) {
+  const v = store.get().world[k] ?? 0
+  ui.units[k] = [...s.ladder].reverse().find(l => v >= l.factor)?.unit ?? s.ladder[0].unit
 }
 
 const wide = matchMedia('(min-width: 960px)')
 const root = document.getElementById('app')
+const header = document.querySelector('header')
 const modeBtns = document.querySelectorAll('[data-mode]')
 
-function layout() {
+const layout = () => {
   const mode = store.get().settings.mode
   return mode === 'auto' ? (wide.matches ? 'detailed' : 'simple') : mode
 }
@@ -52,24 +44,46 @@ function render() {
   modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.settings.mode)))
   mount(root, l === 'detailed' ? detailedView(state, vm, catalog, ui) : simpleView(state, vm, catalog, ui))
 }
-
 store.subscribe(render)
 wide.addEventListener('change', render)
+new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`)).observe(header)
 
-const toInt = v => Math.max(0, Math.floor(Number(String(v).replace(/[^\d.]/g, '')) || 0))
+// ---- share links (#s=...) -----------------------------------------------------------
+function applyShareHash() {
+  const m = location.hash.match(/^#s=(.+)$/)
+  if (!m) return
+  history.replaceState(null, '', location.pathname + location.search)
+  const shared = decodeShare(m[1])
+  if (!shared) return toast('That share link is invalid or from a newer version')
+  const local = store.get()
+  if (!isEmpty(local) && !confirm('Replace your saved plan with the shared one? (Export first if you want to keep it.)')) return
+  store.replace(mergeShared(local, shared))
+  toast('Shared plan loaded')
+}
+window.addEventListener('hashchange', applyShareHash)
+
+// ---- input helpers --------------------------------------------------------------------
+/** Non-negative integer from text, or null if invalid. Blank = 0. */
+function readCount(text) {
+  if (!String(text).trim()) return 0
+  const n = parseNumber(text)
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null
+}
+const setCount = (obj, id, n) => { if (n) obj[id] = n; else delete obj[id] }
+const revert = t => { t.value = t.defaultValue; render() }
 
 root.addEventListener('click', e => {
   const t = e.target.closest('[data-act]')
   if (!t || t.tagName === 'INPUT' || t.tagName === 'SELECT') return
   const { act, id, which, tab } = t.dataset
   switch (act) {
-    case 'inc': store.update(s => { s[which][id] = Math.max(0, (s[which][id] ?? 0) + Number(t.dataset.by)); if (!s[which][id]) delete s[which][id] }); break
+    case 'inc': store.update(s => setCount(s[which], id, Math.max(0, (s[which][id] ?? 0) + Number(t.dataset.by)))); break
     case 'simple-tab': ui.simpleTab = tab; render(); break
     case 'detailed-tab': ui.detailedTab = tab; render(); break
     case 'simple-edit': ui.simpleEditing = which; render(); break
-    case 'copy-plan': store.update(s => { s.planned = { ...s.current }; s.modsPlanned = { ...s.modsCurrent } }); break
+    case 'copy-plan': store.update(s => { s.planned = { ...s.current }; s.modsPlanned = { ...s.modsCurrent }; s.boostPlanned = { ...s.boostCurrent } }); break
     case 'category': ui.category = t.dataset.cat; render(); break
-    case 'target': store.update(s => { s.settings.targetStage = id }); break
+    case 'target': store.update(s => { s.settings.targetStage = s.settings.targetStage === id ? null : id }); break
     case 'reset-override': store.update(s => { delete s.overrides[id] }); break
   }
 })
@@ -80,39 +94,61 @@ root.addEventListener('toggle', e => {
 }, true)
 
 root.addEventListener('input', e => {
-  const t = e.target
-  if (t.dataset.act === 'filter') { ui.filter = t.value; render() }
+  if (e.target.dataset.act === 'filter') { ui.filter = e.target.value; render() }
 })
 
 root.addEventListener('change', e => {
   const t = e.target
   const { act, id, which, stat, key } = t.dataset
   switch (act) {
-    case 'count': store.update(s => { const n = toInt(t.value); if (n) s[which][id] = n; else delete s[which][id] }); break
-    case 'mod': store.update(s => { const n = toInt(t.value); if (n) s[which][id] = n; else delete s[which][id] }); break
+    case 'count':
+    case 'mod': {
+      const n = readCount(t.value)
+      if (n == null) return revert(t)
+      store.update(s => setCount(s[which], id, n))
+      break
+    }
+    case 'boost': {
+      const v = String(t.value).trim() ? parseNumber(t.value) : 1
+      if (!(v > 0)) return revert(t)
+      store.update(s => { if (v === 1) delete s[which][id]; else s[which][id] = v })
+      break
+    }
     case 'world': {
-      const lad = catalog.stats[stat].ladder
-      const v = parse(lad, t.value, ui.units[stat])
-      if (Number.isFinite(v) && v >= 0) store.update(s => { s.world[stat] = v })
-      else render()
+      const v = String(t.value).trim() ? parse(catalog.stats[stat].ladder, t.value, ui.units[stat]) : 0
+      if (!(v >= 0)) return revert(t)
+      store.update(s => { s.world[stat] = v })
       break
     }
     case 'unit': ui.units[stat] = t.value; render(); break
     case 'setting-num': {
-      const v = Number(t.value)
-      if (Number.isFinite(v) && v > 0) store.update(s => { s.settings[key] = v }); else render()
+      const v = parseNumber(t.value)
+      if (!(v > 0)) return revert(t)
+      store.update(s => { s.settings[key] = v })
       break
     }
+    case 'setting-str': store.update(s => { s.settings[key] = t.value; s.settings.targetStage = null }); break
     case 'setting-bool': store.update(s => { s.settings[key] = t.checked }); break
+    case 'custom-target': {
+      const v = String(t.value).trim() ? parse(catalog.stats.ti.ladder, t.value, 'Ti') : null
+      if (v !== null && !(v > 0)) return revert(t)
+      store.update(s => { s.settings.customTargetTi = v; s.settings.targetStage = v ? 'custom' : null })
+      break
+    }
     case 'owned-only': ui.ownedOnly = t.checked; render(); break
     case 'override': {
-      const v = Number(t.value)
-      if (!Number.isFinite(v)) { render(); break }
+      const blank = !String(t.value).trim()
+      const v = blank ? null : parseNumber(t.value)
+      if (!blank && !Number.isFinite(v)) return revert(t)
       store.update(s => {
         const base = catalog.byId[id]
         const o = s.overrides[id] ?? {}
-        if (t.dataset.field === 'energy') { if (v === base.energy) delete o.energy; else o.energy = v }
-        else { o.out = o.out ?? {}; if (v === base.out[stat]) delete o.out[stat]; else o.out[stat] = v; if (!Object.keys(o.out).length) delete o.out }
+        if (!stat) { if (blank || v === base.energy) delete o.energy; else o.energy = v }
+        else {
+          o.out = o.out ?? {}
+          if (blank || v === base.out[stat]) delete o.out[stat]; else o.out[stat] = v
+          if (!Object.keys(o.out).length) delete o.out
+        }
         if (Object.keys(o).length) s.overrides[id] = o; else delete s.overrides[id]
       })
       break
@@ -120,8 +156,8 @@ root.addEventListener('change', e => {
   }
 })
 
-// Header actions
-document.querySelector('header').addEventListener('click', async e => {
+// ---- header actions -----------------------------------------------------------------
+header.addEventListener('click', async e => {
   const b = e.target.closest('button')
   if (!b) return
   if (b.dataset.mode) return store.update(s => { s.settings.mode = b.dataset.mode })
@@ -138,14 +174,19 @@ document.querySelector('header').addEventListener('click', async e => {
       break
     }
     case 'import': document.getElementById('import-file').click(); break
-    case 'reset': if (confirm('Clear all counts, world values and overrides?')) store.replace(defaultState()); break
+    case 'reset': if (confirm('Clear all counts, world values and overrides?')) store.replace({ ...defaultState(), settings: { ...defaultState().settings, mode: store.get().settings.mode } }); break
   }
 })
 document.getElementById('import-file').addEventListener('change', async e => {
   const f = e.target.files?.[0]
-  if (!f) return
-  try { store.replace(sanitize(JSON.parse(await f.text()))); toast('Imported') } catch { toast('Not a valid plan file') }
   e.target.value = ''
+  if (!f) return
+  let obj
+  try { obj = JSON.parse(await f.text()) } catch { return toast('Not a valid plan file') }
+  if (!looksLikeState(obj)) return toast('Not a valid plan file')
+  if (!isEmpty(store.get()) && !confirm('Replace your current plan with the imported one?')) return
+  store.replace(sanitize(obj))
+  toast('Imported')
 })
 
 function toast(msg) {
@@ -156,14 +197,15 @@ function toast(msg) {
   toast.t = setTimeout(() => { el.hidden = true }, 2500)
 }
 
-// PWA: register SW, offer reload on update.
+// ---- PWA: register SW, offer reload on update ------------------------------------------
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   import('virtual:pwa-register').then(({ registerSW }) => {
     const update = registerSW({
       onNeedRefresh() {
         const el = document.getElementById('update')
         el.hidden = false
-        el.querySelector('button').onclick = () => update(true)
+        el.querySelector('[data-act="reload"]').onclick = () => update(true)
+        el.querySelector('[data-act="dismiss"]').onclick = () => { el.hidden = true }
       },
       onOfflineReady() { toast('Ready to work offline') },
     })
@@ -171,3 +213,4 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
 }
 
 render()
+applyShareHash()

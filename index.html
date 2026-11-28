@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0f1720">
   <meta name="description" content="Plan energy and terraforming output (oxygen, heat, pressure, biomass) for The Planet Crafter.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Planet Crafter Calculator</title>
 </head>
 <body>
@@ -27,7 +28,7 @@
   <div id="app"></div>
   <footer>Unofficial fan tool. Machine values are community-sourced; check the Machine data tab for sources and override anything that differs in your game.</footer>
   <div id="toast" role="status" hidden></div>
-  <div id="update" role="alert" hidden>New version available. <button>Reload</button></div>
+  <div id="update" role="alert" hidden>New version available. <button data-act="reload">Reload</button> <button data-act="dismiss" aria-label="Dismiss">✕</button></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

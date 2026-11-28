@@ -1,21 +1,30 @@
 // Normalize raw data JSON into the shape the engine expects.
 import { OUTPUT_STATS } from './model.js'
 
-export const CATEGORY_ORDER = ['energy', 'heat', 'oxygen', 'pressure', 'biomass', 'base']
+export const CATEGORY_ORDER = ['energy', 'heat', 'oxygen', 'pressure', 'biomass', 'purification', 'base']
 export const CATEGORY_LABEL = {
-  energy: 'Power', heat: 'Heat', oxygen: 'Oxygen', pressure: 'Pressure', biomass: 'Biomass', base: 'Base & industry',
+  energy: 'Power', heat: 'Heat', oxygen: 'Oxygen', pressure: 'Pressure', biomass: 'Biomass',
+  purification: 'Purification (Toxicity)', base: 'Base & industry',
 }
 
-export function buildCatalog({ stats, machines, modifiers, stages }) {
+/** true / false for world-unit unlocks; null when it depends on blueprints or the system Ti. */
+export function isUnlocked(m, world) {
+  const r = m.unlockReq
+  if (!r) return null
+  if (r.stat) return (world[r.stat] ?? 0) >= r.value
+  return null
+}
+
+export function buildCatalog({ stats, machines, modifiers, planets }) {
   const ms = machines.machines.map(m => ({
     id: m.id,
     name: m.name,
     category: CATEGORY_ORDER.includes(m.category) ? m.category : 'base',
-    tier: m.tier ?? null,
     energy: m.energy ?? 0,
-    energyKnown: m.energy != null,
     out: Object.fromEntries(OUTPUT_STATS.map(s => [s, m.out?.[s] ?? 0])),
+    boostStat: m.boostStat ?? null,
     unlock: m.unlock ?? null,
+    unlockReq: m.unlockReq ?? null,
     notes: m.notes ?? '',
     sources: m.sources ?? [],
     confidence: m.confidence ?? 'low',
@@ -25,13 +34,17 @@ export function buildCatalog({ stats, machines, modifiers, stages }) {
     if (ids.has(m.id)) throw new Error(`duplicate machine id ${m.id}`)
     ids.add(m.id)
   }
+  const ps = planets.planets.map(p => ({ ...p, stages: [...p.stages].sort((a, b) => a.threshold - b.threshold) }))
   return {
     meta: machines.meta ?? {},
     stats: stats.stats,
     tiRule: stats.tiRule,
+    energyRule: stats.energyRule,
     machines: ms,
     byId: Object.fromEntries(ms.map(m => [m.id, m])),
     modifiers: modifiers.modifiers ?? [],
-    stages: [...stages.stages].sort((a, b) => a.threshold - b.threshold),
+    fuseNotes: modifiers.fuseNotes ?? '',
+    planets: ps,
+    planet: id => ps.find(p => p.id === id) ?? ps[0],
   }
 }
