@@ -3,11 +3,12 @@ import stats from '../../src/data/stats.json'
 import machines from '../../src/data/machines.json'
 import modifiers from '../../src/data/modifiers.json'
 import planets from '../../src/data/planets.json'
-import { buildCatalog, isUnlocked, boostableStats } from '../../src/lib/catalog.js'
+import contents from '../../src/data/contents.json'
+import { buildCatalog, isUnlocked, boostableStats, availableOn } from '../../src/lib/catalog.js'
 import { OUTPUT_STATS, computeTotals } from '../../src/lib/model.js'
 import { unlockText } from '../../scripts/import-game-data.mjs'
 
-const cat = buildCatalog({ stats, machines, modifiers, planets })
+const cat = buildCatalog({ stats, machines, modifiers, planets, contents })
 
 describe('shipped data', () => {
   it('builds a catalog with unique ids and sources everywhere', () => {
@@ -43,8 +44,33 @@ describe('shipped data', () => {
       p.stages.forEach((s, i) => { expect(s.stat).toBe('ti'); if (i) expect(s.threshold).toBeGreaterThan(p.stages[i - 1].threshold) })
     }
   })
-  it('modifiers reference real stats', () => {
-    for (const d of cat.modifiers) for (const s of d.stats) expect(OUTPUT_STATS).toContain(s)
+  it('rockets all have game-file values and reference real stats', () => {
+    expect(cat.modifiers).toHaveLength(13)
+    for (const d of cat.modifiers) {
+      expect(d.value, d.id).toBeGreaterThan(0)
+      for (const s of d.stats) expect(OUTPUT_STATS).toContain(s)
+    }
+    const v = Object.fromEntries(cat.modifiers.map(d => [d.id, d.value]))
+    expect([v.RocketOxygen1, v.RocketOxygen2, v.RocketAnimals2, v.RocketPurification1]).toEqual([10, 60, 67.5, 10])
+  })
+  it('every planet has its full stage ladder from the game files', () => {
+    const n = Object.fromEntries(cat.planets.map(p => [p.id, p.stages.length]))
+    expect(n).toEqual({ prime: 14, humble: 14, selenea: 6, aqualis: 7, toxicity: 13, skeo: 6 })
+    expect(cat.planet('skeo').stages.at(-1).threshold).toBe(8e12)
+  })
+  it('contents: fuses and items carry % for a real stat', () => {
+    expect(cat.contents.length).toBeGreaterThan(90)
+    for (const c of cat.contents) { expect(OUTPUT_STATS).toContain(c.stat); expect(c.pct).toBeGreaterThan(0) }
+    expect(cat.contents.find(c => c.id === 'FuseOxygen1').pct).toBe(500)
+  })
+  it('planet restrictions', () => {
+    const b = cat.byId
+    expect(availableOn(b.OreExtractor1, 'prime')).toBe(true)
+    expect(availableOn(b.OreExtractor1, 'aqualis')).toBe(false)
+    expect(availableOn(b.OreBreaker1, 'prime')).toBe(false)
+    expect(availableOn(b.OreBreaker1, 'humble')).toBe(true)
+    expect(availableOn(b.AirPurificationMachine1, 'toxicity')).toBe(true)
+    expect(availableOn(b.Heater1, 'skeo')).toBe(true)
   })
   it('a starter base is powered and terraforms', () => {
     const r = computeTotals(cat.machines, { EnergyGenerator1: 3, Heater1: 1, Vegetube1: 1, Drill0: 1 }, { tiRule: cat.tiRule, energyRule: cat.energyRule })

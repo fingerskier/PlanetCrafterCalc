@@ -1,7 +1,9 @@
 // Build src/data/machines.json from the community game-data dump, cross-checked against
 // web research. Run when a new dump is published:
 //   curl -sLO https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json
-//   node scripts/import-game-data.mjs data_v15.json [research.json] [planner-items.json] > src/data/machines.json
+//   node scripts/import-game-data.mjs data_v15.json [research.json] [planner-items.json] [pindrop.json] > src/data/machines.json
+// pindrop.json (optional): {machines:[{id, slots, only, not}]} extracted from the pindrop.gg terraformation
+//   calculator (game files, build 2.103): item slots and planet restrictions per machine.
 // research.json (optional): [{key, research:{entries:[{name, energyKW, heat, heatUnit, ...sources}]}}]
 // planner-items.json (optional): mikehauck/planet-crafter-planner items.json (blueprint planet tags)
 import { readFileSync } from 'node:fs'
@@ -42,6 +44,7 @@ export function unlockText(type, value) {
 // Keep a machine family in one category even when one tier's largest output differs.
 const CATEGORY_OVERRIDE = { OreExtractor2: 'heat' }
 
+const cap = w => w[0].toUpperCase() + w.slice(1)
 const norm = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '')
 const F = {
   heat: { pK: 1, nK: 1e3, µK: 1e6 }, oxygen: { ppq: 1, ppt: 1e3, ppb: 1e6 }, pressure: { nPa: 1, µPa: 1e3 },
@@ -67,15 +70,20 @@ function agrees(e, s) {
   return true
 }
 
-export function build(dump, research, planner) {
+export function build(dump, research, planner, pindrop) {
   const idx = researchIndex(research)
   const planet = Object.fromEntries((planner ?? []).map(p => [p.id, p.planet]))
+  const pd = Object.fromEntries((pindrop?.machines ?? []).map(m => [m.id, m]))
   const out = []
   for (const x of dump) {
     const s = x.stats ?? {}
     if (!s.energy && !STATS.some(k => s[k])) continue
     const o = Object.fromEntries(STATS.filter(k => s[k]).map(k => [k, s[k]]))
-    const home = planet[x.id] || null
+    const p = pd[x.id]
+    const planets = p && (p.only.length || p.not.length) ? { only: p.only, not: p.not } : undefined
+    // A planet-restricted machine is built there, so its threshold applies there; otherwise the
+    // planner tag only says where the blueprint is found.
+    const home = planets ? null : planet[x.id] || null
     const terra = STATS.reduce((a, k) => a + (k === 'purification' ? 0 : (s[k] ?? 0)), 0)
     let category
     if (CATEGORY_OVERRIDE[x.id]) category = CATEGORY_OVERRIDE[x.id]
@@ -96,7 +104,11 @@ export function build(dump, research, planner) {
         : x.unlockType === 'Null' ? `blueprint (found on ${home})`
           : `${home}: ${unlockText(x.unlockType, x.unlockValue)}; blueprint elsewhere`,
       unlockReq: unlockReq(x.unlockType, x.unlockValue, home),
-      notes: [home ? `Blueprint from ${home}.` : '', r && !corroborated ? 'Web sources disagree with the game files; game files used.' : ''].filter(Boolean).join(' '),
+      ...(p ? { slots: p.slots } : {}),
+      ...(planets ? { planets } : {}),
+      notes: [home ? `Blueprint from ${home}.` : '',
+        planets?.only.length ? `Only on ${planets.only.map(cap).join(', ')}.` : '',
+        planets?.not.length ? `Not on ${planets.not.map(cap).join(', ')}.` : '', r && !corroborated ? 'Web sources disagree with the game files; game files used.' : ''].filter(Boolean).join(' '),
       sources: [DUMP_URL, ...(corroborated ? (r.sources ?? []).filter(u => /^https?:\/\//.test(u)).slice(0, 2) : [])],
       confidence: corroborated ? 'high' : 'medium',
     })
@@ -111,12 +123,12 @@ export function build(dump, research, planner) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const read = p => (p ? JSON.parse(readFileSync(p, 'utf8')) : null)
-  const [dump, research, planner] = process.argv.slice(2).map(read)
-  const machines = build(dump, research, planner)
+  const [dump, research, planner, pindrop] = process.argv.slice(2).map(read)
+  const machines = build(dump, research, planner, pindrop)
   const meta = {
     gameVersion: 'The Planet Crafter v2.103',
     source: DUMP_URL,
-    note: 'Base rates come from game files (community dump of v2.103). "high" means independent web sources agree; "medium" means only the game files were checked.',
+    note: 'Base rates come from game files (community dump of v2.103), and match pindrop.gg\'s independent read of build 2.103 for every machine both cover. "high" means independent web sources agree too; "medium" means only the game files were checked.',
   }
   process.stdout.write(JSON.stringify({ meta, machines }, null, 1) + '\n')
 }

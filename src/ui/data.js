@@ -13,6 +13,7 @@ export function dataView(state, vm, catalog) {
       Edit a value to override it in this browser only; share links don't include overrides. Clear a cell to go back to the shipped value. Units are in-game base units per second.</p>
     <p class="hint">${catalog.fuseNotes}</p>
     ${rocketTable(state, vm, catalog)}
+    ${contentsTable(catalog)}
     <div class="table-wrap"><table class="machines datatable">
       <thead><tr><th>Machine</th><th>kW</th>${stats.map(s => html`<th>${catalog.stats[s].short}<small>${catalog.stats[s].ladder[0].unit}/s</small></th>`)}<th>Confidence</th><th>Sources</th><th></th></tr></thead>
       <tbody>
@@ -63,6 +64,18 @@ function rocketTable(state, vm, catalog) {
     </tbody>
   </table></div>
   <h4>Machines</h4>`
+}
+
+function contentsTable(catalog) {
+  const kinds = ['fuse', 'seed', 'larva', 'egg', 'food', 'dna']
+  const items = [...catalog.contents].sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || a.stat.localeCompare(b.stat) || a.pct - b.pct)
+  return html`
+  <details class="contents"><summary>Fuse, seed, larva and egg multipliers (${items.length}, game files via <a href="${safeUrl(catalog.contentsSource)}" target="_blank" rel="noopener noreferrer">pindrop.gg</a>)</summary>
+    <div class="table-wrap"><table class="machines datatable">
+      <thead><tr><th>Item</th><th>Kind</th><th>Boosts</th><th class="r">%</th><th class="r">× alone</th></tr></thead>
+      <tbody>${items.map(c => html`<tr data-key="ct-${c.id}"><td>${c.name}</td><td>${c.kind}</td><td>${catalog.stats[c.stat]?.label ?? c.stat}</td><td class="r">${c.pct}</td><td class="r">${+(c.pct / 100).toPrecision(6)}</td></tr>`)}</tbody>
+    </table></div>
+  </details>`
 }
 
 export function safeUrl(u) {

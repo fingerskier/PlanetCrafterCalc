@@ -3,6 +3,7 @@ import stats from './data/stats.json'
 import machines from './data/machines.json'
 import modifiers from './data/modifiers.json'
 import planets from './data/planets.json'
+import contents from './data/contents.json'
 import { buildCatalog } from './lib/catalog.js'
 import { load, save, createStore, encodeShare, decodeShare, sanitize, defaultState, looksLikeState, isEmpty, mergeShared } from './lib/state.js'
 import { parse, parseNumber } from './lib/units.js'
@@ -11,7 +12,7 @@ import { viewModel } from './ui/vm.js'
 import { simpleView } from './ui/simple.js'
 import { detailedView } from './ui/detailed.js'
 
-const catalog = buildCatalog({ stats, machines, modifiers, planets })
+const catalog = buildCatalog({ stats, machines, modifiers, planets, contents })
 const store = createStore(load(), save)
 
 const ui = {

@@ -9,13 +9,17 @@ The calculator is only as good as its numbers. This page says where each number 
   - `high` (114 machines): web sources agree on energy and every output.
   - `medium` (11): only the game files cover it. That is the Toxicity purification machines plus one name with a diacritic that didn't match.
   - No machine had a web value that disagreed with the game files.
-- **Blueprint planet** tags come from [`mikehauck/planet-crafter-planner`](https://github.com/mikehauck/planet-crafter-planner). A machine tagged with another planet (e.g. T2 Wind turbine → Aqualis) has its unlock threshold checked only on that planet. Anywhere else it counts as "blueprint" and is unknown, so the unlocked-only solver and power suggestions skip it.
+- **Second game-file source:** [pindrop.gg's terraformation calculator](https://pindrop.gg/planet-crafter/terraformation-calculator) reads build 2.103 independently. It matches the dump on all 67 machines both cover; the only differences are float32 rounding such as 0.30000001 vs 0.3.
+- **Planet restrictions and item slots** also come from pindrop's game-file data (`planets.only` / `planets.not`, `slots`). The app hides machines a planet can't build: Toxicity purifiers only appear on Toxicity, Ore Crushers only on Humble, and Ore Extractors never on Aqualis.
+- **Blueprint planet** tags come from [`mikehauck/planet-crafter-planner`](https://github.com/mikehauck/planet-crafter-planner) and apply only to machines without a game-file planet restriction. A machine tagged with another planet (e.g. T2 Wind turbine → Aqualis) has its unlock threshold checked only on that planet. Anywhere else it counts as "blueprint" and is unknown, so the unlocked-only solver and power suggestions skip it.
 - **Regenerate** when a new dump is published:
 
 ```bash
 curl -sLO https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json
-node scripts/import-game-data.mjs data_v15.json [research.json] [planner-items.json] > src/data/machines.json
+node scripts/import-game-data.mjs data_v15.json [research.json] [planner-items.json] [pindrop.json] > src/data/machines.json
 ```
+
+`pindrop.json` is `{machines:[{id, slots, only, not}]}`, taken from the catalog embedded in the pindrop calculator page.
 
 Units are the game's internal base units per second: O₂ **ppq**, heat **pK**, pressure **nPa**, plants/insects/animals **g**, purification **Pu**. Energy is in **kW**; positive means produced.
 
@@ -36,26 +40,29 @@ These come from [`perara/planet-crafter-dedicated-server`](https://github.com/pe
 
 Not modelled: the multiplayer terraformation factor, Toxicity's energy cap at low purification, machines placed underwater (which get no power), optimizer range and capacity, and growth/production fuses.
 
-## Rockets: `src/data/modifiers.json`
+## Rockets, fuses and items: `src/data/modifiers.json`, `src/data/contents.json`
 
-| Rocket | × each | Confidence | Basis |
-|---|---|---|---|
-| O₂ T1 | 10 | high | reimplementation test against game data |
-| Heat T1, Pressure T1 | 10 | medium | guides, pindrop snippet, same mechanism |
-| O₂/Heat/Pressure T2 | 60 | low | pindrop snippet; Fandom says 5000% (×50) |
-| Plants / Insects / Animals T1 | 12.5 / 15 / 17.5 | low | Fandom Rockets page only |
-| Purification | unknown | — | not found |
+All values are from the game files (build 2.103), via [pindrop.gg](https://pindrop.gg/planet-crafter/terraformation-calculator). RocketOxygen1 = ×10 is also asserted by the reimplementation's tests.
 
-Any rocket value can be corrected locally in **Machine data → Rockets**.
+| Rocket | × each |
+|---|---|
+| O₂ / Heat / Pressure T1 | 10 |
+| O₂ / Heat / Pressure T2 | 60 |
+| Plants T1 / T2 | 12.5 / 60 |
+| Insects T1 / T2 | 15 / 60 |
+| Animals T1 / T2 | 17.5 / 67.5 |
+| Purification | 10 |
 
-Fuses: an O₂ fuse T1 is 500% (×5), confirmed in game data. Heat, pressure and plant fuses are reported at 500%. A T1 optimizer reaches 5 machines per fuse (range 120); a T2 reaches 8 (range 250).
+Fuses: Heat, Oxygen, Pressure, Plant and Purification are 500% (×5); Insects and Animals are 750% (×7.5). A T1 optimizer reaches 5 machines per fuse (range 120); a T2 reaches 8 (range 250).
+
+`contents.json` lists the % of every fuse, seed, larva, egg and animal food (95 items). The × fields offer these as suggestions, and **Machine data** shows the full table. The game files don't say which machine accepts which item, so the user picks. Any rocket value can still be corrected locally in **Machine data → Rockets**.
 
 ## Stages: `src/data/planets.json`
 
-Prime thresholds come from pindrop.gg's game-file tables, seen only through search snippets because the site was unreachable from the build environment. Blue Sky at 175 kTi is also confirmed by the in-game welcome message. Selenea is medium confidence. Humble (intermediate stages missing), Toxicity, Aqualis (final stage only) and Skeo (none) are partial or low confidence. Use **Custom target** for anything missing.
+All six planets have their full stage ladders as Ti thresholds from the game files (build 2.103), via [pindrop.gg/planet-crafter/planets](https://pindrop.gg/planet-crafter/planets): Prime 14 stages, Humble 14, Selenea 6, Aqualis 7, Toxicity 13, Skeo 6 (excluding the starting stage). The one exception is Toxicity's "Toxic dust" (200 kTi): its stage asset has no name key, so the name is inferred and marked medium confidence.
 
 ## Known gaps
 
-- Fuse values other than O₂ T1, and every rocket value except O₂ T1, need confirming in-game.
-- Stage lists for Humble, Toxicity, Aqualis and Skeo are incomplete.
-- Seed, larva and egg multipliers vary by item and have changed between versions, so none are shipped. Enter M per machine.
+- Ti's 10th and 11th labels are assumed to be named RTi/QTi; no planet gets near them.
+- Not modelled: the multiplayer terraformation factor, Toxicity's energy cap at low purification, underwater power loss, optimizer range and capacity, and growth/production/energy-fuse side effects other than ×.
+- Fandom wiki pages return 403 to automated requests, so they weren't used directly.

@@ -2,7 +2,7 @@
  "meta": {
   "gameVersion": "The Planet Crafter v2.103",
   "source": "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
-  "note": "Base rates come from game files (community dump of v2.103). \"high\" means independent web sources agree; \"medium\" means only the game files were checked."
+  "note": "Base rates come from game files (community dump of v2.103), and match pindrop.gg's independent read of build 2.103 for every machine both cover. \"high\" means independent web sources agree too; \"medium\" means only the game files were checked."
  },
  "machines": [
   {
@@ -152,6 +152,7 @@
     "stat": "ti",
     "value": 0
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -173,6 +174,7 @@
     "stat": "oxygen",
     "value": 1850
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -194,6 +196,7 @@
     "stat": "pressure",
     "value": 100000000
    },
+   "slots": 4,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -215,6 +218,7 @@
     "kind": "blueprint",
     "value": 0
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -237,6 +241,7 @@
     "stat": "oxygen",
     "value": 80000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -259,7 +264,14 @@
     "stat": "pressure",
     "value": 155000
    },
-   "notes": "",
+   "slots": 20,
+   "planets": {
+    "only": [],
+    "not": [
+     "aqualis"
+    ]
+   },
+   "notes": "Not on Aqualis.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://planet-crafter.fandom.com/wiki/Pressure",
@@ -281,6 +293,7 @@
     "stat": "plants",
     "value": 15500000000
    },
+   "slots": 8,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -303,7 +316,14 @@
     "stat": "pressure",
     "value": 364500000
    },
-   "notes": "",
+   "slots": 25,
+   "planets": {
+    "only": [],
+    "not": [
+     "aqualis"
+    ]
+   },
+   "notes": "Not on Aqualis.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://planet-crafter.fandom.com/wiki/Pressure",
@@ -320,13 +340,19 @@
     "heat": 125,
     "pressure": 47
    },
-   "unlock": "Selenea: blueprint / microchip; blueprint elsewhere",
+   "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
-    "value": 0,
-    "planet": "selenea"
+    "value": 0
    },
-   "notes": "Blueprint from Selenea.",
+   "slots": 35,
+   "planets": {
+    "only": [
+     "selenea"
+    ],
+    "not": []
+   },
+   "notes": "Only on Selenea.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -348,7 +374,14 @@
     "stat": "pressure",
     "value": 11110000000
    },
-   "notes": "",
+   "slots": 15,
+   "planets": {
+    "only": [],
+    "not": [
+     "aqualis"
+    ]
+   },
+   "notes": "Not on Aqualis.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://planet-crafter.fandom.com/wiki/Pressure",
@@ -370,6 +403,7 @@
     "stat": "oxygen",
     "value": 63000000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -392,6 +426,7 @@
     "stat": "biomass",
     "value": 8300000000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -413,6 +448,7 @@
     "stat": "ti",
     "value": 0
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -434,6 +470,7 @@
     "stat": "heat",
     "value": 500
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -455,6 +492,7 @@
     "stat": "oxygen",
     "value": 420000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -476,6 +514,7 @@
     "stat": "oxygen",
     "value": 30000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -498,6 +537,7 @@
     "kind": "blueprint",
     "value": 0
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -518,6 +558,7 @@
     "kind": "blueprint",
     "value": 0
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -539,6 +580,7 @@
     "kind": "blueprint",
     "value": 0
    },
+   "slots": 3,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -560,6 +602,7 @@
     "stat": "oxygen",
     "value": 150000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -582,6 +625,7 @@
     "stat": "heat",
     "value": 2000000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -603,6 +647,7 @@
     "stat": "heat",
     "value": 100000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -625,6 +670,7 @@
     "kind": "blueprint",
     "value": 0
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
@@ -645,6 +691,7 @@
     "stat": "pressure",
     "value": 2500000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -667,6 +714,7 @@
     "kind": "blueprint",
     "value": 0
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -689,6 +737,7 @@
     "stat": "biomass",
     "value": 500000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -711,6 +760,7 @@
     "stat": "biomass",
     "value": 25000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -733,6 +783,7 @@
     "kind": "blueprint",
     "value": 0
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -754,6 +805,7 @@
     "stat": "biomass",
     "value": 40000000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -776,6 +828,7 @@
     "stat": "heat",
     "value": 12000000
    },
+   "slots": 2,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -794,13 +847,19 @@
     "plants": 500,
     "insects": 250
    },
-   "unlock": "Skeo: blueprint / microchip; blueprint elsewhere",
+   "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
-    "value": 0,
-    "planet": "skeo"
+    "value": 0
    },
-   "notes": "Blueprint from Skeo.",
+   "slots": 1,
+   "planets": {
+    "only": [
+     "skeo"
+    ],
+    "not": []
+   },
+   "notes": "Only on Skeo.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
@@ -821,6 +880,7 @@
     "stat": "oxygen",
     "value": 600000000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -843,6 +903,7 @@
     "stat": "ti",
     "value": 41500000000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -859,13 +920,19 @@
    "out": {
     "pressure": 0.1
    },
-   "unlock": "Humble: start; blueprint elsewhere",
+   "unlock": "start",
    "unlockReq": {
     "stat": "ti",
-    "value": 0,
-    "planet": "humble"
+    "value": 0
    },
-   "notes": "Blueprint from Humble.",
+   "slots": 12,
+   "planets": {
+    "only": [
+     "humble"
+    ],
+    "not": []
+   },
+   "notes": "Only on Humble.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -886,6 +953,7 @@
     "stat": "ti",
     "value": 0
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -902,13 +970,19 @@
    "out": {
     "pressure": 1.2
    },
-   "unlock": "Humble: Terraformation 25 kTi; blueprint elsewhere",
+   "unlock": "Terraformation 25 kTi",
    "unlockReq": {
     "stat": "ti",
-    "value": 25000,
-    "planet": "humble"
+    "value": 25000
    },
-   "notes": "Blueprint from Humble.",
+   "slots": 20,
+   "planets": {
+    "only": [
+     "humble"
+    ],
+    "not": []
+   },
+   "notes": "Only on Humble.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -930,6 +1004,7 @@
     "stat": "pressure",
     "value": 1200
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -946,13 +1021,19 @@
    "out": {
     "pressure": 13
    },
-   "unlock": "Humble: Terraformation 1 MTi; blueprint elsewhere",
+   "unlock": "Terraformation 1 MTi",
    "unlockReq": {
     "stat": "ti",
-    "value": 1000000,
-    "planet": "humble"
+    "value": 1000000
    },
-   "notes": "Blueprint from Humble.",
+   "slots": 30,
+   "planets": {
+    "only": [
+     "humble"
+    ],
+    "not": []
+   },
+   "notes": "Only on Humble.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -974,6 +1055,7 @@
     "stat": "heat",
     "value": 21000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -996,6 +1078,7 @@
     "stat": "heat",
     "value": 41000000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1018,6 +1101,7 @@
     "stat": "biomass",
     "value": 23000000000
    },
+   "slots": 0,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1039,6 +1123,7 @@
     "stat": "insects",
     "value": 800000
    },
+   "slots": 4,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1061,6 +1146,7 @@
     "stat": "insects",
     "value": 1500000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1082,6 +1168,7 @@
     "stat": "plants",
     "value": 140000000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1104,6 +1191,7 @@
     "stat": "plants",
     "value": 80000000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1125,6 +1213,7 @@
     "stat": "animals",
     "value": 150000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1143,13 +1232,19 @@
     "plants": 275,
     "insects": 135
    },
-   "unlock": "Aqualis: blueprint / microchip; blueprint elsewhere",
+   "unlock": "blueprint / microchip",
    "unlockReq": {
     "kind": "blueprint",
-    "value": 0,
-    "planet": "aqualis"
+    "value": 0
    },
-   "notes": "Blueprint from Aqualis.",
+   "slots": 1,
+   "planets": {
+    "only": [
+     "aqualis"
+    ],
+    "not": []
+   },
+   "notes": "Only on Aqualis.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
@@ -1169,6 +1264,7 @@
     "stat": "plants",
     "value": 2700000000
    },
+   "slots": 2,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1191,6 +1287,7 @@
     "stat": "biomass",
     "value": 42000000000
    },
+   "slots": 2,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1213,6 +1310,7 @@
     "stat": "insects",
     "value": 145000000
    },
+   "slots": 4,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1235,6 +1333,7 @@
     "stat": "insects",
     "value": 64250000
    },
+   "slots": 4,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1256,6 +1355,7 @@
     "stat": "insects",
     "value": 925000000
    },
+   "slots": 3,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1272,13 +1372,19 @@
    "out": {
     "insects": 9160
    },
-   "unlock": "Aqualis: start; blueprint elsewhere",
+   "unlock": "start",
    "unlockReq": {
     "stat": "ti",
-    "value": 0,
-    "planet": "aqualis"
+    "value": 0
    },
-   "notes": "Blueprint from Aqualis.",
+   "slots": 4,
+   "planets": {
+    "only": [
+     "aqualis"
+    ],
+    "not": []
+   },
+   "notes": "Only on Aqualis.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://mrmidnight.com/wiki/planet-crafter/biomass/t3-butterfly-farm",
@@ -1300,6 +1406,7 @@
     "stat": "animals",
     "value": 6500000
    },
+   "slots": 3,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1322,6 +1429,7 @@
     "stat": "plants",
     "value": 80000000
    },
+   "slots": 1,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1341,13 +1449,19 @@
     "insects": 120,
     "animals": 11350
    },
-   "unlock": "Aqualis: Terraformation 72.5 GTi; blueprint elsewhere",
+   "unlock": "Terraformation 72.5 GTi",
    "unlockReq": {
     "stat": "ti",
-    "value": 72500000000,
-    "planet": "aqualis"
+    "value": 72500000000
    },
-   "notes": "Blueprint from Aqualis.",
+   "slots": 4,
+   "planets": {
+    "only": [
+     "aqualis"
+    ],
+    "not": []
+   },
+   "notes": "Only on Aqualis.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1368,6 +1482,7 @@
     "stat": "biomass",
     "value": 500000
    },
+   "slots": 5,
    "notes": "",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json",
@@ -1384,13 +1499,19 @@
    "out": {
     "purification": 0.8
    },
-   "unlock": "Toxicity: start; blueprint elsewhere",
+   "unlock": "start",
    "unlockReq": {
     "stat": "ti",
-    "value": 0,
-    "planet": "toxicity"
+    "value": 0
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 20,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1404,13 +1525,19 @@
    "out": {
     "purification": 1
    },
-   "unlock": "Toxicity: start; blueprint elsewhere",
+   "unlock": "start",
    "unlockReq": {
     "stat": "ti",
-    "value": 0,
-    "planet": "toxicity"
+    "value": 0
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 5,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1424,13 +1551,19 @@
    "out": {
     "purification": 7
    },
-   "unlock": "Toxicity: start; blueprint elsewhere",
+   "unlock": "start",
    "unlockReq": {
     "stat": "ti",
-    "value": 0,
-    "planet": "toxicity"
+    "value": 0
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 0,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1444,13 +1577,19 @@
    "out": {
     "purification": 15
    },
-   "unlock": "Toxicity: Purification 480 kPu; blueprint elsewhere",
+   "unlock": "Purification 480 kPu",
    "unlockReq": {
     "stat": "purification",
-    "value": 480000,
-    "planet": "toxicity"
+    "value": 480000
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 15,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1464,13 +1603,19 @@
    "out": {
     "purification": 38
    },
-   "unlock": "Toxicity: Purification 175 kPu; blueprint elsewhere",
+   "unlock": "Purification 175 kPu",
    "unlockReq": {
     "stat": "purification",
-    "value": 175000,
-    "planet": "toxicity"
+    "value": 175000
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 40,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1484,13 +1629,19 @@
    "out": {
     "purification": 89
    },
-   "unlock": "Toxicity: Purification 250 kPu; blueprint elsewhere",
+   "unlock": "Purification 250 kPu",
    "unlockReq": {
     "stat": "purification",
-    "value": 250000,
-    "planet": "toxicity"
+    "value": 250000
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 0,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1504,13 +1655,19 @@
    "out": {
     "purification": 100
    },
-   "unlock": "Toxicity: Purification 58 MPu; blueprint elsewhere",
+   "unlock": "Purification 58 MPu",
    "unlockReq": {
     "stat": "purification",
-    "value": 58000000,
-    "planet": "toxicity"
+    "value": 58000000
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 48,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1524,13 +1681,19 @@
    "out": {
     "purification": 197
    },
-   "unlock": "Toxicity: Purification 50 MPu; blueprint elsewhere",
+   "unlock": "Purification 50 MPu",
    "unlockReq": {
     "stat": "purification",
-    "value": 50000000,
-    "planet": "toxicity"
+    "value": 50000000
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 70,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1544,13 +1707,19 @@
    "out": {
     "purification": 1950
    },
-   "unlock": "Toxicity: Purification 500 MPu; blueprint elsewhere",
+   "unlock": "Purification 500 MPu",
    "unlockReq": {
     "stat": "purification",
-    "value": 500000000,
-    "planet": "toxicity"
+    "value": 500000000
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 0,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -1564,13 +1733,19 @@
    "out": {
     "purification": 11680
    },
-   "unlock": "Toxicity: Purification 50 GPu; blueprint elsewhere",
+   "unlock": "Purification 50 GPu",
    "unlockReq": {
     "stat": "purification",
-    "value": 50000000000,
-    "planet": "toxicity"
+    "value": 50000000000
    },
-   "notes": "Blueprint from Toxicity.",
+   "slots": 0,
+   "planets": {
+    "only": [
+     "toxicity"
+    ],
+    "not": []
+   },
+   "notes": "Only on Toxicity.",
    "sources": [
     "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/main/data_v15.json"
    ],
@@ -2337,7 +2512,7 @@
    "category": "base",
    "energy": -250,
    "out": {},
-   "unlock": "Selenea: blueprint / microchip; blueprint elsewhere",
+   "unlock": "blueprint (found on Selenea)",
    "unlockReq": {
     "kind": "blueprint",
     "value": 0,
@@ -2484,7 +2659,7 @@
    "category": "base",
    "energy": -715,
    "out": {},
-   "unlock": "Skeo: blueprint / microchip; blueprint elsewhere",
+   "unlock": "blueprint (found on Skeo)",
    "unlockReq": {
     "kind": "blueprint",
     "value": 0,

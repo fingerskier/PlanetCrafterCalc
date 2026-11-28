@@ -1,5 +1,5 @@
 // View-model: everything both layouts render, computed once per state change.
-import { isUnlocked } from '../lib/catalog.js'
+import { isUnlocked, availableOn } from '../lib/catalog.js'
 import { EPS } from '../lib/model.js'
 import { applyOverrides, computeTotals, derive, stageEtas, nextStage, planDelta, machinesNeeded, generatorsNeeded } from '../lib/model.js'
 
@@ -7,7 +7,7 @@ export function viewModel(state, catalog) {
   const st = state.settings
   const planet = catalog.planet(st.planet)
   const machines = applyOverrides(catalog.machines, state.overrides)
-    .filter(m => planet.purification || m.category !== 'purification')
+    .filter(m => availableOn(m, planet.id))
   const includePurification = planet.purification && state.world.purification > 0
   const rocketDefs = catalog.modifiers.map(d => (state.rocketValues[d.id] > 0 ? { ...d, value: state.rocketValues[d.id], overridden: true } : d))
   const opts = (mods, boosts) => ({

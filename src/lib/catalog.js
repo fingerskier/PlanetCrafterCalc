@@ -25,7 +25,15 @@ export function boostableStats(m) {
   return OUTPUT_STATS.filter(s => m.out[s])
 }
 
-export function buildCatalog({ stats, machines, modifiers, planets }) {
+/** Can this machine be built on the planet? (game prefabs restrict some machines to/from planets) */
+export function availableOn(m, planetId) {
+  const p = m.planets
+  if (!p) return true
+  if (p.only?.length && !p.only.includes(planetId)) return false
+  return !p.not?.includes(planetId)
+}
+
+export function buildCatalog({ stats, machines, modifiers, planets, contents }) {
   const ms = machines.machines.map(m => ({
     id: m.id,
     name: m.name,
@@ -34,6 +42,8 @@ export function buildCatalog({ stats, machines, modifiers, planets }) {
     out: Object.fromEntries(OUTPUT_STATS.map(s => [s, m.out?.[s] ?? 0])),
     unlock: m.unlock ?? null,
     unlockReq: m.unlockReq ?? null,
+    planets: m.planets ?? null,
+    slots: m.slots ?? null,
     notes: m.notes ?? '',
     sources: m.sources ?? [],
     confidence: m.confidence ?? 'low',
@@ -53,6 +63,8 @@ export function buildCatalog({ stats, machines, modifiers, planets }) {
     byId: Object.fromEntries(ms.map(m => [m.id, m])),
     modifiers: modifiers.modifiers ?? [],
     fuseNotes: modifiers.fuseNotes ?? '',
+    contents: contents?.items ?? [],
+    contentsSource: contents?.source ?? null,
     planets: ps,
     planet: id => ps.find(p => p.id === id) ?? ps[0],
   }

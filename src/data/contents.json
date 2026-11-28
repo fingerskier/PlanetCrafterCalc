@@ -1,0 +1,671 @@
+{
+ "source": "https://pindrop.gg/planet-crafter/terraformation-calculator",
+ "build": "2.103",
+ "items": [
+  {
+   "id": "FuseAnimals1",
+   "name": "Animals multiplier fuse",
+   "stat": "animals",
+   "pct": 750.0,
+   "kind": "fuse"
+  },
+  {
+   "id": "FuseHeat1",
+   "name": "Heat multiplier fuse",
+   "stat": "heat",
+   "pct": 500.0,
+   "kind": "fuse"
+  },
+  {
+   "id": "FuseInsects1",
+   "name": "Insects multiplier fuse",
+   "stat": "insects",
+   "pct": 750.0,
+   "kind": "fuse"
+  },
+  {
+   "id": "FuseOxygen1",
+   "name": "Oxygen multiplier fuse",
+   "stat": "oxygen",
+   "pct": 500.0,
+   "kind": "fuse"
+  },
+  {
+   "id": "FusePlants1",
+   "name": "Plant multiplier fuse",
+   "stat": "plants",
+   "pct": 500.0,
+   "kind": "fuse"
+  },
+  {
+   "id": "FusePressure1",
+   "name": "Pressure multiplier fuse",
+   "stat": "pressure",
+   "pct": 500.0,
+   "kind": "fuse"
+  },
+  {
+   "id": "FusePurification1",
+   "name": "Purification multiplier fuse",
+   "stat": "purification",
+   "pct": 500.0,
+   "kind": "fuse"
+  },
+  {
+   "id": "Tree2Seed",
+   "name": "Aleatus tree seed",
+   "stat": "oxygen",
+   "pct": 125.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree0Seed",
+   "name": "Iterra tree seed",
+   "stat": "oxygen",
+   "pct": 125.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree1Seed",
+   "name": "Linifolia tree seed",
+   "stat": "oxygen",
+   "pct": 125.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree8Seed",
+   "name": "Soleus tree seed",
+   "stat": "oxygen",
+   "pct": 125.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree3Seed",
+   "name": "Cernea tree seed",
+   "stat": "oxygen",
+   "pct": 150.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed1",
+   "name": "Shanga Seed",
+   "stat": "oxygen",
+   "pct": 150.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree4Seed",
+   "name": "Elegea tree seed",
+   "stat": "oxygen",
+   "pct": 175.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed2",
+   "name": "Pestera Seed",
+   "stat": "oxygen",
+   "pct": 200.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed7Humble",
+   "name": "Snepea Seed",
+   "stat": "oxygen",
+   "pct": 200.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed8Humble",
+   "name": "Brelea Seed",
+   "stat": "oxygen",
+   "pct": 250.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree5Seed",
+   "name": "Humelora tree seed",
+   "stat": "oxygen",
+   "pct": 250.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed3",
+   "name": "Nulna Seed",
+   "stat": "oxygen",
+   "pct": 300.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed9Humble",
+   "name": "Seleus Seed",
+   "stat": "oxygen",
+   "pct": 300.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed10Humble",
+   "name": "Furteo Seed",
+   "stat": "oxygen",
+   "pct": 350.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree7Seed",
+   "name": "Pleom tree seed",
+   "stat": "oxygen",
+   "pct": 350.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree6Seed",
+   "name": "Aemora tree seed",
+   "stat": "oxygen",
+   "pct": 400.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed4",
+   "name": "Tuska Seed",
+   "stat": "oxygen",
+   "pct": 400.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed5",
+   "name": "Orema plant",
+   "stat": "oxygen",
+   "pct": 450.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree9Seed",
+   "name": "Shreox tree seed",
+   "stat": "oxygen",
+   "pct": 450.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed6",
+   "name": "Volnus plant",
+   "stat": "oxygen",
+   "pct": 500.0,
+   "kind": "seed"
+  },
+  {
+   "id": "SeedGold",
+   "name": "Golden Seed",
+   "stat": "oxygen",
+   "pct": 600.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Seed11Humble",
+   "name": "Humblea Seed",
+   "stat": "oxygen",
+   "pct": 600.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree10Seed",
+   "name": "Rosea tree seed",
+   "stat": "oxygen",
+   "pct": 600.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree11Seed",
+   "name": "Lillia tree seed",
+   "stat": "oxygen",
+   "pct": 1200.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree12Seed",
+   "name": "Prunea tree seed",
+   "stat": "oxygen",
+   "pct": 1200.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree13Seed",
+   "name": "Ruberu tree seed",
+   "stat": "oxygen",
+   "pct": 1200.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree14Seed",
+   "name": "Malissea tree seed",
+   "stat": "oxygen",
+   "pct": 1250.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree18Seed",
+   "name": "Brojo tree seed",
+   "stat": "oxygen",
+   "pct": 1300.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree17Seed",
+   "name": "Detoxo tree seed",
+   "stat": "oxygen",
+   "pct": 1300.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree16Seed",
+   "name": "Pamelia tree seed",
+   "stat": "oxygen",
+   "pct": 1300.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Tree15Seed",
+   "name": "Redwo tree seed",
+   "stat": "oxygen",
+   "pct": 1300.0,
+   "kind": "seed"
+  },
+  {
+   "id": "Butterfly1Larvae",
+   "name": "Azurae butterfly larva",
+   "stat": "insects",
+   "pct": 120.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly6Larvae",
+   "name": "Empalio butterfly larva",
+   "stat": "insects",
+   "pct": 120.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly5Larvae",
+   "name": "Abstreus butterfly larva",
+   "stat": "insects",
+   "pct": 175.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly4Larvae",
+   "name": "Galaxe butterfly larva",
+   "stat": "insects",
+   "pct": 175.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly2Larvae",
+   "name": "Leani butterfly larva",
+   "stat": "insects",
+   "pct": 175.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly3Larvae",
+   "name": "Fensea butterfly larva",
+   "stat": "insects",
+   "pct": 200.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly7Larvae",
+   "name": "Penga butterfly larva",
+   "stat": "insects",
+   "pct": 230.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly8Larvae",
+   "name": "Chevrone butterfly larva",
+   "stat": "insects",
+   "pct": 250.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly9Larvae",
+   "name": "Aemel butterfly larva",
+   "stat": "insects",
+   "pct": 300.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly10Larvae",
+   "name": "Liux butterfly larva",
+   "stat": "insects",
+   "pct": 500.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly13Larvae",
+   "name": "Fiorente butterfly larva",
+   "stat": "insects",
+   "pct": 600.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly12Larvae",
+   "name": "Lorpen butterfly larva",
+   "stat": "insects",
+   "pct": 600.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly11Larvae",
+   "name": "Nere butterfly larva",
+   "stat": "insects",
+   "pct": 600.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly14Larvae",
+   "name": "Alben butterfly larva",
+   "stat": "insects",
+   "pct": 700.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly15Larvae",
+   "name": "Futura butterfly larva",
+   "stat": "insects",
+   "pct": 800.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly16Larvae",
+   "name": "Imeo butterfly larva",
+   "stat": "insects",
+   "pct": 1000.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly17Larvae",
+   "name": "Serena butterfly larva",
+   "stat": "insects",
+   "pct": 1200.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly19Larvae",
+   "name": "Faleria butterfly larva",
+   "stat": "insects",
+   "pct": 1400.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly18Larvae",
+   "name": "Golden butterfly larva",
+   "stat": "insects",
+   "pct": 1500.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly21Larvae",
+   "name": "Lucia butterfly larva",
+   "stat": "insects",
+   "pct": 1500.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Butterfly20Larvae",
+   "name": "Oesbe butterfly larva",
+   "stat": "insects",
+   "pct": 1500.0,
+   "kind": "larva"
+  },
+  {
+   "id": "Frog1Eggs",
+   "name": "Generic frog eggs",
+   "stat": "animals",
+   "pct": 100.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish1Eggs",
+   "name": "Provios fish eggs",
+   "stat": "animals",
+   "pct": 100.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish3Eggs",
+   "name": "Gerrero fish eggs",
+   "stat": "animals",
+   "pct": 150.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog2Eggs",
+   "name": "Huli frog eggs",
+   "stat": "animals",
+   "pct": 150.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish2Eggs",
+   "name": "Vilnus fish eggs",
+   "stat": "animals",
+   "pct": 150.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog3Eggs",
+   "name": "Felicianna frog eggs",
+   "stat": "animals",
+   "pct": 200.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish4Eggs",
+   "name": "Khrom fish eggs",
+   "stat": "animals",
+   "pct": 200.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog4Eggs",
+   "name": "Strabo frog eggs",
+   "stat": "animals",
+   "pct": 200.0,
+   "kind": "egg"
+  },
+  {
+   "id": "AnimalFood1",
+   "name": "T1 Animal food",
+   "stat": "animals",
+   "pct": 200.0,
+   "kind": "food"
+  },
+  {
+   "id": "Frog6Eggs",
+   "name": "Aiolus frog eggs",
+   "stat": "animals",
+   "pct": 250.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish5Eggs",
+   "name": "Ulani fish eggs",
+   "stat": "animals",
+   "pct": 250.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish6Eggs",
+   "name": "Aelera fish eggs",
+   "stat": "animals",
+   "pct": 300.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish7Eggs",
+   "name": "Tegede fish eggs",
+   "stat": "animals",
+   "pct": 300.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog5Eggs",
+   "name": "Trajuu frog eggs",
+   "stat": "animals",
+   "pct": 300.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish8Eggs",
+   "name": "Ecaru fish eggs",
+   "stat": "animals",
+   "pct": 325.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog7Eggs",
+   "name": "Afae frog eggs",
+   "stat": "animals",
+   "pct": 350.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish9Eggs",
+   "name": "Buyu fish eggs",
+   "stat": "animals",
+   "pct": 350.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog8Eggs",
+   "name": "Cillus frog eggs",
+   "stat": "animals",
+   "pct": 350.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog9Eggs",
+   "name": "Amedo frog eggs",
+   "stat": "animals",
+   "pct": 400.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish10Eggs",
+   "name": "Tiloo fish eggs",
+   "stat": "animals",
+   "pct": 400.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish13Eggs",
+   "name": "Galbea fish eggs",
+   "stat": "animals",
+   "pct": 450.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish11Eggs",
+   "name": "Golden fish eggs",
+   "stat": "animals",
+   "pct": 500.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog13Eggs",
+   "name": "Jumi frog eggs",
+   "stat": "animals",
+   "pct": 500.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog10Eggs",
+   "name": "Kenjoss frog eggs",
+   "stat": "animals",
+   "pct": 500.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog11Eggs",
+   "name": "Lavaum frog eggs",
+   "stat": "animals",
+   "pct": 500.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog12Eggs",
+   "name": "Leglus frog eggs",
+   "stat": "animals",
+   "pct": 500.0,
+   "kind": "egg"
+  },
+  {
+   "id": "AnimalFood2",
+   "name": "T2 Animal food",
+   "stat": "animals",
+   "pct": 500.0,
+   "kind": "food"
+  },
+  {
+   "id": "Fish12Eggs",
+   "name": "Velkia fish eggs",
+   "stat": "animals",
+   "pct": 500.0,
+   "kind": "egg"
+  },
+  {
+   "id": "FrogGoldEggs",
+   "name": "Golden frog eggs",
+   "stat": "animals",
+   "pct": 600.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog15Eggs",
+   "name": "Acuzzi frog eggs",
+   "stat": "animals",
+   "pct": 1000.0,
+   "kind": "egg"
+  },
+  {
+   "id": "DNASequence",
+   "name": "Creature DNA",
+   "stat": "animals",
+   "pct": 1000.0,
+   "kind": "dna"
+  },
+  {
+   "id": "Fish14Eggs",
+   "name": "Stabu fish eggs",
+   "stat": "animals",
+   "pct": 1000.0,
+   "kind": "egg"
+  },
+  {
+   "id": "AnimalFood3",
+   "name": "T3 Animal food",
+   "stat": "animals",
+   "pct": 1000.0,
+   "kind": "food"
+  },
+  {
+   "id": "Frog16Eggs",
+   "name": "Toxifia frog eggs",
+   "stat": "animals",
+   "pct": 1000.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Fish15Eggs",
+   "name": "Atabu fish eggs",
+   "stat": "animals",
+   "pct": 1500.0,
+   "kind": "egg"
+  },
+  {
+   "id": "Frog14Eggs",
+   "name": "Seren frog eggs",
+   "stat": "animals",
+   "pct": 1500.0,
+   "kind": "egg"
+  }
+ ]
+}

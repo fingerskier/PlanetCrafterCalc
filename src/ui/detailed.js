@@ -20,6 +20,7 @@ export function detailedView(state, vm, catalog, ui) {
 function planner(state, vm, catalog, ui) {
   const st = state.settings
   return html`
+  ${multDatalists(catalog)}
   <div class="cols">
     <aside class="col left">
       <div class="card"><h3>World now</h3>${planetSelect(state, catalog)}${worldInputs(state, vm, catalog, ui)}</div>
@@ -78,7 +79,7 @@ function machineTable(state, vm, catalog, ui) {
       <label class="check"><input type="checkbox" data-act="owned-only" ${ui.ownedOnly ? 'checked' : ''}> Owned/planned only</label>
       <button class="link" data-act="copy-plan">Plan = current</button>
     </div>
-    <p class="hint">× is a machine's multiplier for each stat, from the seeds, larvae, eggs or fuses boosting it. The game uses it in place of ×1, so one O₂ fuse is ×5 and two are ×10. A fuse boosts only its own stat; for example, a pressure fuse on a T5 Heater raises pressure, not heat. Machines that need seeds or larvae produce nothing when empty; enter ×0 for those.</p>
+    <p class="hint">× is a machine's multiplier for each stat: the % of the seeds, larvae, eggs or fuses boosting it, added up and divided by 100. The game uses it in place of ×1, so one O₂ fuse is ×5 and two are ×10. A fuse boosts only its own stat; for example, a pressure fuse on a T5 Heater raises pressure, not heat. Machines that need seeds or larvae produce nothing when empty; enter ×0 for those. Each × field suggests values from the game files; the full list is in Machine data.</p>
     <div class="table-wrap"><table class="machines" data-testid="machine-table">
       <thead><tr><th>Machine</th><th class="r">Energy</th><th>Output /s (each)</th><th class="r">Now</th><th class="r">×</th><th class="r">Plan</th><th class="r">×</th><th class="r">Δ</th><th title="Data confidence">Data</th></tr></thead>
       <tbody>
@@ -89,7 +90,7 @@ function machineTable(state, vm, catalog, ui) {
         ${ms.map(m => {
           const d = vm.delta[m.id] ?? 0
           return html`<tr data-key="m-${m.id}">
-            <td>${m.name}${vm.locked[m.id] === false ? html` <span class="tag locked" title="Not unlocked at your current world values">locked</span>` : ''}${m.unlock ? html`<small>Unlock: ${m.unlock}</small>` : ''}</td>
+            <td>${m.name}${m.slots ? html` <span class="tag" title="Item slots: seeds, larvae, eggs etc. Their multipliers add up.">${m.slots} slot${m.slots > 1 ? 's' : ''}</span>` : ''}${vm.locked[m.id] === false ? html` <span class="tag locked" title="Not unlocked at your current world values">locked</span>` : ''}${m.unlock ? html`<small>Unlock: ${m.unlock}</small>` : ''}</td>
             <td class="r ${m.energy > 0 ? 'pos' : m.energy < 0 ? 'neg' : ''}">${fmtKW(m.energy)}</td>
             <td class="out">${outputSummary(catalog, m) || (m.energy > 0 ? 'Energy' : '—')}</td>
             <td class="r">${countCell('current', m, state.current[m.id] ?? 0)}</td>
@@ -118,7 +119,7 @@ function countCell(which, m, n) {
 function boostCell(which, m, b = {}) {
   const stats = boostableStats(m)
   const label = which === 'boostCurrent' ? 'now' : 'plan'
-  return html`<span class="boosts">${stats.map(s => html`<label class="boost" title="${s} multiplier">${stats.length > 1 ? html`<small>${s.slice(0, 4)}</small>` : ''}<input type="text" inputmode="decimal" class="num xs" data-act="boost" data-which="${which}" data-id="${m.id}" data-stat="${s}" value="${b[s] ?? 1}" aria-label="${m.name} ${s} multiplier (${label})"></label>`)}</span>`
+  return html`<span class="boosts">${stats.map(s => html`<label class="boost" title="${s} multiplier">${stats.length > 1 ? html`<small>${s.slice(0, 4)}</small>` : ''}<input type="text" inputmode="decimal" class="num xs" list="mult-${s}" data-act="boost" data-which="${which}" data-id="${m.id}" data-stat="${s}" value="${b[s] ?? 1}" aria-label="${m.name} ${s} multiplier (${label})"></label>`)}</span>`
 }
 
 function energyCard(vm) {
@@ -181,4 +182,16 @@ function solverCard(state, vm, catalog) {
     </tbody></table>
     <p class="hint">Needs ${fmtRate(catalog, s.target.stat, s.needRate)} of ${catalog.stats[s.target.stat].label}; the plan makes ${fmtRate(catalog, s.target.stat, vm.plan.potentialRates[s.target.stat])} when powered.</p>
   </div>`
+}
+
+/** Suggestions for × inputs: each fuse / seed / larva / egg's multiplier for that stat. */
+function multDatalists(catalog) {
+  const by = {}
+  for (const c of catalog.contents) (by[c.stat] ??= []).push(c)
+  return html`<div hidden>${['energy', 'oxygen', 'heat', 'pressure', 'plants', 'insects', 'animals', 'purification'].map(s => html`
+    <datalist id="mult-${s}">
+      <option value="0" label="Empty (no item)"></option>
+      <option value="1" label="Base"></option>
+      ${(by[s] ?? []).sort((a, b) => a.pct - b.pct).map(c => html`<option value="${+(c.pct / 100).toPrecision(6)}" label="${c.name} (${c.kind})"></option>`)}
+    </datalist>`)}</div>`
 }

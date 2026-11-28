@@ -137,3 +137,6 @@ body[data-layout="simple"] .summary { top: 0; }
 .boost small { display: inline; font-size: .68em; }
 .ok { color: var(--good); font-size: .9em; }
 .card.data h4 { margin: .8rem 0 .3rem; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+details.contents { margin: .8rem 0; }
+details.contents summary { cursor: pointer; color: var(--muted); }

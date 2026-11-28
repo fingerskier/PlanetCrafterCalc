@@ -7,11 +7,26 @@
     "oxygen"
    ],
    "mode": "rocket",
-   "value": 10,
+   "value": 10.0,
    "confidence": "high",
-   "notes": "×10 per rocket; rockets of one kind add (10, 20, 30…).",
+   "notes": "1000% per rocket (game files, build 2.103). Rockets of one kind add up.",
    "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator",
     "https://raw.githubusercontent.com/perara/planet-crafter-dedicated-server/main/server/src/rockets/tests.rs"
+   ]
+  },
+  {
+   "id": "RocketOxygen2",
+   "name": "T2 Oxygen rocket",
+   "stats": [
+    "oxygen"
+   ],
+   "mode": "rocket",
+   "value": 60.0,
+   "confidence": "high",
+   "notes": "6000% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
    ]
   },
   {
@@ -21,34 +36,12 @@
     "heat"
    ],
    "mode": "rocket",
-   "value": 10,
-   "confidence": "medium",
-   "notes": "×10 per rocket (guides, pindrop snippet; same mechanism as the O₂ rocket).",
-   "sources": []
-  },
-  {
-   "id": "RocketPressure1",
-   "name": "Magnetic field protection rocket (Pres T1)",
-   "stats": [
-    "pressure"
-   ],
-   "mode": "rocket",
-   "value": 10,
-   "confidence": "medium",
-   "notes": "×10 per rocket (guides, pindrop snippet).",
-   "sources": []
-  },
-  {
-   "id": "RocketOxygen2",
-   "name": "T2 Oxygen rocket",
-   "stats": [
-    "oxygen"
-   ],
-   "mode": "rocket",
-   "value": 60,
-   "confidence": "low",
-   "notes": "pindrop snippet says +60×; Fandom lists a T2 rocket at 5000% (×50). Unverified.",
-   "sources": []
+   "value": 10.0,
+   "confidence": "high",
+   "notes": "1000% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
   },
   {
    "id": "RocketHeat2",
@@ -57,10 +50,26 @@
     "heat"
    ],
    "mode": "rocket",
-   "value": 60,
-   "confidence": "low",
-   "notes": "pindrop snippet +60×; one guide +6000%. Unverified.",
-   "sources": []
+   "value": 60.0,
+   "confidence": "high",
+   "notes": "6000% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
+  },
+  {
+   "id": "RocketPressure1",
+   "name": "Magnetic field protection rocket (Pres T1)",
+   "stats": [
+    "pressure"
+   ],
+   "mode": "rocket",
+   "value": 10.0,
+   "confidence": "high",
+   "notes": "1000% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
   },
   {
    "id": "RocketPressure2",
@@ -69,10 +78,12 @@
     "pressure"
    ],
    "mode": "rocket",
-   "value": 60,
-   "confidence": "low",
-   "notes": "pindrop snippet +60×; Fandom 5000%. Unverified.",
-   "sources": []
+   "value": 60.0,
+   "confidence": "high",
+   "notes": "6000% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
   },
   {
    "id": "RocketBiomass1",
@@ -82,9 +93,25 @@
    ],
    "mode": "rocket",
    "value": 12.5,
-   "confidence": "low",
-   "notes": "Fandom Rockets page: 1250%. Single source.",
-   "sources": []
+   "confidence": "high",
+   "notes": "1250% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
+  },
+  {
+   "id": "RocketBiomass2",
+   "name": "T2 Plant rocket",
+   "stats": [
+    "plants"
+   ],
+   "mode": "rocket",
+   "value": 60.0,
+   "confidence": "high",
+   "notes": "6000% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
   },
   {
    "id": "RocketInsects1",
@@ -93,10 +120,26 @@
     "insects"
    ],
    "mode": "rocket",
-   "value": 15,
-   "confidence": "low",
-   "notes": "Fandom Rockets page: 1500%. Single source.",
-   "sources": []
+   "value": 15.0,
+   "confidence": "high",
+   "notes": "1500% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
+  },
+  {
+   "id": "RocketInsects2",
+   "name": "T2 Insect spreader rocket",
+   "stats": [
+    "insects"
+   ],
+   "mode": "rocket",
+   "value": 60.0,
+   "confidence": "high",
+   "notes": "6000% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
   },
   {
    "id": "RocketAnimals1",
@@ -106,9 +149,25 @@
    ],
    "mode": "rocket",
    "value": 17.5,
-   "confidence": "low",
-   "notes": "Fandom Rockets page: 1750%. Single source.",
-   "sources": []
+   "confidence": "high",
+   "notes": "1750% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
+  },
+  {
+   "id": "RocketAnimals2",
+   "name": "T2 Animals spreader rocket",
+   "stats": [
+    "animals"
+   ],
+   "mode": "rocket",
+   "value": 67.5,
+   "confidence": "high",
+   "notes": "6750% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
   },
   {
    "id": "RocketPurification1",
@@ -117,11 +176,13 @@
     "purification"
    ],
    "mode": "rocket",
-   "value": null,
-   "confidence": "low",
-   "notes": "Value unknown — set it in Machine data once known.",
-   "sources": []
+   "value": 10.0,
+   "confidence": "high",
+   "notes": "1000% per rocket (game files, build 2.103). Rockets of one kind add up.",
+   "sources": [
+    "https://pindrop.gg/planet-crafter/terraformation-calculator"
+   ]
   }
  ],
- "fuseNotes": "Machine fuses and seeds/larvae/eggs set a per-machine multiplier M = sum of their % / 100, which replaces ×1 (not added to it). Oxygen fuse T1 = 500% (×5, confirmed in game data); Heat/Pressure/Plant fuses are reported at 500%. A T1 optimizer reaches 5 machines per fuse (range 120), T2 reaches 8 (range 250). Enter M per machine type in the planner."
+ "fuseNotes": "Fuses and seeds/larvae/eggs set a per-machine multiplier: the sum of their % / 100, which replaces ×1 (game files, build 2.103 via pindrop.gg; mechanism confirmed in the game-parity server). A T1 optimizer reaches 5 machines per fuse (range 120), a T2 reaches 8 (range 250). The game files don't say which machine accepts which seed, so pick sensibly."
 }

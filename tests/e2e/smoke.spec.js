@@ -100,6 +100,9 @@ test('Toxicity shows purification; other planets hide it', async ({ page }) => {
   await page.getByLabel('Planet', { exact: true }).selectOption('toxicity')
   await expect(page.getByLabel('Purification value')).toBeVisible()
   await expect(page.getByTestId('machine-table')).toContainText('T1 Atmosphere purifier')
+  await page.getByLabel('Planet', { exact: true }).selectOption('aqualis')
+  await expect(page.getByTestId('machine-table')).not.toContainText('Ore Extractor')
+  await expect(page.getByTestId('machine-table')).toContainText('T3 Butterfly Farm')
 })
 
 test('detailed: per-stat multiplier and rocket value override', async ({ page }) => {
